@@ -276,7 +276,7 @@
         }
     </style>
     <link rel="stylesheet" href="assets/entry/entry.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/workspace.css?v=lang-4">
+    <link rel="stylesheet" href="assets/workspace/workspace.css?v=resp-1">
     <link rel="stylesheet" href="assets/workspace/ux-refinement.css?v=village-spread-16">
     <link rel="stylesheet" href="assets/workspace/care-ops.css?v=village-spread-16">
     <link rel="stylesheet" href="assets/workspace/forecast-decision.css?v=village-spread-16">
@@ -590,12 +590,12 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <!-- Date Range Picker -->
                         <div
-                            class="flex items-center bg-white border border-gray-300 rounded-lg p-1 px-3 space-x-2 shadow-2xs h-10">
+                            class="flex items-center bg-white border border-gray-300 rounded-lg p-1 px-3 space-x-2 shadow-2xs h-10 w-full sm:w-auto min-w-0">
                             <input type="date" id="start-date" value="2026-09-30" onchange="fetchDashboardData()"
-                                class="text-sm text-gray-700 focus:outline-none cursor-pointer" />
-                            <span class="text-gray-400 font-medium">ถึง</span>
+                                class="text-sm text-gray-700 focus:outline-none cursor-pointer min-w-0 flex-1 sm:flex-none" />
+                            <span class="text-gray-400 font-medium shrink-0">ถึง</span>
                             <input type="date" id="end-date" value="2026-10-13" onchange="fetchDashboardData()"
-                                class="text-sm text-gray-700 focus:outline-none cursor-pointer" />
+                                class="text-sm text-gray-700 focus:outline-none cursor-pointer min-w-0 flex-1 sm:flex-none" />
                         </div>
 
                         <!-- Compare with: Address Filter -->
@@ -2229,9 +2229,32 @@
             sidebar.classList.toggle('sidebar-collapsed');
             const isCollapsed = sidebar.classList.contains('sidebar-collapsed');
             try {
-                localStorage.setItem('sidebar_collapsed', isCollapsed ? 'true' : 'false');
+                localStorage.setItem(sidebarPrefKey(), isCollapsed ? 'true' : 'false');
             } catch (e) { }
+            syncSidebarToggleIcon();
+        }
 
+        // Tablets (iPad, 768–1279px) get the icon-only sidebar by default so the
+        // content keeps enough width; desktops keep the full sidebar. The choice
+        // is remembered separately for each screen class.
+        const SIDEBAR_COMPACT_MQ = window.matchMedia('(max-width: 1279px)');
+        function sidebarPrefKey() {
+            return SIDEBAR_COMPACT_MQ.matches ? 'sidebar_collapsed_tablet' : 'sidebar_collapsed';
+        }
+        function applySidebarPreference() {
+            const sb = document.getElementById('dashboard-sidebar');
+            if (!sb) return;
+            let saved = null;
+            try { saved = localStorage.getItem(sidebarPrefKey()); } catch (e) { }
+            const collapse = saved === null ? SIDEBAR_COMPACT_MQ.matches : saved === 'true';
+            sb.classList.toggle('sidebar-collapsed', collapse);
+            syncSidebarToggleIcon();
+        }
+        SIDEBAR_COMPACT_MQ.addEventListener('change', applySidebarPreference);
+
+        function syncSidebarToggleIcon() {
+            const sidebar = document.getElementById('dashboard-sidebar');
+            const isCollapsed = !!sidebar && sidebar.classList.contains('sidebar-collapsed');
             const icon = document.getElementById('sidebar-toggle-icon');
             const btn = document.getElementById('btn-toggle-sidebar');
             if (icon) {
@@ -9221,17 +9244,8 @@
             }
 
             // 4. Tab routing based on URL Hash or parameters
-            // Restore sidebar collapsed preference
-            try {
-                if (localStorage.getItem('sidebar_collapsed') === 'true') {
-                    const sb = document.getElementById('dashboard-sidebar');
-                    const icon = document.getElementById('sidebar-toggle-icon');
-                    const btn = document.getElementById('btn-toggle-sidebar');
-                    if (sb) sb.classList.add('sidebar-collapsed');
-                    if (icon) icon.innerHTML = '<polyline points="9 18 15 12 9 6"></polyline>';
-                    if (btn) btn.setAttribute('title', 'ขยายแถบเมนู (Expand Sidebar)');
-                }
-            } catch (e) { }
+            // Restore sidebar collapsed preference (collapsed by default on tablets)
+            applySidebarPreference();
 
             const urlParams = new URLSearchParams(window.location.search);
             const hash = window.location.hash.toLowerCase();
@@ -9268,7 +9282,7 @@
         });
     </script>
     <script src="assets/workspace/forecast-view.js?v=village-spread-16"></script>
-    <script src="assets/entry/entry.js?v=village-spread-13"></script>
+    <script src="assets/entry/entry.js?v=resp-1"></script>
     <script src="assets/workspace/community-data.js?v=village-spread-12"></script>
     <script src="assets/workspace/care-ops-view.js?v=village-spread-13"></script>
     <script src="assets/workspace/care-map.js?v=village-spread-13"></script>
