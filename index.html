@@ -23,10 +23,12 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    // Readability: larger small-text steps (was xs 12px, sm 14px)
+                    // Readability: larger text steps (Tailwind default xs 12, sm 14, base 16, lg 18)
                     fontSize: {
-                        xs: ['13px', '18px'],
-                        sm: ['15px', '21px'],
+                        xs: ['14px', '20px'],
+                        sm: ['16px', '23px'],
+                        base: ['17px', '26px'],
+                        lg: ['19px', '28px'],
                     },
                     fontFamily: {
                         sans: ['Prompt', 'Inter', 'system-ui', 'sans-serif'],
@@ -88,7 +90,7 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 6px;
             padding: 3px 8px;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 700;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
@@ -99,7 +101,7 @@
 
         #map-container .leaflet-control-layers {
             font-family: 'Prompt', sans-serif;
-            font-size: 13px;
+            font-size: 15px;
             line-height: 1.85;
             border: 1px solid #d1d5db;
             border-radius: 12px;
@@ -275,11 +277,11 @@
             border-top: 1px solid rgba(255, 255, 255, 0.16);
         }
     </style>
-    <link rel="stylesheet" href="assets/entry/entry.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/workspace.css?v=resp-1">
-    <link rel="stylesheet" href="assets/workspace/ux-refinement.css?v=village-spread-16">
-    <link rel="stylesheet" href="assets/workspace/care-ops.css?v=village-spread-16">
-    <link rel="stylesheet" href="assets/workspace/forecast-decision.css?v=village-spread-16">
+    <link rel="stylesheet" href="assets/entry/entry.css?v=font-2">
+    <link rel="stylesheet" href="assets/workspace/workspace.css?v=font-2">
+    <link rel="stylesheet" href="assets/workspace/ux-refinement.css?v=font-2">
+    <link rel="stylesheet" href="assets/workspace/care-ops.css?v=font-2">
+    <link rel="stylesheet" href="assets/workspace/forecast-decision.css?v=font-2">
     <script src="assets/workspace/policy.js?v=village-spread-12"></script>
     <script src="data/climate-snapshot.js"></script>
     <script src="assets/workspace/forecast-model.js?v=village-spread-14"></script>
@@ -329,7 +331,7 @@
                 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 font-sans hover:text-gray-700 transition cursor-pointer w-full"
                 title="ยุบ/ขยายกลุ่มแท็บ CLIMATE">
                 <div class="w-3 border-t border-gray-300 shrink-0"></div>
-                <span class="sidebar-text text-[13px] font-black tracking-widest text-gray-400">CLIMATE</span>
+                <span class="sidebar-text text-[15px] font-black tracking-widest text-gray-400">CLIMATE</span>
                 <div class="flex-grow border-t border-gray-300"></div>
                 <svg id="climate-chevron"
                     class="w-3.5 h-3.5 sidebar-text transition-transform duration-200 shrink-0 text-gray-400"
@@ -362,7 +364,7 @@
                         </svg>
                     </span>
                     <span id="nav-tab-env-text"
-                        class="sidebar-text text-sm lg:text-[15px] tracking-tight truncate flex-1 leading-snug">
+                        class="sidebar-text text-sm lg:text-[17px] tracking-tight truncate flex-1 leading-snug">
                         คุณภาพอากาศรายพื้นที่
                     </span>
                 </button>
@@ -381,7 +383,7 @@
                         </svg>
                     </span>
                     <span id="nav-tab-risk-text"
-                        class="sidebar-text text-sm lg:text-[15px] tracking-tight truncate flex-1 leading-snug">
+                        class="sidebar-text text-sm lg:text-[17px] tracking-tight truncate flex-1 leading-snug">
                         กลุ่มเสี่ยง PM2.5/ความร้อน
                     </span>
                 </button>
@@ -399,7 +401,7 @@
                         </svg>
                     </span>
                     <span id="nav-tab-student-text"
-                        class="sidebar-text text-sm lg:text-[15px] tracking-tight truncate flex-1 leading-snug">
+                        class="sidebar-text text-sm lg:text-[17px] tracking-tight truncate flex-1 leading-snug">
                         ข้อมูลนักเรียน
                     </span>
                 </button>
@@ -419,7 +421,7 @@
                         </svg>
                     </span>
                     <span id="nav-tab-growth-text"
-                        class="sidebar-text text-sm lg:text-[15px] tracking-tight truncate flex-1 leading-snug">
+                        class="sidebar-text text-sm lg:text-[17px] tracking-tight truncate flex-1 leading-snug">
                         การเจริญเติบโต
                     </span>
                 </button>
@@ -433,7 +435,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                 <span class="sidebar-text">Live Surveillance</span>
             </div>
-            <span class="sidebar-text text-[13px] text-gray-400 font-mono">v2.4 Unified</span>
+            <span class="sidebar-text text-[15px] text-gray-400 font-mono">v2.4 Unified</span>
         </div>
     </aside>
 
@@ -553,7 +555,7 @@
                             </div>
                             <div class="flex flex-col truncate w-full">
                                 <span
-                                    class="text-[12px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
+                                    class="text-[14px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
                                     / พื้นที่ใช้งาน</span>
                                 <select id="user-select" onchange="onUserChanged(this.value)"
                                     class="bg-transparent text-sm font-bold text-gray-900 outline-none cursor-pointer truncate w-full">
@@ -720,14 +722,14 @@
                                 สถานีในบริเวณใกล้เคียง</span>
                             <span class="text-blue-300">•</span>
                             <span id="jurisdiction-badge"
-                                class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs"
+                                class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs"
                                 title="แสดงวงกลมรัศมี 5 กิโลเมตร รอบโรงเรียน/สถานพยาบาลหลัก หรือขอบเขตตำบลของ อปท.">
                                 <span
                                     class="w-2.5 h-2.5 rounded-full border border-blue-500 border-dashed bg-blue-100"></span>
                                 <span>รัศมี รร. 5 กม.</span>
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200 shadow-2xs"
+                                class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200 shadow-2xs"
                                 title="แสดงวงกลมรัศมี 5 กิโลเมตร รอบบ้านที่ปักหมุด">
                                 <span
                                     class="w-2.5 h-2.5 rounded-full border border-rose-500 border-dashed bg-rose-100"></span>
@@ -737,7 +739,7 @@
 
                         <!-- AQI Threshold Legend (Thai Standard) -->
                         <div
-                            class="flex items-center gap-2.5 font-bold text-[12px] sm:text-[13px] uppercase tracking-wide text-gray-600">
+                            class="flex items-center gap-2.5 font-bold text-[14px] sm:text-[15px] uppercase tracking-wide text-gray-600">
                             <div class="flex items-center gap-1"><span
                                     class="w-3 h-3 rounded-full bg-blue-400 shadow-sm border border-blue-200"></span>
                                 0-15</div>
@@ -776,17 +778,17 @@
                             <!-- PM2.5 Display Mode / Layer Selector (Pin View vs Area View) -->
                             <div class="flex items-center gap-1.5">
                                 <span
-                                    class="text-[13px] font-bold text-gray-600 whitespace-nowrap mr-0.5">รูปแบบการแสดงผล:</span>
+                                    class="text-[15px] font-bold text-gray-600 whitespace-nowrap mr-0.5">รูปแบบการแสดงผล:</span>
                                 <div
                                     class="inline-flex items-center bg-gray-100 p-0.5 rounded-lg border border-gray-200">
                                     <button type="button" id="btn-pm25-pin-view" onclick="setPm25MapDisplayMode('pin')"
-                                        class="px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[13px] shadow-2xs transition cursor-pointer"
+                                        class="px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[15px] shadow-2xs transition cursor-pointer"
                                         title="แสดงค่าฝุ่นแบบหมุดสถานีตรวจวัด (Pin View)">
                                         หมุดสถานี
                                     </button>
                                     <button type="button" id="btn-pm25-area-view"
                                         onclick="setPm25MapDisplayMode('area')"
-                                        class="px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer"
+                                        class="px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[15px] transition cursor-pointer"
                                         title="แสดงพื้นที่ฝุ่นและค่าฝุ่นรายพื้นที่ (Area View)">
                                         พื้นที่ฝุ่น
                                     </button>
@@ -794,7 +796,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-1.5 text-gray-500 text-[13px]" id="pin-status-text">
+                        <div class="flex items-center gap-1.5 text-gray-500 text-[15px]" id="pin-status-text">
                             <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                             <span>💡 เลือก "พื้นที่ฝุ่น"
                                 หรือเปิดจากเมนูชั้นข้อมูลมุมซ้ายบนเพื่อดูค่าฝุ่นเชิงพื้นที่แทนหมุดสถานี</span>
@@ -820,7 +822,7 @@
                                         <div>
                                             <h3 class="font-black text-sm leading-tight" id="panel-header-title">
                                                 มลพิษรอบบริเวณที่ปักหมุด</h3>
-                                            <p class="text-[12px] text-rose-100" id="panel-header-subtitle">
+                                            <p class="text-[14px] text-rose-100" id="panel-header-subtitle">
                                                 การประเมินคุณภาพอากาศจุดที่ปักหมุด</p>
                                         </div>
                                     </div>
@@ -835,7 +837,7 @@
                                     <div
                                         class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 flex items-center justify-between">
                                         <div>
-                                            <span class="text-[12px] uppercase font-bold text-gray-400"
+                                            <span class="text-[14px] uppercase font-bold text-gray-400"
                                                 id="panel-dist-label">ห่างจากโรงเรียน</span>
                                             <div class="font-bold text-gray-900 text-xs flex items-center gap-1 mt-0.5">
                                                 <span id="panel-dist-icon" class="text-blue-600">🏫</span>
@@ -844,8 +846,8 @@
                                         </div>
                                         <div class="text-right">
                                             <span
-                                                class="text-[12px] uppercase font-bold text-gray-400">พิกัดจุดที่ปักหมุด</span>
-                                            <div class="font-mono text-[13px] text-gray-600 font-semibold mt-0.5"
+                                                class="text-[14px] uppercase font-bold text-gray-400">พิกัดจุดที่ปักหมุด</span>
+                                            <div class="font-mono text-[15px] text-gray-600 font-semibold mt-0.5"
                                                 id="panel-coords">--</div>
                                         </div>
                                     </div>
@@ -857,7 +859,7 @@
                                                 class="font-black text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1">
                                                 <span>📡</span> 3 สถานีตรวจวัดที่ใกล้ที่สุด
                                             </span>
-                                            <span class="text-[12px] text-gray-400 font-medium">เรียงตามระยะทาง</span>
+                                            <span class="text-[14px] text-gray-400 font-medium">เรียงตามระยะทาง</span>
                                         </div>
 
                                         <div id="top3-stations-list" class="space-y-2">
@@ -872,7 +874,7 @@
 
                                     <!-- Instruction Helper -->
                                     <div
-                                        class="bg-blue-50/70 border border-blue-100 rounded-xl p-2 text-[13px] text-blue-800 flex items-start gap-1.5">
+                                        class="bg-blue-50/70 border border-blue-100 rounded-xl p-2 text-[15px] text-blue-800 flex items-start gap-1.5">
                                         <span class="text-sm shrink-0">💡</span>
                                         <div>
                                             สามารถ<strong>คลิกลากหมุด 🏠</strong>
@@ -931,7 +933,7 @@
                             </div>
                             <div class="flex flex-col truncate w-full">
                                 <span
-                                    class="text-[12px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
+                                    class="text-[14px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
                                     / พื้นที่ใช้งาน</span>
                                 <select id="hospital-user-select" onchange="onHospitalChanged(this.value)"
                                     class="bg-transparent text-sm font-bold text-gray-900 outline-none cursor-pointer truncate w-full">
@@ -1046,11 +1048,11 @@
                                             <span>📋</span> เกณฑ์จัดกลุ่มผู้ป่วย:
                                         </span>
                                         <span
-                                            class="inline-flex items-center gap-1 text-[13px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                                            class="inline-flex items-center gap-1 text-[15px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
                                             <span>🌫️</span> เสี่ยงฝุ่น PM2.5 (11 เกณฑ์): ทารก, เด็กเล็ก, โรคระบบทางเดินหายใจ, กลุ่มโรคภูมิแพ้, โรคหัวใจ, โรคหลอดเลือดสมอง, มะเร็งปอด, ประวัติโรคติดเชื้ออื่นๆ, ประวัติกระดูกเชิงกรานหัก, ประวัติอุบัติเหตุทางจราจร, ประวัติผู้ป่วยใช้เครื่องออกซิเจน
                                         </span>
                                         <span
-                                            class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                                            class="inline-flex items-center gap-1 text-[15px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                                             <span>🌡️</span> เสี่ยงความร้อน (10 เกณฑ์): ทารก, ภาวะอ้วน, โรคระบบทางเดินหายใจ, โรคหัวใจ, โรคหลอดเลือดสมอง, โรคเบาหวาน, โรคความดันโลหิตสูง, โรคไต ไตวาย, โรคจิตเวช, ผู้ป่วยสมองเสื่อม
                                         </span>
                                     </div>
@@ -1076,24 +1078,24 @@
                                                 <input type="checkbox" id="chk-child-5" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">เด็กเล็ก (อายุ ≤ 5 ปี)</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ปอดกำลังพัฒนา ไวต่อมลพิษฝุ่น</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ปอดกำลังพัฒนา ไวต่อมลพิษฝุ่น</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-newborn" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ทารก (อายุ ≤ 1 ปี)</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ระบบคุมอุณหภูมิยังไม่สมบูรณ์ ไวต่อมลพิษฝุ่น</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ระบบคุมอุณหภูมิยังไม่สมบูรณ์ ไวต่อมลพิษฝุ่น</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-obesity" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ภาวะอ้วน (BMI ≥ 25)</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ระบายความร้อนยาก เสี่ยงเหนื่อยง่าย</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ระบายความร้อนยาก เสี่ยงเหนื่อยง่าย</span>
                                                 </div>
                                             </label>
                                             </div>
@@ -1108,112 +1110,112 @@
                                                 <input type="checkbox" id="chk-respiratory" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคระบบทางเดินหายใจ</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น โรคหอบหืด โรคปอดอุดกั้นเรื้อรัง/ถุงลมโป่งพอง</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เช่น โรคหอบหืด โรคปอดอุดกั้นเรื้อรัง/ถุงลมโป่งพอง</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-heart" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคหัวใจ</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">โรคหัวใจเรื้อรังและโรคหัวใจขาดเลือด</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">โรคหัวใจเรื้อรังและโรคหัวใจขาดเลือด</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-stroke" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคหลอดเลือดสมอง</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น โรคหลอดเลือดสมองตีบ อุดตันหรือแตก (สโตรก)</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เช่น โรคหลอดเลือดสมองตีบ อุดตันหรือแตก (สโตรก)</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-allergy" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">กลุ่มโรคภูมิแพ้</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ตาอักเสบ ผื่นผิวหนัง</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เช่น ตาอักเสบ ผื่นผิวหนัง</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-lung-cancer" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">มะเร็งปอด</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ปอดเสียหาย ไวต่อมลพิษฝุ่น</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ปอดเสียหาย ไวต่อมลพิษฝุ่น</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-infection-history" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติโรคติดเชื้ออื่นๆ</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ไข้เลือดออก</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เช่น ไข้เลือดออก</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-hip-fracture" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติกระดูกเชิงกรานหัก</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">มีประวัติกระดูกเชิงกรานหัก</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">มีประวัติกระดูกเชิงกรานหัก</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-traffic-accident" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติอุบัติเหตุทางจราจร</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">มีประวัติอุบัติเหตุทางจราจร</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">มีประวัติอุบัติเหตุทางจราจร</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-oxygen" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติผู้ป่วยใช้เครื่องออกซิเจน</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ต้องพึ่งพาออกซิเจน ไวต่อมลพิษฝุ่น</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ต้องพึ่งพาออกซิเจน ไวต่อมลพิษฝุ่น</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-diabetes" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคเบาหวาน</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">ระบบควบคุมอุณหภูมิและสารน้ำในร่างกายบกพร่อง</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ระบบควบคุมอุณหภูมิและสารน้ำในร่างกายบกพร่อง</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-hypertension" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคความดันโลหิตสูง</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">หัวใจและหลอดเลือดทำงานหนักขึ้นเมื่ออากาศร้อน</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">หัวใจและหลอดเลือดทำงานหนักขึ้นเมื่ออากาศร้อน</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-kidney" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคไต ไตวาย</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">รวมถึงผู้ป่วยที่ได้รับการฟอกไต ทั้งทางเลือดและหน้าท้อง</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">รวมถึงผู้ป่วยที่ได้รับการฟอกไต ทั้งทางเลือดและหน้าท้อง</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-psychiatric" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">โรคจิตเวช</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ภาวะซึมเศร้า</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เช่น ภาวะซึมเศร้า</span>
                                                 </div>
                                             </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-dementia" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ผู้ป่วยสมองเสื่อม</span>
-                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
-                                                    <span class="text-[13px] text-gray-500 font-normal">อัลไซเมอร์</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">อัลไซเมอร์</span>
                                                 </div>
                                             </label>
                                             </div>
@@ -1325,9 +1327,9 @@
                     <div
                         class="relative z-10 bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-4.5 min-w-[270px] shadow-lg flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-2 text-xs text-blue-100 mb-1.5">
-                            <span class="font-medium text-[13px] text-blue-200">ขอบเขตข้อมูลสถานศึกษา</span>
+                            <span class="font-medium text-[15px] text-blue-200">ขอบเขตข้อมูลสถานศึกษา</span>
                             <span
-                                class="text-[12px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2 py-0.5 rounded-full font-bold">เข้าสู่ระบบแล้ว</span>
+                                class="text-[14px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2 py-0.5 rounded-full font-bold">เข้าสู่ระบบแล้ว</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xl">🏫</span>
@@ -1337,7 +1339,7 @@
                                 <option value="usr_maetha" class="text-gray-900 bg-white">โรงเรียนบ้านศาลาแม่ทา</option>
                             </select>
                         </div>
-                        <p id="student-scope-desc" class="text-[13px] text-blue-100/80 mt-2 truncate">
+                        <p id="student-scope-desc" class="text-[15px] text-blue-100/80 mt-2 truncate">
                             ต.ยางเนิ้ง อ.สารภี จ.เชียงใหม่
                         </p>
                     </div>
@@ -1393,11 +1395,11 @@
                         <div class="min-h-[26px] flex flex-col justify-center text-xs text-emerald-800">
                             <div class="flex items-center gap-1.5 font-semibold">
                                 <span id="stat-present-rate-badge"
-                                    class="inline-flex items-center bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[13px] font-bold">66.7%</span>
+                                    class="inline-flex items-center bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[15px] font-bold">66.7%</span>
                                 <span class="truncate">ของนักเรียนทั้งหมด</span>
                             </div>
                             <div id="stat-present-breakdown"
-                                class="text-[13px] text-emerald-700 font-medium truncate mt-0.5"
+                                class="text-[15px] text-emerald-700 font-medium truncate mt-0.5"
                                 title="ตรงเวลา 4 • มาสาย 2 • ห้องพยาบาล 2">
                                 ตรงเวลา 4 • มาสาย 2 • ห้องพยาบาล 2
                             </div>
@@ -1428,11 +1430,11 @@
                         <div class="min-h-[26px] flex flex-col justify-center text-xs text-rose-800">
                             <div class="flex items-center gap-1.5 font-semibold">
                                 <span id="stat-absent-rate-badge"
-                                    class="inline-flex items-center bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-[13px] font-bold">33.3%</span>
+                                    class="inline-flex items-center bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-[15px] font-bold">33.3%</span>
                                 <span class="truncate">ขาดเรียนและลา</span>
                             </div>
                             <div id="stat-absent-breakdown"
-                                class="text-[13px] text-rose-700 font-medium truncate mt-0.5" title="ขาด 2 • ลา 2">
+                                class="text-[15px] text-rose-700 font-medium truncate mt-0.5" title="ขาด 2 • ลา 2">
                                 ขาด 2 • ลา 2
                             </div>
                         </div>
@@ -1483,7 +1485,7 @@
                                 class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 hover:border-indigo-300 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-2xs hover:shadow-xs transition flex items-center gap-2 cursor-pointer shrink-0">
                                 <span>ไทม์ไลน์สถานะวันนี้</span>
                                 <span id="daily-log-badge-count"
-                                    class="bg-indigo-200/80 text-indigo-900 text-[13px] font-black px-2 py-0.5 rounded-full">14</span>
+                                    class="bg-indigo-200/80 text-indigo-900 text-[15px] font-black px-2 py-0.5 rounded-full">14</span>
                             </button>
                             <button type="button" onclick="openSubmitStudentStatusModal()"
                                 class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer shrink-0">
@@ -1612,7 +1614,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs">
                     <span class="text-gray-600">กลุ่มผู้รับเป้าหมาย:</span>
-                    <span class="bg-blue-600 text-white font-bold px-2.5 py-0.5 rounded-md text-[13px]">
+                    <span class="bg-blue-600 text-white font-bold px-2.5 py-0.5 rounded-md text-[15px]">
                         👥 <span id="normal-sms-count">0</span> รายชื่อ (ในรายการปัจจุบัน)
                     </span>
                 </div>
@@ -1642,19 +1644,19 @@
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-blue-700">🌫️ เฝ้าระวังฝุ่น PM2.5
                         </div>
-                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">งดกิจกรรมกลางแจ้งและสวมหน้ากาก</div>
+                        <div class="text-[14px] text-gray-500 mt-0.5 truncate">งดกิจกรรมกลางแจ้งและสวมหน้ากาก</div>
                     </button>
                     <button type="button" onclick="applyNormalPreset('heat')"
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 hover:border-amber-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-amber-700">🌡️ ระวังอากาศร้อนจัด
                         </div>
-                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">เตือนดื่มน้ำสะอาด เลี่ยงแดดจัด</div>
+                        <div class="text-[14px] text-gray-500 mt-0.5 truncate">เตือนดื่มน้ำสะอาด เลี่ยงแดดจัด</div>
                     </button>
                     <button type="button" onclick="applyNormalPreset('service')"
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-emerald-700">🏥 บริการห้องปลอดฝุ่น
                         </div>
-                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">เปิดให้บริการ Safety Zone ที่ รพ.สต.
+                        <div class="text-[14px] text-gray-500 mt-0.5 truncate">เปิดให้บริการ Safety Zone ที่ รพ.สต.
                         </div>
                     </button>
                 </div>
@@ -1666,7 +1668,7 @@
                     <label class="text-xs font-bold text-gray-700">
                         ข้อความ SMS ที่จะส่ง (สามารถปรับแก้ได้):
                     </label>
-                    <span id="normal-char-count" class="text-[13px] text-gray-400 font-mono">0 ตัวอักษร</span>
+                    <span id="normal-char-count" class="text-[15px] text-gray-400 font-mono">0 ตัวอักษร</span>
                 </div>
                 <textarea id="normalSmsText" rows="4" oninput="updateNormalCharCount()"
                     class="w-full text-xs sm:text-sm p-3 bg-gray-50 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 font-sans leading-relaxed"></textarea>
@@ -1674,7 +1676,7 @@
 
             <!-- Footer Action -->
             <div class="flex justify-between items-center pt-3 border-t border-gray-100">
-                <div class="text-[13px] text-gray-500 flex items-center gap-1">
+                <div class="text-[15px] text-gray-500 flex items-center gap-1">
                     <span>📡</span> Gateway: CMU Bulk SMS Center
                 </div>
                 <div class="flex items-center gap-2">
@@ -1714,7 +1716,7 @@
                             class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-base shadow-2xs">👤</span>
                         <div>
                             <div class="font-bold text-gray-900 text-sm" id="specific-patient-name">-</div>
-                            <div class="text-[13px] text-gray-500 font-mono" id="specific-patient-meta">CID: - •
+                            <div class="text-[15px] text-gray-500 font-mono" id="specific-patient-meta">CID: - •
                                 เพศ/อายุ: -</div>
                         </div>
                     </div>
@@ -1742,29 +1744,29 @@
                         ข้อความด่วนสำหรับแพทย์/พยาบาล:
                     </span>
                     <button type="button" onclick="generateSpecificAiDraft()"
-                        class="text-[13px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 hover:underline">
+                        class="text-[15px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 hover:underline">
                         <span>✨</span> ใช้ AI ช่วยร่างข้อความ
                     </button>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-xs">
                     <button type="button"
                         onclick="insertSpecificText('กรุณามาพบแพทย์ที่ รพ.สต. เพื่อตรวจประเมินอาการเพิ่มเติม')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[15px] transition">
                         + นัดมาตรวจที่ รพ.สต.
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('หากมีอาการหอบเหนื่อย แน่นหน้าอก ให้พ่นยาขยายหลอดลมทันที')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[15px] transition">
                         + แนะนำใช้ยาพ่นฉุกเฉิน
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('ญาติสามารถมารับยาประจำตัวและหน้ากากอนามัย N95 เพิ่มเติมได้ที่ รพ.สต.')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[15px] transition">
                         + มารับยา/N95 เพิ่ม
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('หากอาการไม่ทุเลาหรือรุนแรงขึ้น ให้โทร 1669 ทันที')"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
+                        class="bg-gray-100 hover:bg-red-50 hover:text-red-800 border border-gray-200 px-2 py-1 rounded-md text-[15px] transition">
                         + โทร 1669 ฉุกเฉิน
                     </button>
                 </div>
@@ -1776,7 +1778,7 @@
                     <label class="text-xs font-bold text-gray-700 flex items-center gap-1.5">
                         <span>🩺</span> ข้อความที่พิมพ์โดยแพทย์ / พยาบาล:
                     </label>
-                    <span id="specific-char-count" class="text-[13px] text-gray-400 font-mono">0 ตัวอักษร</span>
+                    <span id="specific-char-count" class="text-[15px] text-gray-400 font-mono">0 ตัวอักษร</span>
                 </div>
                 <textarea id="specificSmsText" rows="5" oninput="updateSpecificCharCount()"
                     placeholder="พิมพ์คำแนะนำเฉพาะสำหรับผู้ป่วยรายนี้โดยแพทย์หรือพยาบาล เช่น แนะนำการปรับยา, การเฝ้าระวังอาการกำเริบ, หรือนัดหมายพิเศษ..."
@@ -1785,7 +1787,7 @@
 
             <!-- Footer Action -->
             <div class="flex justify-between items-center pt-3 border-t border-gray-100">
-                <div class="text-[13px] text-gray-500 flex items-center gap-1">
+                <div class="text-[15px] text-gray-500 flex items-center gap-1">
                     <span>👨‍⚕️</span> ผู้ส่ง: <span id="specific-sender-hosp" class="font-medium">รพ.สต.สันทราย</span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1816,12 +1818,12 @@
             </div>
             <div class="space-y-3 text-xs text-gray-700">
                 <div class="p-3 bg-gray-50 rounded-xl border border-gray-200/80 space-y-1.5">
-                    <div class="flex justify-between text-gray-500 text-[13px]">
+                    <div class="flex justify-between text-gray-500 text-[15px]">
                         <span>รหัสนักเรียน: <strong id="modal-student-id"
                                 class="text-gray-800 font-mono"></strong></span>
                         <span>ชั้นเรียน: <strong id="modal-student-class" class="text-gray-800"></strong></span>
                     </div>
-                    <div class="text-gray-500 text-[13px]">
+                    <div class="text-gray-500 text-[15px]">
                         <span>สถานศึกษา: <strong id="modal-student-school" class="text-gray-800"></strong></span>
                     </div>
                 </div>
@@ -1831,7 +1833,7 @@
                         class="p-3 bg-blue-50/50 rounded-xl border border-blue-200/60 text-gray-800 leading-relaxed font-medium">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2 text-[13px]">
+                <div class="grid grid-cols-2 gap-2 text-[15px]">
                     <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200">
                         <span class="text-gray-500 block">เวลาบันทึก:</span>
                         <strong id="modal-status-time" class="text-gray-900 font-mono"></strong>
@@ -1853,7 +1855,7 @@
                             <span>🕒</span> ประวัติและไทม์ไลน์สถานะวันนี้
                         </span>
                         <span id="modal-student-log-count"
-                            class="text-[12px] text-gray-500 font-semibold bg-gray-100 px-2 py-0.5 rounded-full">--</span>
+                            class="text-[14px] text-gray-500 font-semibold bg-gray-100 px-2 py-0.5 rounded-full">--</span>
                     </div>
                     <div id="modal-student-timeline-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                         <!-- Populated dynamically -->
@@ -1907,7 +1909,7 @@
                         <span>👤</span> เลือกนักเรียน <span class="text-rose-500">*</span>
                     </label>
                     <span id="submit-status-mode-badge"
-                        class="text-[13px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
+                        class="text-[15px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
                         เลือกจากรายชื่อ
                     </span>
                 </div>
@@ -1923,9 +1925,9 @@
                         <div class="flex items-center gap-2 flex-wrap">
                             <span id="preview-student-name" class="font-bold text-gray-900 text-sm">--</span>
                             <span id="preview-student-class"
-                                class="font-bold text-blue-700 bg-blue-100/70 px-2 py-0.2 rounded text-[13px]">--</span>
+                                class="font-bold text-blue-700 bg-blue-100/70 px-2 py-0.2 rounded text-[15px]">--</span>
                         </div>
-                        <div class="text-[13px] text-gray-500 flex items-center gap-2 flex-wrap">
+                        <div class="text-[15px] text-gray-500 flex items-center gap-2 flex-wrap">
                             <span>รหัส: <strong id="preview-student-id"
                                     class="font-mono text-gray-700">--</strong></span>
                             <span>•</span>
@@ -1934,7 +1936,7 @@
                         </div>
                     </div>
                     <div class="shrink-0 text-right">
-                        <span class="text-[12px] text-gray-400 block">สถานะปัจจุบัน</span>
+                        <span class="text-[14px] text-gray-400 block">สถานะปัจจุบัน</span>
                         <span id="preview-student-current-status"
                             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-800">
                             --
@@ -1955,7 +1957,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-emerald-300">
                         <span class="text-lg">✓</span>
                         <span class="text-xs font-black text-gray-800">มา</span>
-                        <span class="text-[12px] text-gray-400 font-normal">มาเรียนปกติ</span>
+                        <span class="text-[14px] text-gray-400 font-normal">มาเรียนปกติ</span>
                     </button>
 
                     <!-- 2. สาย -->
@@ -1963,7 +1965,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-amber-300">
                         <span class="text-lg">⏰</span>
                         <span class="text-xs font-black text-gray-800">สาย</span>
-                        <span class="text-[12px] text-gray-400 font-normal">มาหลังเวลา</span>
+                        <span class="text-[14px] text-gray-400 font-normal">มาหลังเวลา</span>
                     </button>
 
                     <!-- 3. ลา -->
@@ -1971,7 +1973,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-orange-300">
                         <span class="text-lg">📋</span>
                         <span class="text-xs font-black text-gray-800">ลา</span>
-                        <span class="text-[12px] text-gray-400 font-normal">ลาป่วย/ลากิจ</span>
+                        <span class="text-[14px] text-gray-400 font-normal">ลาป่วย/ลากิจ</span>
                     </button>
 
                     <!-- 4. ขาด -->
@@ -1979,7 +1981,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-rose-300">
                         <span class="text-lg">✕</span>
                         <span class="text-xs font-black text-gray-800">ขาด</span>
-                        <span class="text-[12px] text-gray-400 font-normal">ไม่แจ้งล่วงหน้า</span>
+                        <span class="text-[14px] text-gray-400 font-normal">ไม่แจ้งล่วงหน้า</span>
                     </button>
 
                     <!-- 5. ห้องพยาบาล -->
@@ -1987,7 +1989,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-purple-300 col-span-2 sm:col-span-1">
                         <span class="text-lg">🏥</span>
                         <span class="text-xs font-black text-gray-800">ห้องพยาบาล</span>
-                        <span class="text-[12px] text-gray-400 font-normal">ส่งพักรักษาตัว</span>
+                        <span class="text-[14px] text-gray-400 font-normal">ส่งพักรักษาตัว</span>
                     </button>
                 </div>
             </div>
@@ -2003,7 +2005,7 @@
                             class="w-full text-xs font-mono font-bold bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                             placeholder="เช่น 08:30 น.">
                         <button type="button" onclick="setCurrentTimeToStatusForm()"
-                            class="px-2.5 py-2 text-[13px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 shrink-0 transition"
+                            class="px-2.5 py-2 text-[15px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 shrink-0 transition"
                             title="ตั้งเวลาปัจจุบัน">
                             ตอนนี้
                         </button>
@@ -2016,7 +2018,7 @@
                     <input type="text" id="submit-status-recorder"
                         class="w-full text-xs font-medium bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                         placeholder="เช่น ครูวิภา (ครูประจำชั้น)">
-                    <div class="flex items-center gap-1 mt-1 flex-wrap text-[12px]">
+                    <div class="flex items-center gap-1 mt-1 flex-wrap text-[14px]">
                         <span class="text-gray-400">เลือกด่วน:</span>
                         <button type="button" onclick="setRecorderToStatusForm('ครูประจำชั้น')"
                             class="text-blue-600 hover:underline">ครูประจำชั้น</button>
@@ -2036,7 +2038,7 @@
                     <label for="submit-status-reason" class="font-bold text-gray-800">
                         เหตุผล / รายละเอียดอาการ / บันทึกการเช็คชื่อ <span class="text-rose-500">*</span>
                     </label>
-                    <span class="text-[12px] text-gray-400">คลิกข้อความด้านล่างเพื่อเติมด่วน</span>
+                    <span class="text-[14px] text-gray-400">คลิกข้อความด้านล่างเพื่อเติมด่วน</span>
                 </div>
                 <textarea id="submit-status-reason" rows="3"
                     class="w-full text-xs bg-gray-50 border border-gray-300 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white leading-relaxed"
@@ -2055,7 +2057,7 @@
                 <input type="text" id="submit-status-action"
                     class="w-full text-xs bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                     placeholder="เช่น เข้าเรียนตามปกติ, ให้พักผ่อนในห้องปลอดฝุ่น (Clean Air Room), โทรแจ้งผู้ปกครอง...">
-                <div class="flex flex-wrap gap-1 text-[12px] pt-0.5">
+                <div class="flex flex-wrap gap-1 text-[14px] pt-0.5">
                     <span class="text-gray-400 py-0.5">ตัวอย่าง:</span>
                     <button type="button" onclick="appendActionToStatusForm('เข้าเรียนตามตารางเรียนปกติ')"
                         class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-0.5 rounded-md transition">เข้าเรียนปกติ</button>
@@ -2125,37 +2127,37 @@
                 <!-- All -->
                 <button type="button" onclick="setDailyLogFilter('all')" id="btn-daily-filter-all"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-indigo-50 border-indigo-300 text-indigo-900 ring-2 ring-indigo-500/20 shadow-xs cursor-pointer">
-                    <span class="text-[12px] font-bold uppercase tracking-wider text-gray-500">ทั้งหมด</span>
+                    <span class="text-[14px] font-bold uppercase tracking-wider text-gray-500">ทั้งหมด</span>
                     <span id="daily-stat-all" class="text-base font-black text-indigo-800">14</span>
                 </button>
                 <!-- มา (ตรงเวลา) -->
                 <button type="button" onclick="setDailyLogFilter('มา')" id="btn-daily-filter-มา"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-emerald-300 text-gray-700 cursor-pointer">
-                    <span class="text-[12px] font-bold text-emerald-700">✓ ตรงเวลา</span>
+                    <span class="text-[14px] font-bold text-emerald-700">✓ ตรงเวลา</span>
                     <span id="daily-stat-มา" class="text-base font-black text-emerald-700">6</span>
                 </button>
                 <!-- สาย -->
                 <button type="button" onclick="setDailyLogFilter('สาย')" id="btn-daily-filter-สาย"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-amber-300 text-gray-700 cursor-pointer">
-                    <span class="text-[12px] font-bold text-amber-700">⏰ มาสาย</span>
+                    <span class="text-[14px] font-bold text-amber-700">⏰ มาสาย</span>
                     <span id="daily-stat-สาย" class="text-base font-black text-amber-700">2</span>
                 </button>
                 <!-- ห้องพยาบาล -->
                 <button type="button" onclick="setDailyLogFilter('ห้องพยาบาล')" id="btn-daily-filter-ห้องพยาบาล"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-purple-300 text-gray-700 cursor-pointer">
-                    <span class="text-[12px] font-bold text-purple-700">🏥 ห้องพยาบาล</span>
+                    <span class="text-[14px] font-bold text-purple-700">🏥 ห้องพยาบาล</span>
                     <span id="daily-stat-ห้องพยาบาล" class="text-base font-black text-purple-700">2</span>
                 </button>
                 <!-- ลา -->
                 <button type="button" onclick="setDailyLogFilter('ลา')" id="btn-daily-filter-ลา"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-orange-300 text-gray-700 cursor-pointer">
-                    <span class="text-[12px] font-bold text-orange-700">📋 ลา</span>
+                    <span class="text-[14px] font-bold text-orange-700">📋 ลา</span>
                     <span id="daily-stat-ลา" class="text-base font-black text-orange-700">2</span>
                 </button>
                 <!-- ขาด -->
                 <button type="button" onclick="setDailyLogFilter('ขาด')" id="btn-daily-filter-ขาด"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-rose-300 text-gray-700 cursor-pointer">
-                    <span class="text-[12px] font-bold text-rose-700">✕ ขาด</span>
+                    <span class="text-[14px] font-bold text-rose-700">✕ ขาด</span>
                     <span id="daily-stat-ขาด" class="text-base font-black text-rose-700">2</span>
                 </button>
             </div>
@@ -3364,14 +3366,14 @@
             const isArea = (pm25MapDisplayMode === 'area');
             if (pinBtn) {
                 pinBtn.className = !isArea
-                    ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[13px] shadow-2xs transition cursor-pointer'
-                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer';
+                    ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[15px] shadow-2xs transition cursor-pointer'
+                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[15px] transition cursor-pointer';
                 pinBtn.setAttribute('aria-pressed', String(!isArea));
             }
             if (areaBtn) {
                 areaBtn.className = isArea
-                    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold text-[13px] shadow-2xs transition cursor-pointer'
-                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer';
+                    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold text-[15px] shadow-2xs transition cursor-pointer'
+                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[15px] transition cursor-pointer';
                 areaBtn.setAttribute('aria-pressed', String(isArea));
             }
         }
@@ -3559,14 +3561,14 @@
                 circle5km.bindPopup(`
                     <div class="p-1 min-w-[225px]">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[12px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">พื้นที่ฝุ่นรัศมี 5 กม.</span>
-                            ${st.dist && st.dist !== 'สถานีเครือข่าย' ? `<span class="text-[12px] font-bold text-gray-500">ห่างจุดหลัก ${st.dist}</span>` : ''}
+                            <span class="text-[14px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">พื้นที่ฝุ่นรัศมี 5 กม.</span>
+                            ${st.dist && st.dist !== 'สถานีเครือข่าย' ? `<span class="text-[14px] font-bold text-gray-500">ห่างจุดหลัก ${st.dist}</span>` : ''}
                         </div>
                         <h4 class="font-extrabold text-gray-900 text-sm leading-snug">${areaShortName}</h4>
-                        <p class="text-[13px] text-gray-500 mt-0.5">สถานีตรวจวัด: ${st.name} (ครอบคลุมรัศมี 5 กม.)</p>
+                        <p class="text-[15px] text-gray-500 mt-0.5">สถานีตรวจวัด: ${st.name} (ครอบคลุมรัศมี 5 กม.)</p>
                         <div class="mt-2.5 p-2.5 rounded-xl flex items-center justify-between border ${style.badge}">
                             <div>
-                                <span class="text-[12px] font-bold uppercase tracking-wider block opacity-75">ค่าฝุ่น PM2.5 ในพื้นที่</span>
+                                <span class="text-[14px] font-bold uppercase tracking-wider block opacity-75">ค่าฝุ่น PM2.5 ในพื้นที่</span>
                                 <span class="text-xl font-black">${st.pm25} <span class="text-xs font-normal">µg/m³</span></span>
                             </div>
                             <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white shadow-2xs ${style.bg}">
@@ -3590,10 +3592,10 @@
                         <div class="flex flex-col items-center pointer-events-none select-none">
                             <div class="px-2.5 py-1 rounded-xl border-2 border-white shadow-lg flex flex-col items-center leading-tight"
                                  style="background:${hex.textBg}; color:${hex.textColor};">
-                                <span class="text-[12px] font-bold opacity-90 whitespace-nowrap max-w-[115px] truncate">${areaShortName}</span>
+                                <span class="text-[14px] font-bold opacity-90 whitespace-nowrap max-w-[115px] truncate">${areaShortName}</span>
                                 <div class="flex items-baseline gap-0.5">
                                     <span class="text-sm font-black tracking-tight">${st.pm25}</span>
-                                    <span class="text-[12px] font-bold opacity-85">µg/m³</span>
+                                    <span class="text-[14px] font-bold opacity-85">µg/m³</span>
                                 </div>
                             </div>
                         </div>
@@ -3759,7 +3761,7 @@
                         <span class="w-2.5 h-2.5 rounded-sm border border-indigo-600 bg-indigo-200"></span>
                         <span class="text-indigo-900 font-bold">ขอบเขต ${user.responsibleTambon || user.tambonName} (${user.areaSqKm || ''} ตร.กม.)</span>
                     `;
-                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[13px] font-semibold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200 shadow-2xs';
+                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[15px] font-semibold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200 shadow-2xs';
                 }
             } else {
                 document.getElementById('active-station-count').textContent = `${user.stations.length} สถานีใกล้เคียง · ${getAllStations().length} สถานีทั้งหมด`;
@@ -3769,7 +3771,7 @@
                         <span class="w-2.5 h-2.5 rounded-full border border-blue-500 border-dashed bg-blue-100"></span>
                         <span>${labelText}</span>
                     `;
-                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs';
+                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs';
                 }
             }
 
@@ -3782,7 +3784,7 @@
                         </div>
                         <span class="absolute -bottom-1 w-3 h-3 bg-blue-800 rotate-45"></span>
                     </div>
-                    <span class="${isGovOffice ? 'bg-indigo-900/90' : 'bg-blue-900/90'} text-white text-[12px] font-bold px-2 py-0.5 rounded-full mt-1.5 shadow-md whitespace-nowrap">
+                    <span class="${isGovOffice ? 'bg-indigo-900/90' : 'bg-blue-900/90'} text-white text-[14px] font-bold px-2 py-0.5 rounded-full mt-1.5 shadow-md whitespace-nowrap">
                         ${user.name}
                     </span>
                 </div>
@@ -3798,12 +3800,12 @@
             const userMarker = L.marker([user.lat, user.lng], { icon: userIcon, zIndexOffset: 1000 }).addTo(markersLayer);
             userMarker.bindPopup(`
                 <div class="p-1">
-                    <span class="text-[12px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                    <span class="text-[14px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                         พื้นที่ใช้งานหลัก (${user.type === 'Gov Office' ? 'หน่วยงานภาครัฐ/อปท.' : (user.type === 'Hospital' ? 'สถานพยาบาล' : 'สถานศึกษา')})
                     </span>
                     <h4 class="font-extrabold text-gray-900 text-sm mt-1">${user.name}</h4>
                     <p class="text-xs text-gray-500">${user.desc}</p>
-                    <div class="mt-2 text-[13px] text-gray-600 flex items-center gap-1 bg-gray-50 p-1.5 rounded-lg border border-gray-100">
+                    <div class="mt-2 text-[15px] text-gray-600 flex items-center gap-1 bg-gray-50 p-1.5 rounded-lg border border-gray-100">
                         <span>📍 พิกัด:</span>
                         <span class="font-mono font-semibold">${user.lat.toFixed(4)}, ${user.lng.toFixed(4)}</span>
                     </div>
@@ -3890,7 +3892,7 @@
                         <div class="flex items-center justify-center w-9 h-9 rounded-full border-[2.5px] border-white shadow-md text-xs font-black ${style.bg} ${style.text} transition-transform hover:scale-125">
                             ${st.pm25}
                         </div>
-                        ${distLabel ? `<span class="bg-gray-900/80 text-white text-[12px] px-1.5 py-0.2 rounded mt-0.5 whitespace-nowrap shadow-sm">${distLabel}</span>` : ''}
+                        ${distLabel ? `<span class="bg-gray-900/80 text-white text-[14px] px-1.5 py-0.2 rounded mt-0.5 whitespace-nowrap shadow-sm">${distLabel}</span>` : ''}
                     </div>
                 `,
                 iconSize: [36, 46],
@@ -3903,13 +3905,13 @@
             marker.bindPopup(`
                 <div class="p-1">
                     <div class="flex items-center justify-between gap-3 mb-1">
-                        <span class="text-[12px] font-bold text-gray-400 uppercase tracking-wider">${st.type || 'สถานีตรวจวัด'}</span>
-                        ${st.dist ? `<span class="text-[12px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">ห่าง ${st.dist}</span>` : ''}
+                        <span class="text-[14px] font-bold text-gray-400 uppercase tracking-wider">${st.type || 'สถานีตรวจวัด'}</span>
+                        ${st.dist ? `<span class="text-[14px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">ห่าง ${st.dist}</span>` : ''}
                     </div>
                     <h4 class="font-extrabold text-gray-900 text-sm leading-snug">${st.name}</h4>
                     <div class="mt-2.5 p-2 rounded-xl flex items-center justify-between border ${style.badge}">
                         <div>
-                            <span class="text-[12px] font-bold uppercase tracking-wider block opacity-75">PM2.5 ขณะนี้</span>
+                            <span class="text-[14px] font-bold uppercase tracking-wider block opacity-75">PM2.5 ขณะนี้</span>
                             <span class="text-xl font-black">${st.pm25} <span class="text-xs font-normal">µg/m³</span></span>
                         </div>
                         <span class="px-2 py-1 rounded-lg text-xs font-bold text-white shadow-2xs ${style.bg}">
@@ -3988,7 +3990,7 @@
                             </div>
                             <span class="absolute -bottom-1.5 w-3.5 h-3.5 bg-rose-800 rotate-45"></span>
                         </div>
-                        <span class="bg-rose-950/90 text-white text-[12px] font-black px-2.5 py-0.5 rounded-full mt-1.5 shadow-lg whitespace-nowrap">
+                        <span class="bg-rose-950/90 text-white text-[14px] font-black px-2.5 py-0.5 rounded-full mt-1.5 shadow-lg whitespace-nowrap">
                             ตำแหน่งที่ปักหมุด (ลากได้)
                         </span>
                     </div>
@@ -4060,12 +4062,12 @@
 
             studentHomeMarker.bindPopup(`
                 <div class="p-1 min-w-[220px]">
-                    <span class="text-[12px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
+                    <span class="text-[14px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
                         ตำแหน่งที่ปักหมุด
                     </span>
                     <h4 class="font-extrabold text-gray-900 text-sm mt-1">ตำแหน่งที่ปักหมุด</h4>
                     <p class="text-xs text-gray-500 mt-0.5">ห่างจาก ${currentSite.name}: <strong>${distFromSchoolText}</strong></p>
-                    <div class="mt-2 text-[13px] bg-rose-50/70 p-2 rounded-lg border border-rose-100 text-rose-900">
+                    <div class="mt-2 text-[15px] bg-rose-50/70 p-2 rounded-lg border border-rose-100 text-rose-900">
                         <span class="font-bold">สถานีใกล้สุด:</span> ${top3[0]?.name}<br>
                         <span class="font-bold">ระยะทาง:</span> ${top3[0]?.distKm < 1 ? Math.round(top3[0]?.distMeters) + ' ม.' : top3[0]?.distKm.toFixed(2) + ' กม.'} (PM2.5: ${top3[0]?.pm25} µg/m³)
                     </div>
@@ -4115,12 +4117,12 @@
             if (isGov && currentSite.tambonPolygon) {
                 distLabel.textContent = `เทียบกับ ${currentSite.name}`;
                 distIcon.textContent = '🏛️';
-                distVal.innerHTML = `${distFromSchoolText} ${isInsideJurisdiction ? '<span class="text-[12px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-bold ml-1">ในเขตตำบล</span>' : '<span class="text-[12px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">นอกเขตตำบล</span>'}`;
+                distVal.innerHTML = `${distFromSchoolText} ${isInsideJurisdiction ? '<span class="text-[14px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-bold ml-1">ในเขตตำบล</span>' : '<span class="text-[14px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">นอกเขตตำบล</span>'}`;
             } else {
                 const orgLabel = currentSite.type === 'Hospital' ? 'สถานพยาบาล' : (currentSite.type === 'Gov Office' ? 'หน่วยงาน' : 'โรงเรียน');
                 distLabel.textContent = `ห่างจาก${orgLabel}`;
                 distIcon.textContent = currentSite.type === 'Hospital' ? '🏥' : (currentSite.type === 'Gov Office' ? '🏛️' : '🏫');
-                distVal.innerHTML = `${distFromSchoolText} ${distFromSchoolKm <= 5.0 ? '<span class="text-[12px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-bold ml-1">ในรัศมี 5 กม.</span>' : '<span class="text-[12px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">เกิน 5 กม.</span>'}`;
+                distVal.innerHTML = `${distFromSchoolText} ${distFromSchoolKm <= 5.0 ? '<span class="text-[14px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-bold ml-1">ในรัศมี 5 กม.</span>' : '<span class="text-[14px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">เกิน 5 กม.</span>'}`;
             }
             coords.textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
 
@@ -4149,12 +4151,12 @@
 
                 card.innerHTML = `
                     <div class="flex items-center gap-2.5 truncate">
-                        <span class="w-5 h-5 rounded-full flex items-center justify-center font-black text-[12px] shrink-0 ${rankBadgeColors[idx]}">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center font-black text-[14px] shrink-0 ${rankBadgeColors[idx]}">
                             ${idx + 1}
                         </span>
                         <div class="truncate">
                             <h5 class="font-extrabold text-gray-900 text-xs truncate leading-tight">${st.name}</h5>
-                            <span class="text-[12px] text-gray-500">${st.type || 'เซนเซอร์'} • ห่าง <strong>${distText}</strong></span>
+                            <span class="text-[14px] text-gray-500">${st.type || 'เซนเซอร์'} • ห่าง <strong>${distText}</strong></span>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -4178,7 +4180,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-blue-800">
                         <span>💙</span> อากาศดีมาก (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[13px] text-blue-700 mt-1 leading-relaxed">
+                    <p class="text-[15px] text-blue-700 mt-1 leading-relaxed">
                         คุณภาพอากาศรอบบ้านนักเรียนอยู่ในเกณฑ์ดีมาก สามารถทำกิจกรรมกลางแจ้ง เดินทางไป-กลับได้ตามปกติ
                     </p>
                 `;
@@ -4188,7 +4190,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-green-800">
                         <span>💚</span> อากาศปานกลาง (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[13px] text-green-700 mt-1 leading-relaxed">
+                    <p class="text-[15px] text-green-700 mt-1 leading-relaxed">
                         นักเรียนทั่วไปทำกิจกรรมได้ตามปกติ นักเรียนกลุ่มเสี่ยง (หอบหืด/ภูมิแพ้) ควรสังเกตอาการ
                     </p>
                 `;
@@ -4198,7 +4200,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-orange-800">
                         <span>⚠️</span> เริ่มมีผลกระทบต่อสุขภาพ (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[13px] text-orange-800 mt-1 leading-relaxed">
+                    <p class="text-[15px] text-orange-800 mt-1 leading-relaxed">
                         <strong>คำแนะนำ:</strong> แนะนำให้นักเรียนสวมหน้ากากป้องกันฝุ่นเมื่อเดินทาง งดกิจกรรมกลางแจ้งที่ใช้แรงมาก
                     </p>
                 `;
@@ -4208,7 +4210,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-red-800">
                         <span>🚨</span> มีผลกระทบต่อสุขภาพอย่างมีนัยสำคัญ (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[13px] text-red-800 mt-1 leading-relaxed">
+                    <p class="text-[15px] text-red-800 mt-1 leading-relaxed">
                         <strong>มาตรการเร่งด่วน:</strong> จัดห้องเรียนปลอดฝุ่น (Clean Air Shelter) แจกจ่ายหน้ากาก N95 และประสาน อปท./รพ.สต. ในพื้นที่
                     </p>
                 `;
@@ -6217,8 +6219,8 @@
             let footerActionHtml = '';
             if (!isGov && !isHospital && !isSchool) {
                 footerActionHtml = isSelected
-                    ? '<span class="bg-sky-600 text-white font-bold text-[12px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
-                    : '<span class="text-gray-400 text-[12px] hover:text-sky-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
+                    ? '<span class="bg-sky-600 text-white font-bold text-[14px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
+                    : '<span class="text-gray-400 text-[14px] hover:text-sky-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
             }
 
             return `
@@ -6228,12 +6230,12 @@
                     <!-- Header -->
                     <div class="px-3.5 py-2 bg-gradient-to-br ${c.gradientClass} border-b flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="${c.badgeClass} text-[12px] font-black px-2 py-0.5 rounded-full shadow-2xs">${airRisk.colorName}</span>
-                            <span class="text-[13px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${airRisk.range}</span>
+                            <span class="${c.badgeClass} text-[14px] font-black px-2 py-0.5 rounded-full shadow-2xs">${airRisk.colorName}</span>
+                            <span class="text-[15px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${airRisk.range}</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <div class="text-sm font-black ${c.titleColorClass} leading-none">${airRisk.name}</div>
-                            <div class="text-[12px] ${c.subtitleColorClass} font-medium leading-none truncate">ฝุ่น PM2.5 • ${c.subtitleText}</div>
+                            <div class="text-[14px] ${c.subtitleColorClass} font-medium leading-none truncate">ฝุ่น PM2.5 • ${c.subtitleText}</div>
                         </div>
                     </div>
 
@@ -6242,17 +6244,17 @@
                         <div class="bg-sky-50/80 rounded-lg px-3 py-1.5 border border-sky-200/90 shadow-2xs flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md ${c.iconBgClass} text-white flex items-center justify-center font-black text-xs shrink-0">💨</span>
-                                <span class="text-[13px] font-bold text-gray-700">${isHospital ? 'ค่าฝุ่น PM2.5 ประจำสถานพยาบาล' : (isSchool ? 'ค่าฝุ่น PM2.5 ประจำสถานศึกษา' : 'ค่าฝุ่น PM2.5 ตรวจวัดจริง')}</span>
+                                <span class="text-[15px] font-bold text-gray-700">${isHospital ? 'ค่าฝุ่น PM2.5 ประจำสถานพยาบาล' : (isSchool ? 'ค่าฝุ่น PM2.5 ประจำสถานศึกษา' : 'ค่าฝุ่น PM2.5 ตรวจวัดจริง')}</span>
                             </div>
                             <div class="flex items-baseline gap-1">
                                 <span class="text-lg font-black ${c.valColorClass} font-mono leading-none">${pmVal}</span>
-                                <span class="text-[12px] font-bold text-gray-500">µg/m³</span>
+                                <span class="text-[14px] font-bold text-gray-500">µg/m³</span>
                             </div>
                         </div>
 
                         <!-- Advice -->
-                        <div class="text-[13px] text-gray-600 leading-snug space-y-0.5">
-                            <div class="font-bold text-gray-700 text-[13px] flex items-center gap-1">
+                        <div class="text-[15px] text-gray-600 leading-snug space-y-0.5">
+                            <div class="font-bold text-gray-700 text-[15px] flex items-center gap-1">
                                 <span>📋</span> คำแนะนำการปฏิบัติ:
                             </div>
                             <div class="pl-1 text-gray-600">${c.advice1}</div>
@@ -6263,19 +6265,19 @@
                         <div class="pt-2 border-t border-gray-100 space-y-1.5 mt-auto">
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="bg-gray-50 border border-gray-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[12px] font-semibold text-gray-600 flex items-center gap-1">
+                                    <span class="text-[14px] font-semibold text-gray-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ทั่วไป
                                     </span>
-                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[14px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                                 <div class="bg-red-50/60 border border-red-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[12px] font-bold text-red-600 flex items-center gap-1">
+                                    <span class="text-[14px] font-bold text-red-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> กลุ่มเสี่ยง
                                     </span>
-                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[14px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                             </div>
-                            <div class="text-[12px] text-gray-500 font-medium flex items-center justify-between">
+                            <div class="text-[14px] text-gray-500 font-medium flex items-center justify-between">
                                 <span>${totalLabel}: <strong class="text-gray-800 font-bold">${totalCount}</strong> ${unit}</span>
                                 ${footerActionHtml}
                             </div>
@@ -6350,8 +6352,8 @@
             let footerActionHtml = '';
             if (!isGov && !isHospital && !isSchool) {
                 footerActionHtml = isSelected
-                    ? '<span class="bg-amber-600 text-white font-bold text-[12px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
-                    : '<span class="text-gray-400 text-[12px] hover:text-amber-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
+                    ? '<span class="bg-amber-600 text-white font-bold text-[14px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
+                    : '<span class="text-gray-400 text-[14px] hover:text-amber-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
             }
 
             return `
@@ -6361,12 +6363,12 @@
                     <!-- Header -->
                     <div class="px-3.5 py-2 bg-gradient-to-br ${c.gradientClass} border-b flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="${c.badgeClass} text-[12px] font-black px-2 py-0.5 rounded-full shadow-2xs">ระดับ${tempRisk.name}</span>
-                            <span class="text-[13px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${tempRisk.range}</span>
+                            <span class="${c.badgeClass} text-[14px] font-black px-2 py-0.5 rounded-full shadow-2xs">ระดับ${tempRisk.name}</span>
+                            <span class="text-[15px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${tempRisk.range}</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <div class="text-sm font-black ${c.titleColorClass} leading-none">ระดับ${tempRisk.name}</div>
-                            <div class="text-[12px] ${c.subtitleColorClass} font-medium leading-none truncate">ดัชนีความร้อน • ${c.subtitleText}</div>
+                            <div class="text-[14px] ${c.subtitleColorClass} font-medium leading-none truncate">ดัชนีความร้อน • ${c.subtitleText}</div>
                         </div>
                     </div>
 
@@ -6375,17 +6377,17 @@
                         <div class="bg-amber-50/80 rounded-lg px-3 py-1.5 border border-amber-200/90 shadow-2xs flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md ${c.iconBgClass} text-white flex items-center justify-center font-black text-xs shrink-0">🌡️</span>
-                                <span class="text-[13px] font-bold text-gray-700">${isHospital ? 'ดัชนีความร้อนประจำสถานพยาบาล' : (isSchool ? 'ดัชนีความร้อนประจำสถานศึกษา' : 'ดัชนีความร้อนตรวจวัดจริง')}</span>
+                                <span class="text-[15px] font-bold text-gray-700">${isHospital ? 'ดัชนีความร้อนประจำสถานพยาบาล' : (isSchool ? 'ดัชนีความร้อนประจำสถานศึกษา' : 'ดัชนีความร้อนตรวจวัดจริง')}</span>
                             </div>
                             <div class="flex items-baseline gap-1">
                                 <span class="text-lg font-black ${c.valColorClass} font-mono leading-none">${tempVal}</span>
-                                <span class="text-[12px] font-bold text-gray-500">°C</span>
+                                <span class="text-[14px] font-bold text-gray-500">°C</span>
                             </div>
                         </div>
 
                         <!-- Advice -->
-                        <div class="text-[13px] text-gray-600 leading-snug space-y-0.5">
-                            <div class="font-bold text-gray-700 text-[13px] flex items-center gap-1">
+                        <div class="text-[15px] text-gray-600 leading-snug space-y-0.5">
+                            <div class="font-bold text-gray-700 text-[15px] flex items-center gap-1">
                                 <span>📋</span> คำแนะนำการปฏิบัติ:
                             </div>
                             <div class="pl-1 text-gray-600">${c.impactText}</div>
@@ -6396,19 +6398,19 @@
                         <div class="pt-2 border-t border-gray-100 space-y-1.5 mt-auto">
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="bg-gray-50 border border-gray-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[12px] font-semibold text-gray-600 flex items-center gap-1">
+                                    <span class="text-[14px] font-semibold text-gray-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ทั่วไป
                                     </span>
-                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[14px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                                 <div class="bg-red-50/60 border border-red-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[12px] font-bold text-red-600 flex items-center gap-1">
+                                    <span class="text-[14px] font-bold text-red-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> กลุ่มเสี่ยง
                                     </span>
-                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[14px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                             </div>
-                            <div class="text-[12px] text-gray-500 font-medium flex items-center justify-between">
+                            <div class="text-[14px] text-gray-500 font-medium flex items-center justify-between">
                                 <span>${totalLabel}: <strong class="text-gray-800 font-bold">${totalCount}</strong> ${unit}</span>
                                 ${footerActionHtml}
                             </div>
@@ -6473,7 +6475,7 @@
                                 </span>
                                 <div>
                                     <h4 class="text-xs sm:text-sm font-black text-purple-950 leading-none">${entityTitle}</h4>
-                                    <p class="text-[13px] text-gray-500 mt-1 leading-none">
+                                    <p class="text-[15px] text-gray-500 mt-1 leading-none">
                                         ${entitySubtitle}
                                     </p>
                                 </div>
@@ -6487,7 +6489,7 @@
                                     title="${hospitalBothRiskFilterActive ? 'คลิกเพื่อยกเลิกการกรองกลุ่มเสี่ยงทั้งสองด้าน' : 'คลิกเพื่อกรองตารางรายชื่อแสดงเฉพาะกลุ่มเสี่ยงทั้งสองด้าน'}">
                                     <span>${hospitalBothRiskFilterActive ? '✓' : '🔍'}</span>
                                     <span>${hospitalBothRiskFilterActive ? 'กำลังกรองเฉพาะกลุ่มนี้' : 'กรองเฉพาะกลุ่มนี้'}</span>
-                                    <span class="${hospitalBothRiskFilterActive ? 'bg-purple-800 text-purple-100' : 'bg-purple-100 text-purple-800'} text-[12px] font-mono px-1.5 py-0.2 rounded-full font-black">${bothRiskCount}</span>
+                                    <span class="${hospitalBothRiskFilterActive ? 'bg-purple-800 text-purple-100' : 'bg-purple-100 text-purple-800'} text-[14px] font-mono px-1.5 py-0.2 rounded-full font-black">${bothRiskCount}</span>
                                 </button>
                             </div>
                         </div>
@@ -6497,7 +6499,7 @@
                             <div class="flex items-center gap-3 shrink-0">
                                 <div class="bg-gradient-to-br from-purple-50 to-indigo-50/60 rounded-xl px-4 py-2.5 border border-purple-200/90 shadow-2xs flex items-center gap-3.5">
                                     <div class="flex flex-col">
-                                        <span class="text-[12px] font-bold text-purple-900 uppercase tracking-wider">${entityMetric}</span>
+                                        <span class="text-[14px] font-bold text-purple-900 uppercase tracking-wider">${entityMetric}</span>
                                         <div class="flex items-baseline gap-1 mt-0.5">
                                             <span class="text-2xl sm:text-3xl font-black text-purple-700 font-mono leading-none">${bothRiskCount}</span>
                                             <span class="text-xs font-bold text-gray-600">${unit}</span>
@@ -6505,7 +6507,7 @@
                                     </div>
                                     <div class="border-l border-purple-200 pl-3.5 flex flex-col justify-center">
                                         <div class="text-xs font-black text-purple-800 font-mono">${bothRiskPct}%</div>
-                                        <div class="text-[12px] text-gray-500 font-medium">จากทั้งหมด ${totalCount} ${unit}</div>
+                                        <div class="text-[14px] text-gray-500 font-medium">จากทั้งหมด ${totalCount} ${unit}</div>
                                     </div>
                                 </div>
                             </div>
@@ -6515,7 +6517,7 @@
                                     <span>📋</span>
                                     <span>แนวทางการเฝ้าระวังและการดูแล:</span>
                                 </div>
-                                <p class="text-gray-600 text-[13px] leading-relaxed">
+                                <p class="text-gray-600 text-[15px] leading-relaxed">
                                     ${guidance}
                                 </p>
                             </div>
@@ -6607,7 +6609,7 @@
 
                 const headerActionHtml = isGov
                     ? ''
-                    : `<span class="text-[13px] text-gray-400 hidden md:inline">คลิกที่กล่องเพื่อกรองตารางรายชื่อ</span>`;
+                    : `<span class="text-[15px] text-gray-400 hidden md:inline">คลิกที่กล่องเพื่อกรองตารางรายชื่อ</span>`;
 
                 cardsHtml += `
                     <div class="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden transition hover:shadow-xs">
@@ -6621,7 +6623,7 @@
                                     <div class="flex items-center gap-2">
                                         <h4 class="text-sm font-black text-gray-900 leading-none">${st.name}</h4>
                                     </div>
-                                    <p class="text-[13px] text-gray-500 mt-0.5 leading-none">
+                                    <p class="text-[15px] text-gray-500 mt-0.5 leading-none">
                                         พิกัด: ${st.lat.toFixed(4)}, ${st.lng.toFixed(4)} ${patientSubText}
                                     </p>
                                 </div>
@@ -6907,12 +6909,12 @@
                 const isTempRisk = isTempRiskPatient(p);
 
                 const airGroupTag = isAirRisk
-                    ? `<span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[12px] font-bold px-2 py-0.5 rounded border border-sky-300 shadow-2xs">● กลุ่มเสี่ยงฝุ่น</span>`
-                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[12px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปฝุ่น</span>`;
+                    ? `<span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[14px] font-bold px-2 py-0.5 rounded border border-sky-300 shadow-2xs">● กลุ่มเสี่ยงฝุ่น</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[14px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปฝุ่น</span>`;
 
                 const tempGroupTag = isTempRisk
-                    ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[12px] font-bold px-2 py-0.5 rounded border border-amber-300 shadow-2xs">● กลุ่มเสี่ยงความร้อน</span>`
-                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[12px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปความร้อน</span>`;
+                    ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[14px] font-bold px-2 py-0.5 rounded border border-amber-300 shadow-2xs">● กลุ่มเสี่ยงความร้อน</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[14px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปความร้อน</span>`;
 
                 const contactBtnLabel = p.isStudent ? 'บันทึกการดูแล' : 'Log Contact';
                 const smsBtnLabel = p.isStudent ? 'แจ้งผู้ปกครอง' : (isGovMode ? 'SMS ประชาชน' : 'ข้อความเฉพาะราย');
@@ -6933,7 +6935,7 @@
                     : `
                         <td class="px-5 py-3.5 whitespace-nowrap">
                             <div class="text-xs font-semibold text-gray-900 max-w-[200px] truncate" title="${entryEscape(stName)}">${entryEscape(stName)}</div>
-                            <div class="text-[13px] text-gray-500 mt-0.5">PM2.5: <b>${stPm}</b> · Temp: <b>${stTemp}°C</b></div>
+                            <div class="text-[15px] text-gray-500 mt-0.5">PM2.5: <b>${stPm}</b> · Temp: <b>${stTemp}°C</b></div>
                         </td>
                     `;
 
@@ -8457,7 +8459,7 @@
                                     class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${cfg.badgeClass} cursor-pointer shadow-2xs transition transform hover:scale-105">
                                     <span>${cfg.icon}</span>
                                     <span>${s.status}</span>
-                                    ${hasHover ? '<span class="text-[12px] opacity-70">ℹ️</span>' : ''}
+                                    ${hasHover ? '<span class="text-[14px] opacity-70">ℹ️</span>' : ''}
                                 </button>
 
                                 ${hasHover ? `
@@ -8467,14 +8469,14 @@
                                             <span class="w-2.5 h-2.5 rounded-full ${cfg.dotColor} animate-pulse"></span>
                                             <span>${cfg.title}</span>
                                         </div>
-                                        <span class="text-[12px] text-gray-300 font-mono bg-white/10 px-1.5 py-0.5 rounded">${entryEscape(s.statusDetail.time)}</span>
+                                        <span class="text-[14px] text-gray-300 font-mono bg-white/10 px-1.5 py-0.5 rounded">${entryEscape(s.statusDetail.time)}</span>
                                     </div>
                                     <div class="space-y-2 text-gray-200 text-xs">
                                         <div>
-                                            <span class="text-[12px] font-bold text-blue-200 block mb-0.5 uppercase tracking-wider">เหตุผลที่บันทึกสถานะ:</span>
+                                            <span class="text-[14px] font-bold text-blue-200 block mb-0.5 uppercase tracking-wider">เหตุผลที่บันทึกสถานะ:</span>
                                             <p class="text-white font-medium bg-white/10 rounded-lg p-2 border border-white/10 text-xs leading-relaxed">${entryEscape(s.statusDetail.reason)}</p>
                                         </div>
-                                        <div class="grid grid-cols-2 gap-2 text-[12px]">
+                                        <div class="grid grid-cols-2 gap-2 text-[14px]">
                                             <div class="bg-white/5 rounded-lg p-1.5 border border-white/5">
                                                 <span class="text-gray-400 block">ผู้บันทึก:</span>
                                                 <strong class="text-white font-semibold block truncate">${entryEscape(s.statusDetail.recordedBy)}</strong>
@@ -8485,11 +8487,11 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <span class="text-[12px] font-bold text-emerald-300 block mb-0.5 uppercase tracking-wider">การดำเนินการ / การดูแล:</span>
-                                            <p class="text-emerald-200 text-[13px] font-medium bg-emerald-950/50 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">${entryEscape(s.statusDetail.actionTaken)}</p>
+                                            <span class="text-[14px] font-bold text-emerald-300 block mb-0.5 uppercase tracking-wider">การดำเนินการ / การดูแล:</span>
+                                            <p class="text-emerald-200 text-[15px] font-medium bg-emerald-950/50 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">${entryEscape(s.statusDetail.actionTaken)}</p>
                                         </div>
                                     </div>
-                                    <div class="mt-2.5 pt-2 border-t border-gray-700/60 flex items-center justify-between text-[12px] text-gray-400">
+                                    <div class="mt-2.5 pt-2 border-t border-gray-700/60 flex items-center justify-between text-[14px] text-gray-400">
                                         <span class="text-blue-300 font-medium">💡 คลิกที่ปุ่มเพื่อดูหน้าต่างเต็ม</span>
                                         <span>LHS School</span>
                                     </div>
@@ -8614,13 +8616,13 @@
                     timelineContainer.innerHTML = studentLogs.map(l => {
                         const col = statusColors[l.status] || 'bg-gray-100 text-gray-800';
                         return `
-                            <div class="p-2 bg-gray-50 rounded-lg border border-gray-200/80 text-[13px] space-y-1">
+                            <div class="p-2 bg-gray-50 rounded-lg border border-gray-200/80 text-[15px] space-y-1">
                                 <div class="flex items-center justify-between">
-                                    <span class="px-2 py-0.5 rounded-full font-bold ${col} text-[12px]">${l.status}</span>
+                                    <span class="px-2 py-0.5 rounded-full font-bold ${col} text-[14px]">${l.status}</span>
                                     <span class="font-mono text-gray-600 font-bold">${l.time}</span>
                                 </div>
                                 <p class="text-gray-800 font-medium leading-tight">${entryEscape(l.reason)}</p>
-                                <div class="flex items-center justify-between text-[12px] text-gray-400 pt-0.5">
+                                <div class="flex items-center justify-between text-[14px] text-gray-400 pt-0.5">
                                     <span class="text-emerald-700">${entryEscape(l.actionTaken || '-')}</span>
                                     <span class="text-gray-500">${entryEscape(l.recordedBy)}</span>
                                 </div>
@@ -8772,7 +8774,7 @@
             if (container && preset) {
                 container.innerHTML = preset.reasons.map((r, i) => `
                     <button type="button" onclick="setReasonToStatusForm('${r.replace(/'/g, "\\'")}')"
-                        class="text-[13px] font-medium bg-gray-100 hover:bg-blue-50 hover:text-blue-700 text-gray-700 border border-gray-200 hover:border-blue-300 px-2.5 py-1 rounded-lg transition text-left">
+                        class="text-[15px] font-medium bg-gray-100 hover:bg-blue-50 hover:text-blue-700 text-gray-700 border border-gray-200 hover:border-blue-300 px-2.5 py-1 rounded-lg transition text-left">
                         • ${r}
                     </button>
                 `).join('');
@@ -9106,20 +9108,20 @@
                                     <span>⏰</span> ${l.time}
                                 </span>
                                 <span class="text-xs font-bold text-gray-900">${entryEscape(l.studentName)}</span>
-                                <span class="text-[13px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded">${entryEscape(l.gradeClass)}</span>
-                                <span class="font-mono text-[13px] text-gray-400">(${l.studentId})</span>
-                                <span class="text-[12px] px-2 py-0.5 rounded-md ${style.tagClass}">
+                                <span class="text-[15px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded">${entryEscape(l.gradeClass)}</span>
+                                <span class="font-mono text-[15px] text-gray-400">(${l.studentId})</span>
+                                <span class="text-[14px] px-2 py-0.5 rounded-md ${style.tagClass}">
                                     ${style.tag}
                                 </span>
                             </div>
                             <!-- Right: Actions -->
                             <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
                                 <button type="button" onclick="closeDailySchoolStatusLogModal(); openStudentStatusModal('${l.studentId}')"
-                                    class="text-[13px] text-gray-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-200 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer" title="ดูรายละเอียดนักเรียน">
+                                    class="text-[15px] text-gray-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-200 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer" title="ดูรายละเอียดนักเรียน">
                                     ℹ️ รายละเอียด
                                 </button>
                                 <button type="button" onclick="closeDailySchoolStatusLogModal(); openSubmitStudentStatusModal('${l.studentId}', '${l.status}')"
-                                    class="text-[13px] text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer flex items-center gap-1" title="แก้ไขหรือบันทึกสถานะใหม่">
+                                    class="text-[15px] text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer flex items-center gap-1" title="แก้ไขหรือบันทึกสถานะใหม่">
                                     <span>✏️</span> แก้ไข
                                 </button>
                             </div>
@@ -9127,17 +9129,17 @@
 
                         <!-- Middle: Reason / Symptoms -->
                         <div class="mt-2.5 text-xs text-gray-800 bg-white/90 p-2.5 rounded-xl border border-gray-100 leading-relaxed font-medium">
-                            <span class="text-gray-400 text-[12px] uppercase font-bold tracking-wider block mb-0.5">เหตุผล / บันทึกการเช็คชื่อ / อาการ:</span>
+                            <span class="text-gray-400 text-[14px] uppercase font-bold tracking-wider block mb-0.5">เหตุผล / บันทึกการเช็คชื่อ / อาการ:</span>
                             ${entryEscape(l.reason)}
                         </div>
 
                         <!-- Bottom: Action taken & Recorder info -->
-                        <div class="mt-2 flex flex-col sm:flex-row sm:items-center justify-between text-[13px] text-gray-600 gap-1.5 pt-1.5 border-t border-gray-100/80">
+                        <div class="mt-2 flex flex-col sm:flex-row sm:items-center justify-between text-[15px] text-gray-600 gap-1.5 pt-1.5 border-t border-gray-100/80">
                             <div class="flex items-center gap-1.5">
                                 <span class="font-bold text-emerald-800">การดูแล/ดำเนินการ:</span>
                                 <span class="text-gray-700 font-medium">${entryEscape(l.actionTaken || '-')}</span>
                             </div>
-                            <div class="text-gray-500 shrink-0 font-medium text-[12px] sm:text-[13px]">
+                            <div class="text-gray-500 shrink-0 font-medium text-[14px] sm:text-[15px]">
                                 บันทึกโดย: <strong class="text-gray-800">${entryEscape(l.recordedBy)}</strong>
                             </div>
                         </div>
@@ -9281,13 +9283,13 @@
             }
         });
     </script>
-    <script src="assets/workspace/forecast-view.js?v=village-spread-16"></script>
-    <script src="assets/entry/entry.js?v=resp-1"></script>
+    <script src="assets/workspace/forecast-view.js?v=font-2"></script>
+    <script src="assets/entry/entry.js?v=font-2"></script>
     <script src="assets/workspace/community-data.js?v=village-spread-12"></script>
     <script src="assets/workspace/care-ops-view.js?v=village-spread-13"></script>
     <script src="assets/workspace/care-map.js?v=village-spread-13"></script>
     <script src="assets/workspace/growth-data.js?v=village-spread-12"></script>
-    <script src="assets/workspace/growth-view.js?v=village-spread-16"></script>
+    <script src="assets/workspace/growth-view.js?v=font-2"></script>
     <script src="assets/workspace/workspace.js?v=lang-3"></script>
     <script src="assets/workspace/i18n-en.js?v=lang-2"></script>
     <script src="assets/workspace/i18n.js?v=lang-4"></script>
