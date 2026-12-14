@@ -47,7 +47,7 @@
       if(y<chartArea.top||y>chartArea.bottom)continue;
       const text=`${m.label} ≥ ${threshold} ${m.unit}`;
       ctx.save();ctx.strokeStyle=m.color;ctx.lineWidth=1.4;ctx.setLineDash(key==='pm25'?[8,5]:[3,4]);ctx.beginPath();ctx.moveTo(chartArea.left,y);ctx.lineTo(chartArea.right,y);ctx.stroke();ctx.setLineDash([]);
-      ctx.font='600 10px Prompt, sans-serif';const width=ctx.measureText(text).width+12;
+      ctx.font='600 12px Prompt, sans-serif';const width=ctx.measureText(text).width+12;
       const x=key==='pm25'?chartArea.left+3:chartArea.right-width-3,top=Math.max(chartArea.top,y-18);
       ctx.fillStyle='#fffffff0';ctx.fillRect(x,top,width,17);ctx.fillStyle=m.color;ctx.textBaseline='middle';ctx.fillText(text,x+6,top+8.5);ctx.restore();
     }
@@ -57,13 +57,13 @@
     envChart=new Chart($('env-chart').getContext('2d'),{
       type:'line',data:{labels:[],datasets:[]},plugins:[forecastZone,thresholdLines],
       options:{responsive:true,maintainAspectRatio:false,animation:false,stacked:false,interaction:{mode:'index',intersect:false},
-        plugins:{legend:{position:'top',align:'start',labels:{filter:(item,data)=>data.datasets[item.datasetIndex].kind==='observed',usePointStyle:true,boxWidth:8,font:{family:'Prompt, sans-serif',size:11}},onClick(e,item,legend){
+        plugins:{legend:{position:'top',align:'start',labels:{filter:(item,data)=>data.datasets[item.datasetIndex].kind==='observed',usePointStyle:true,boxWidth:8,font:{family:'Prompt, sans-serif',size:12}},onClick(e,item,legend){
           const ds=legend.chart.data.datasets[item.datasetIndex],visible=!legend.chart.isDatasetVisible(item.datasetIndex);
           legend.chart.data.datasets.forEach((d,i)=>{if(d.group===ds.group)legend.chart.setDatasetVisibility(i,visible&&(!d.isBand||showBands));});legend.chart.update();
         }},filler:{propagate:false},tooltip:{filter:ctx=>!ctx.dataset.isBand&&!(ctx.dataset.kind==='prediction'&&ctx.dataset.records[ctx.dataIndex].kind!=='forecast'),callbacks:{
           label(ctx){const m=metrics[ctx.dataset.metric];return `${ctx.dataset.label}: ${ctx.parsed.y?.toFixed(1)} ${m.unit}`;},
           afterLabel(ctx){const r=ctx.dataset.records?.[ctx.dataIndex],m=metrics[ctx.dataset.metric];return r?.kind==='forecast'?[`ขอบเขตจำลอง ${r.lower.toFixed(1)}–${r.upper.toFixed(1)} ${m.unit}`,levelText[LhsForecast.alertLevel(r,LhsForecast.thresholds[ctx.dataset.metric])]]:[];}
-        }}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:11,maxRotation:40,color:'#7b8193',font:{size:11}}},
+        }}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:11,maxRotation:40,color:'#7b8193',font:{size:12}}},
           y:{type:'linear',position:'left',min:0,suggestedMax:200,title:{display:true,text:'PM2.5 (µg/m³)',color:metrics.pm25.color,font:{weight:'600'}},ticks:{color:metrics.pm25.color},grid:{color:'#f0f0f5'}},
           y1:{type:'linear',position:'right',suggestedMin:20,suggestedMax:45,title:{display:true,text:'อุณหภูมิ (°C)',color:metrics.temp.color,font:{weight:'600'}},ticks:{color:metrics.temp.color},grid:{drawOnChartArea:false}},
         }},

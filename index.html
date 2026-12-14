@@ -23,6 +23,11 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    // Readability: larger small-text steps (was xs 12px, sm 14px)
+                    fontSize: {
+                        xs: ['13px', '18px'],
+                        sm: ['15px', '21px'],
+                    },
                     fontFamily: {
                         sans: ['Prompt', 'Inter', 'system-ui', 'sans-serif'],
                     },
@@ -83,7 +88,7 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 6px;
             padding: 3px 8px;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
@@ -94,7 +99,7 @@
 
         #map-container .leaflet-control-layers {
             font-family: 'Prompt', sans-serif;
-            font-size: 11px;
+            font-size: 13px;
             line-height: 1.85;
             border: 1px solid #d1d5db;
             border-radius: 12px;
@@ -271,15 +276,15 @@
         }
     </style>
     <link rel="stylesheet" href="assets/entry/entry.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/workspace.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/ux-refinement.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/care-ops.css?v=village-spread-12">
-    <link rel="stylesheet" href="assets/workspace/forecast-decision.css?v=village-spread-12">
+    <link rel="stylesheet" href="assets/workspace/workspace.css?v=village-spread-16">
+    <link rel="stylesheet" href="assets/workspace/ux-refinement.css?v=village-spread-16">
+    <link rel="stylesheet" href="assets/workspace/care-ops.css?v=village-spread-16">
+    <link rel="stylesheet" href="assets/workspace/forecast-decision.css?v=village-spread-16">
     <script src="assets/workspace/policy.js?v=village-spread-12"></script>
     <script src="data/climate-snapshot.js"></script>
     <script src="assets/workspace/forecast-model.js?v=village-spread-14"></script>
     <script src="assets/workspace/building-samples.js?v=village-spread-12"></script>
-    <script src="assets/workspace/care-model.js?v=village-spread-12"></script>
+    <script src="assets/workspace/care-model.js?v=village-spread-17"></script>
     <script src="assets/workspace/care-ops-model.js?v=village-spread-14"></script>
 </head>
 
@@ -324,7 +329,7 @@
                 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 font-sans hover:text-gray-700 transition cursor-pointer w-full"
                 title="ยุบ/ขยายกลุ่มแท็บ CLIMATE">
                 <div class="w-3 border-t border-gray-300 shrink-0"></div>
-                <span class="sidebar-text text-[11px] font-black tracking-widest text-gray-400">CLIMATE</span>
+                <span class="sidebar-text text-[13px] font-black tracking-widest text-gray-400">CLIMATE</span>
                 <div class="flex-grow border-t border-gray-300"></div>
                 <svg id="climate-chevron"
                     class="w-3.5 h-3.5 sidebar-text transition-transform duration-200 shrink-0 text-gray-400"
@@ -428,7 +433,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                 <span class="sidebar-text">Live Surveillance</span>
             </div>
-            <span class="sidebar-text text-[11px] text-gray-400 font-mono">v2.4 Unified</span>
+            <span class="sidebar-text text-[13px] text-gray-400 font-mono">v2.4 Unified</span>
         </div>
     </aside>
 
@@ -548,7 +553,7 @@
                             </div>
                             <div class="flex flex-col truncate w-full">
                                 <span
-                                    class="text-[9px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
+                                    class="text-[12px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
                                     / พื้นที่ใช้งาน</span>
                                 <select id="user-select" onchange="onUserChanged(this.value)"
                                     class="bg-transparent text-sm font-bold text-gray-900 outline-none cursor-pointer truncate w-full">
@@ -715,14 +720,14 @@
                                 สถานีในบริเวณใกล้เคียง</span>
                             <span class="text-blue-300">•</span>
                             <span id="jurisdiction-badge"
-                                class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs"
+                                class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs"
                                 title="แสดงวงกลมรัศมี 5 กิโลเมตร รอบโรงเรียน/สถานพยาบาลหลัก หรือขอบเขตตำบลของ อปท.">
                                 <span
                                     class="w-2.5 h-2.5 rounded-full border border-blue-500 border-dashed bg-blue-100"></span>
                                 <span>รัศมี รร. 5 กม.</span>
                             </span>
                             <span
-                                class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200 shadow-2xs"
+                                class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-rose-800 bg-white px-2 py-0.5 rounded-full border border-rose-200 shadow-2xs"
                                 title="แสดงวงกลมรัศมี 5 กิโลเมตร รอบบ้านที่ปักหมุด">
                                 <span
                                     class="w-2.5 h-2.5 rounded-full border border-rose-500 border-dashed bg-rose-100"></span>
@@ -732,7 +737,7 @@
 
                         <!-- AQI Threshold Legend (Thai Standard) -->
                         <div
-                            class="flex items-center gap-2.5 font-bold text-[10px] sm:text-[11px] uppercase tracking-wide text-gray-600">
+                            class="flex items-center gap-2.5 font-bold text-[12px] sm:text-[13px] uppercase tracking-wide text-gray-600">
                             <div class="flex items-center gap-1"><span
                                     class="w-3 h-3 rounded-full bg-blue-400 shadow-sm border border-blue-200"></span>
                                 0-15</div>
@@ -771,17 +776,17 @@
                             <!-- PM2.5 Display Mode / Layer Selector (Pin View vs Area View) -->
                             <div class="flex items-center gap-1.5">
                                 <span
-                                    class="text-[11px] font-bold text-gray-600 whitespace-nowrap mr-0.5">รูปแบบการแสดงผล:</span>
+                                    class="text-[13px] font-bold text-gray-600 whitespace-nowrap mr-0.5">รูปแบบการแสดงผล:</span>
                                 <div
                                     class="inline-flex items-center bg-gray-100 p-0.5 rounded-lg border border-gray-200">
                                     <button type="button" id="btn-pm25-pin-view" onclick="setPm25MapDisplayMode('pin')"
-                                        class="px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[11px] shadow-2xs transition cursor-pointer"
+                                        class="px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[13px] shadow-2xs transition cursor-pointer"
                                         title="แสดงค่าฝุ่นแบบหมุดสถานีตรวจวัด (Pin View)">
                                         หมุดสถานี
                                     </button>
                                     <button type="button" id="btn-pm25-area-view"
                                         onclick="setPm25MapDisplayMode('area')"
-                                        class="px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[11px] transition cursor-pointer"
+                                        class="px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer"
                                         title="แสดงพื้นที่ฝุ่นและค่าฝุ่นรายพื้นที่ (Area View)">
                                         พื้นที่ฝุ่น
                                     </button>
@@ -789,7 +794,7 @@
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-1.5 text-gray-500 text-[11px]" id="pin-status-text">
+                        <div class="flex items-center gap-1.5 text-gray-500 text-[13px]" id="pin-status-text">
                             <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
                             <span>💡 เลือก "พื้นที่ฝุ่น"
                                 หรือเปิดจากเมนูชั้นข้อมูลมุมซ้ายบนเพื่อดูค่าฝุ่นเชิงพื้นที่แทนหมุดสถานี</span>
@@ -815,7 +820,7 @@
                                         <div>
                                             <h3 class="font-black text-sm leading-tight" id="panel-header-title">
                                                 มลพิษรอบบริเวณที่ปักหมุด</h3>
-                                            <p class="text-[10px] text-rose-100" id="panel-header-subtitle">
+                                            <p class="text-[12px] text-rose-100" id="panel-header-subtitle">
                                                 การประเมินคุณภาพอากาศจุดที่ปักหมุด</p>
                                         </div>
                                     </div>
@@ -830,7 +835,7 @@
                                     <div
                                         class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 flex items-center justify-between">
                                         <div>
-                                            <span class="text-[10px] uppercase font-bold text-gray-400"
+                                            <span class="text-[12px] uppercase font-bold text-gray-400"
                                                 id="panel-dist-label">ห่างจากโรงเรียน</span>
                                             <div class="font-bold text-gray-900 text-xs flex items-center gap-1 mt-0.5">
                                                 <span id="panel-dist-icon" class="text-blue-600">🏫</span>
@@ -839,8 +844,8 @@
                                         </div>
                                         <div class="text-right">
                                             <span
-                                                class="text-[10px] uppercase font-bold text-gray-400">พิกัดจุดที่ปักหมุด</span>
-                                            <div class="font-mono text-[11px] text-gray-600 font-semibold mt-0.5"
+                                                class="text-[12px] uppercase font-bold text-gray-400">พิกัดจุดที่ปักหมุด</span>
+                                            <div class="font-mono text-[13px] text-gray-600 font-semibold mt-0.5"
                                                 id="panel-coords">--</div>
                                         </div>
                                     </div>
@@ -852,7 +857,7 @@
                                                 class="font-black text-gray-900 text-xs uppercase tracking-wider flex items-center gap-1">
                                                 <span>📡</span> 3 สถานีตรวจวัดที่ใกล้ที่สุด
                                             </span>
-                                            <span class="text-[10px] text-gray-400 font-medium">เรียงตามระยะทาง</span>
+                                            <span class="text-[12px] text-gray-400 font-medium">เรียงตามระยะทาง</span>
                                         </div>
 
                                         <div id="top3-stations-list" class="space-y-2">
@@ -867,7 +872,7 @@
 
                                     <!-- Instruction Helper -->
                                     <div
-                                        class="bg-blue-50/70 border border-blue-100 rounded-xl p-2 text-[11px] text-blue-800 flex items-start gap-1.5">
+                                        class="bg-blue-50/70 border border-blue-100 rounded-xl p-2 text-[13px] text-blue-800 flex items-start gap-1.5">
                                         <span class="text-sm shrink-0">💡</span>
                                         <div>
                                             สามารถ<strong>คลิกลากหมุด 🏠</strong>
@@ -926,7 +931,7 @@
                             </div>
                             <div class="flex flex-col truncate w-full">
                                 <span
-                                    class="text-[9px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
+                                    class="text-[12px] uppercase font-extrabold text-gray-400 tracking-wider">เลือกหน่วยงาน
                                     / พื้นที่ใช้งาน</span>
                                 <select id="hospital-user-select" onchange="onHospitalChanged(this.value)"
                                     class="bg-transparent text-sm font-bold text-gray-900 outline-none cursor-pointer truncate w-full">
@@ -1018,11 +1023,11 @@
                                     </button>
                                     <button type="button" onclick="selectFilterPreset('air')"
                                         class="text-xs font-semibold text-sky-800 hover:text-sky-950 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-lg border border-sky-300 transition flex items-center gap-1 shadow-2xs">
-                                        <span>🌫️</span> เฉพาะเสี่ยงฝุ่น PM2.5 (6 เกณฑ์)
+                                        <span>🌫️</span> เฉพาะเสี่ยงฝุ่น PM2.5 (11 เกณฑ์)
                                     </button>
                                     <button type="button" onclick="selectFilterPreset('temp')"
                                         class="text-xs font-semibold text-amber-900 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-300 transition flex items-center gap-1 shadow-2xs">
-                                        <span>🌡️</span> เฉพาะเสี่ยงความร้อน (17 เกณฑ์)
+                                        <span>🌡️</span> เฉพาะเสี่ยงความร้อน (10 เกณฑ์)
                                     </button>
                                     <button type="button" onclick="selectAllFilters(false)"
                                         class="text-xs font-semibold text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg border border-gray-200 transition">
@@ -1041,17 +1046,12 @@
                                             <span>📋</span> เกณฑ์จัดกลุ่มผู้ป่วย:
                                         </span>
                                         <span
-                                            class="inline-flex items-center gap-1 text-[11px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
-                                            <span>🌫️</span> เสี่ยงฝุ่น PM2.5 (6 เกณฑ์): ทารก, เด็กเล็ก, BPD,
-                                            ติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน,
-                                            หอบหืด, ภูมิแพ้โพรงจมูก
+                                            class="inline-flex items-center gap-1 text-[13px] font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+                                            <span>🌫️</span> เสี่ยงฝุ่น PM2.5 (11 เกณฑ์): ทารก, เด็กเล็ก, โรคระบบทางเดินหายใจ, กลุ่มโรคภูมิแพ้, โรคหัวใจ, โรคหลอดเลือดสมอง, มะเร็งปอด, ประวัติโรคติดเชื้ออื่นๆ, ประวัติกระดูกเชิงกรานหัก, ประวัติอุบัติเหตุทางจราจร, ประวัติผู้ป่วยใช้เครื่องออกซิเจน
                                         </span>
                                         <span
-                                            class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                                            <span>🌡️</span> เสี่ยงความร้อน (17 เกณฑ์): ทารก, ไตเรื้อรัง,
-                                            อ้วน, หอบหืด, ลมชัก, ไมเกรน, ซึมเศร้า,
-                                            ยา 10 กลุ่มเสี่ยง (ต้านเศร้า, กันชัก, ต้านอาการทางจิต, Anticholinergic,
-                                            ขับปัสสาวะ, ลดความดัน, Benzodiazepine, Opioids, แก้แพ้, Central-acting)
+                                            class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                                            <span>🌡️</span> เสี่ยงความร้อน (10 เกณฑ์): ทารก, ภาวะอ้วน, โรคระบบทางเดินหายใจ, โรคหัวใจ, โรคหลอดเลือดสมอง, โรคเบาหวาน, โรคความดันโลหิตสูง, โรคไต ไตวาย, โรคจิตเวช, ผู้ป่วยสมองเสื่อม
                                         </span>
                                     </div>
                                     <!-- Normal Patient Toggle -->
@@ -1065,214 +1065,159 @@
                                     </label>
                                 </div>
 
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <!-- Column 1: Demographics & Clinical Conditions -->
-                                    <div class="space-y-6">
-                                        <!-- Demographics -->
+                                <div class="space-y-6">
+                                    <!-- Demographics (full-width row) -->
                                         <div>
-                                            <h4
-                                                class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                                            <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                                                 <span>👤</span> ปัจจัยด้านประชากรและสรีรวิทยา
                                             </h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-child-5" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">เด็กเล็ก
-                                                                (อายุ ≤ 5 ปี)</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.2 rounded">🌫️
-                                                                เสี่ยงฝุ่น</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">ปอดกำลังพัฒนา
-                                                            ไวต่อมลพิษฝุ่น</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-purple-50/50 border border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-newborn" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">ทารก
-                                                                (อายุ ≤ 1 ปี)</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.2 rounded">⚡
-                                                                เสี่ยงฝุ่น + ความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            ระบบคุมอุณหภูมิยังไม่สมบูรณ์ ไวต่อมลพิษฝุ่น</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-obesity" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">ภาวะอ้วน</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded">🌡️
-                                                                เสี่ยงความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            ระบายความร้อนยาก เสี่ยงเหนื่อยง่าย</div>
-                                                    </div>
-                                                </label>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-child-5" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">เด็กเล็ก (อายุ ≤ 5 ปี)</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ปอดกำลังพัฒนา ไวต่อมลพิษฝุ่น</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-newborn" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ทารก (อายุ ≤ 1 ปี)</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ระบบคุมอุณหภูมิยังไม่สมบูรณ์ ไวต่อมลพิษฝุ่น</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-obesity" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ภาวะอ้วน (BMI ≥ 25)</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ระบายความร้อนยาก เสี่ยงเหนื่อยง่าย</span>
+                                                </div>
+                                            </label>
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <!-- Column 2: Underlying Conditions -->
-                                    <div>
+                                    <!-- Underlying Conditions (grouped: dust+heat, dust, heat) -->
                                         <div>
-                                            <h4
-                                                class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                                            <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
                                                 <span>🩺</span> โรคประจำตัวและภาวะทางคลินิก
                                             </h4>
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-bpd" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">โรคหลอดลม/เนื้อเยื่อปอดเปราะบาง
-                                                                (BPD)</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.2 rounded">🌫️
-                                                                เสี่ยงฝุ่น</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            มีประวัติโรคหลอดลมและเนื้อเยื่อปอดเปราะบาง</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-uri" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">ติดเชื้อทางเดินหายใจเฉียบพลัน</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.2 rounded">🌫️
-                                                                เสี่ยงฝุ่น</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            การติดเชื้อเฉียบพลันของระบบทางเดินหายใจ</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-purple-50/50 border border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-asthma" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">โรคหอบหืด</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.2 rounded">⚡
-                                                                เสี่ยงฝุ่น + ความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            หลอดลมตีบเฉียบพลัน ไวต่อฝุ่นและอากาศเปลี่ยน</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-ar" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">โรคภูมิแพ้โพรงจมูก</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.2 rounded">🌫️
-                                                                เสี่ยงฝุ่น</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            เยื่อบุจมูกอักเสบจากภูมิแพ้ จาม คัดจมูกง่าย</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-kidney" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">กลุ่มโรคไต</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded">🌡️
-                                                                เสี่ยงความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            การทำงานของไตบกพร่อง ไวต่อภาวะขาดน้ำ</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-epilepsy" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">กลุ่มโรคลมชัก</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded">🌡️
-                                                                เสี่ยงความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            มีประวัติโรคลมชัก
-                                                            ไวต่ออุณหภูมิร่างกายสูงและสิ่งแวดล้อมร้อนจัด</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-migraine" onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">ภาวะไมเกรน</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded">🌡️
-                                                                เสี่ยงความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            ปวดศีรษะไมเกรน
-                                                            ไวต่อแสงแดด อากาศร้อน และสภาพอากาศแปรปรวน</div>
-                                                    </div>
-                                                </label>
-                                                <label
-                                                    class="flex items-start space-x-2.5 p-2.5 rounded-xl bg-white border border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                    <input type="checkbox" id="chk-depression"
-                                                        onchange="filterPatients()"
-                                                        class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                    <div class="leading-snug min-w-0">
-                                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                                            <span
-                                                                class="text-xs sm:text-sm font-bold text-gray-900">ภาวะซึมเศร้า</span>
-                                                            <span
-                                                                class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded">🌡️
-                                                                เสี่ยงความร้อน</span>
-                                                        </div>
-                                                        <div class="text-[11px] text-gray-500 font-normal">
-                                                            โรคซึมเศร้า/ภาวะทางอารมณ์
-                                                            ไวต่อความเครียดจากคลื่นความร้อนและอากาศร้อนจัด</div>
-                                                    </div>
-                                                </label>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-respiratory" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคระบบทางเดินหายใจ</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น โรคหอบหืด โรคปอดอุดกั้นเรื้อรัง/ถุงลมโป่งพอง</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-heart" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคหัวใจ</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">โรคหัวใจเรื้อรังและโรคหัวใจขาดเลือด</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-stroke" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคหลอดเลือดสมอง</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น โรคหลอดเลือดสมองตีบ อุดตันหรือแตก (สโตรก)</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-allergy" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">กลุ่มโรคภูมิแพ้</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ตาอักเสบ ผื่นผิวหนัง</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-lung-cancer" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">มะเร็งปอด</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ปอดเสียหาย ไวต่อมลพิษฝุ่น</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-infection-history" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติโรคติดเชื้ออื่นๆ</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ไข้เลือดออก</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-hip-fracture" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติกระดูกเชิงกรานหัก</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">มีประวัติกระดูกเชิงกรานหัก</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-traffic-accident" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติอุบัติเหตุทางจราจร</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">มีประวัติอุบัติเหตุทางจราจร</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-oxygen" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ประวัติผู้ป่วยใช้เครื่องออกซิเจน</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ต้องพึ่งพาออกซิเจน ไวต่อมลพิษฝุ่น</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-diabetes" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคเบาหวาน</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">ระบบควบคุมอุณหภูมิและสารน้ำในร่างกายบกพร่อง</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-hypertension" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคความดันโลหิตสูง</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">หัวใจและหลอดเลือดทำงานหนักขึ้นเมื่ออากาศร้อน</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-kidney" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคไต ไตวาย</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">รวมถึงผู้ป่วยที่ได้รับการฟอกไต ทั้งทางเลือดและหน้าท้อง</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-psychiatric" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">โรคจิตเวช</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">เช่น ภาวะซึมเศร้า</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-dementia" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ผู้ป่วยสมองเสื่อม</span>
+                                                    <span class="self-start whitespace-nowrap text-[12px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[13px] text-gray-500 font-normal">อัลไซเมอร์</span>
+                                                </div>
+                                            </label>
                                             </div>
                                         </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1380,9 +1325,9 @@
                     <div
                         class="relative z-10 bg-white/12 backdrop-blur-md border border-white/25 rounded-2xl p-4 sm:p-4.5 min-w-[270px] shadow-lg flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-2 text-xs text-blue-100 mb-1.5">
-                            <span class="font-medium text-[11px] text-blue-200">ขอบเขตข้อมูลสถานศึกษา</span>
+                            <span class="font-medium text-[13px] text-blue-200">ขอบเขตข้อมูลสถานศึกษา</span>
                             <span
-                                class="text-[10px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2 py-0.5 rounded-full font-bold">เข้าสู่ระบบแล้ว</span>
+                                class="text-[12px] bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 px-2 py-0.5 rounded-full font-bold">เข้าสู่ระบบแล้ว</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-xl">🏫</span>
@@ -1392,7 +1337,7 @@
                                 <option value="usr_maetha" class="text-gray-900 bg-white">โรงเรียนบ้านศาลาแม่ทา</option>
                             </select>
                         </div>
-                        <p id="student-scope-desc" class="text-[11px] text-blue-100/80 mt-2 truncate">
+                        <p id="student-scope-desc" class="text-[13px] text-blue-100/80 mt-2 truncate">
                             ต.ยางเนิ้ง อ.สารภี จ.เชียงใหม่
                         </p>
                     </div>
@@ -1448,11 +1393,11 @@
                         <div class="min-h-[26px] flex flex-col justify-center text-xs text-emerald-800">
                             <div class="flex items-center gap-1.5 font-semibold">
                                 <span id="stat-present-rate-badge"
-                                    class="inline-flex items-center bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[11px] font-bold">66.7%</span>
+                                    class="inline-flex items-center bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[13px] font-bold">66.7%</span>
                                 <span class="truncate">ของนักเรียนทั้งหมด</span>
                             </div>
                             <div id="stat-present-breakdown"
-                                class="text-[11px] text-emerald-700 font-medium truncate mt-0.5"
+                                class="text-[13px] text-emerald-700 font-medium truncate mt-0.5"
                                 title="ตรงเวลา 4 • มาสาย 2 • ห้องพยาบาล 2">
                                 ตรงเวลา 4 • มาสาย 2 • ห้องพยาบาล 2
                             </div>
@@ -1483,11 +1428,11 @@
                         <div class="min-h-[26px] flex flex-col justify-center text-xs text-rose-800">
                             <div class="flex items-center gap-1.5 font-semibold">
                                 <span id="stat-absent-rate-badge"
-                                    class="inline-flex items-center bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-[11px] font-bold">33.3%</span>
+                                    class="inline-flex items-center bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-[13px] font-bold">33.3%</span>
                                 <span class="truncate">ขาดเรียนและลา</span>
                             </div>
                             <div id="stat-absent-breakdown"
-                                class="text-[11px] text-rose-700 font-medium truncate mt-0.5" title="ขาด 2 • ลา 2">
+                                class="text-[13px] text-rose-700 font-medium truncate mt-0.5" title="ขาด 2 • ลา 2">
                                 ขาด 2 • ลา 2
                             </div>
                         </div>
@@ -1538,7 +1483,7 @@
                                 class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 hover:border-indigo-300 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-2xs hover:shadow-xs transition flex items-center gap-2 cursor-pointer shrink-0">
                                 <span>ไทม์ไลน์สถานะวันนี้</span>
                                 <span id="daily-log-badge-count"
-                                    class="bg-indigo-200/80 text-indigo-900 text-[11px] font-black px-2 py-0.5 rounded-full">14</span>
+                                    class="bg-indigo-200/80 text-indigo-900 text-[13px] font-black px-2 py-0.5 rounded-full">14</span>
                             </button>
                             <button type="button" onclick="openSubmitStudentStatusModal()"
                                 class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition flex items-center gap-2 cursor-pointer shrink-0">
@@ -1667,7 +1612,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs">
                     <span class="text-gray-600">กลุ่มผู้รับเป้าหมาย:</span>
-                    <span class="bg-blue-600 text-white font-bold px-2.5 py-0.5 rounded-md text-[11px]">
+                    <span class="bg-blue-600 text-white font-bold px-2.5 py-0.5 rounded-md text-[13px]">
                         👥 <span id="normal-sms-count">0</span> รายชื่อ (ในรายการปัจจุบัน)
                     </span>
                 </div>
@@ -1697,19 +1642,19 @@
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-blue-700">🌫️ เฝ้าระวังฝุ่น PM2.5
                         </div>
-                        <div class="text-[10px] text-gray-500 mt-0.5 truncate">งดกิจกรรมกลางแจ้งและสวมหน้ากาก</div>
+                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">งดกิจกรรมกลางแจ้งและสวมหน้ากาก</div>
                     </button>
                     <button type="button" onclick="applyNormalPreset('heat')"
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-amber-50 hover:border-amber-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-amber-700">🌡️ ระวังอากาศร้อนจัด
                         </div>
-                        <div class="text-[10px] text-gray-500 mt-0.5 truncate">เตือนดื่มน้ำสะอาด เลี่ยงแดดจัด</div>
+                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">เตือนดื่มน้ำสะอาด เลี่ยงแดดจัด</div>
                     </button>
                     <button type="button" onclick="applyNormalPreset('service')"
                         class="p-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition group shadow-2xs">
                         <div class="text-xs font-bold text-gray-800 group-hover:text-emerald-700">🏥 บริการห้องปลอดฝุ่น
                         </div>
-                        <div class="text-[10px] text-gray-500 mt-0.5 truncate">เปิดให้บริการ Safety Zone ที่ รพ.สต.
+                        <div class="text-[12px] text-gray-500 mt-0.5 truncate">เปิดให้บริการ Safety Zone ที่ รพ.สต.
                         </div>
                     </button>
                 </div>
@@ -1721,7 +1666,7 @@
                     <label class="text-xs font-bold text-gray-700">
                         ข้อความ SMS ที่จะส่ง (สามารถปรับแก้ได้):
                     </label>
-                    <span id="normal-char-count" class="text-[11px] text-gray-400 font-mono">0 ตัวอักษร</span>
+                    <span id="normal-char-count" class="text-[13px] text-gray-400 font-mono">0 ตัวอักษร</span>
                 </div>
                 <textarea id="normalSmsText" rows="4" oninput="updateNormalCharCount()"
                     class="w-full text-xs sm:text-sm p-3 bg-gray-50 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 font-sans leading-relaxed"></textarea>
@@ -1729,7 +1674,7 @@
 
             <!-- Footer Action -->
             <div class="flex justify-between items-center pt-3 border-t border-gray-100">
-                <div class="text-[11px] text-gray-500 flex items-center gap-1">
+                <div class="text-[13px] text-gray-500 flex items-center gap-1">
                     <span>📡</span> Gateway: CMU Bulk SMS Center
                 </div>
                 <div class="flex items-center gap-2">
@@ -1769,7 +1714,7 @@
                             class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-base shadow-2xs">👤</span>
                         <div>
                             <div class="font-bold text-gray-900 text-sm" id="specific-patient-name">-</div>
-                            <div class="text-[11px] text-gray-500 font-mono" id="specific-patient-meta">CID: - •
+                            <div class="text-[13px] text-gray-500 font-mono" id="specific-patient-meta">CID: - •
                                 เพศ/อายุ: -</div>
                         </div>
                     </div>
@@ -1797,29 +1742,29 @@
                         ข้อความด่วนสำหรับแพทย์/พยาบาล:
                     </span>
                     <button type="button" onclick="generateSpecificAiDraft()"
-                        class="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 hover:underline">
+                        class="text-[13px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 hover:underline">
                         <span>✨</span> ใช้ AI ช่วยร่างข้อความ
                     </button>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-xs">
                     <button type="button"
                         onclick="insertSpecificText('กรุณามาพบแพทย์ที่ รพ.สต. เพื่อตรวจประเมินอาการเพิ่มเติม')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[11px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
                         + นัดมาตรวจที่ รพ.สต.
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('หากมีอาการหอบเหนื่อย แน่นหน้าอก ให้พ่นยาขยายหลอดลมทันที')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[11px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
                         + แนะนำใช้ยาพ่นฉุกเฉิน
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('ญาติสามารถมารับยาประจำตัวและหน้ากากอนามัย N95 เพิ่มเติมได้ที่ รพ.สต.')"
-                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[11px] transition">
+                        class="bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
                         + มารับยา/N95 เพิ่ม
                     </button>
                     <button type="button"
                         onclick="insertSpecificText('หากอาการไม่ทุเลาหรือรุนแรงขึ้น ให้โทร 1669 ทันที')"
-                        class="bg-gray-100 hover:bg-red-50 hover:text-red-800 border border-gray-200 px-2 py-1 rounded-md text-[11px] transition">
+                        class="bg-gray-100 hover:bg-red-50 hover:text-red-800 border border-gray-200 px-2 py-1 rounded-md text-[13px] transition">
                         + โทร 1669 ฉุกเฉิน
                     </button>
                 </div>
@@ -1831,7 +1776,7 @@
                     <label class="text-xs font-bold text-gray-700 flex items-center gap-1.5">
                         <span>🩺</span> ข้อความที่พิมพ์โดยแพทย์ / พยาบาล:
                     </label>
-                    <span id="specific-char-count" class="text-[11px] text-gray-400 font-mono">0 ตัวอักษร</span>
+                    <span id="specific-char-count" class="text-[13px] text-gray-400 font-mono">0 ตัวอักษร</span>
                 </div>
                 <textarea id="specificSmsText" rows="5" oninput="updateSpecificCharCount()"
                     placeholder="พิมพ์คำแนะนำเฉพาะสำหรับผู้ป่วยรายนี้โดยแพทย์หรือพยาบาล เช่น แนะนำการปรับยา, การเฝ้าระวังอาการกำเริบ, หรือนัดหมายพิเศษ..."
@@ -1840,7 +1785,7 @@
 
             <!-- Footer Action -->
             <div class="flex justify-between items-center pt-3 border-t border-gray-100">
-                <div class="text-[11px] text-gray-500 flex items-center gap-1">
+                <div class="text-[13px] text-gray-500 flex items-center gap-1">
                     <span>👨‍⚕️</span> ผู้ส่ง: <span id="specific-sender-hosp" class="font-medium">รพ.สต.สันทราย</span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1871,12 +1816,12 @@
             </div>
             <div class="space-y-3 text-xs text-gray-700">
                 <div class="p-3 bg-gray-50 rounded-xl border border-gray-200/80 space-y-1.5">
-                    <div class="flex justify-between text-gray-500 text-[11px]">
+                    <div class="flex justify-between text-gray-500 text-[13px]">
                         <span>รหัสนักเรียน: <strong id="modal-student-id"
                                 class="text-gray-800 font-mono"></strong></span>
                         <span>ชั้นเรียน: <strong id="modal-student-class" class="text-gray-800"></strong></span>
                     </div>
-                    <div class="text-gray-500 text-[11px]">
+                    <div class="text-gray-500 text-[13px]">
                         <span>สถานศึกษา: <strong id="modal-student-school" class="text-gray-800"></strong></span>
                     </div>
                 </div>
@@ -1886,7 +1831,7 @@
                         class="p-3 bg-blue-50/50 rounded-xl border border-blue-200/60 text-gray-800 leading-relaxed font-medium">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="grid grid-cols-2 gap-2 text-[13px]">
                     <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200">
                         <span class="text-gray-500 block">เวลาบันทึก:</span>
                         <strong id="modal-status-time" class="text-gray-900 font-mono"></strong>
@@ -1908,7 +1853,7 @@
                             <span>🕒</span> ประวัติและไทม์ไลน์สถานะวันนี้
                         </span>
                         <span id="modal-student-log-count"
-                            class="text-[10px] text-gray-500 font-semibold bg-gray-100 px-2 py-0.5 rounded-full">--</span>
+                            class="text-[12px] text-gray-500 font-semibold bg-gray-100 px-2 py-0.5 rounded-full">--</span>
                     </div>
                     <div id="modal-student-timeline-list" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                         <!-- Populated dynamically -->
@@ -1962,7 +1907,7 @@
                         <span>👤</span> เลือกนักเรียน <span class="text-rose-500">*</span>
                     </label>
                     <span id="submit-status-mode-badge"
-                        class="text-[11px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
+                        class="text-[13px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md">
                         เลือกจากรายชื่อ
                     </span>
                 </div>
@@ -1978,9 +1923,9 @@
                         <div class="flex items-center gap-2 flex-wrap">
                             <span id="preview-student-name" class="font-bold text-gray-900 text-sm">--</span>
                             <span id="preview-student-class"
-                                class="font-bold text-blue-700 bg-blue-100/70 px-2 py-0.2 rounded text-[11px]">--</span>
+                                class="font-bold text-blue-700 bg-blue-100/70 px-2 py-0.2 rounded text-[13px]">--</span>
                         </div>
-                        <div class="text-[11px] text-gray-500 flex items-center gap-2 flex-wrap">
+                        <div class="text-[13px] text-gray-500 flex items-center gap-2 flex-wrap">
                             <span>รหัส: <strong id="preview-student-id"
                                     class="font-mono text-gray-700">--</strong></span>
                             <span>•</span>
@@ -1989,7 +1934,7 @@
                         </div>
                     </div>
                     <div class="shrink-0 text-right">
-                        <span class="text-[10px] text-gray-400 block">สถานะปัจจุบัน</span>
+                        <span class="text-[12px] text-gray-400 block">สถานะปัจจุบัน</span>
                         <span id="preview-student-current-status"
                             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-gray-800">
                             --
@@ -2010,7 +1955,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-emerald-300">
                         <span class="text-lg">✓</span>
                         <span class="text-xs font-black text-gray-800">มา</span>
-                        <span class="text-[10px] text-gray-400 font-normal">มาเรียนปกติ</span>
+                        <span class="text-[12px] text-gray-400 font-normal">มาเรียนปกติ</span>
                     </button>
 
                     <!-- 2. สาย -->
@@ -2018,7 +1963,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-amber-300">
                         <span class="text-lg">⏰</span>
                         <span class="text-xs font-black text-gray-800">สาย</span>
-                        <span class="text-[10px] text-gray-400 font-normal">มาหลังเวลา</span>
+                        <span class="text-[12px] text-gray-400 font-normal">มาหลังเวลา</span>
                     </button>
 
                     <!-- 3. ลา -->
@@ -2026,7 +1971,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-orange-300">
                         <span class="text-lg">📋</span>
                         <span class="text-xs font-black text-gray-800">ลา</span>
-                        <span class="text-[10px] text-gray-400 font-normal">ลาป่วย/ลากิจ</span>
+                        <span class="text-[12px] text-gray-400 font-normal">ลาป่วย/ลากิจ</span>
                     </button>
 
                     <!-- 4. ขาด -->
@@ -2034,7 +1979,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-rose-300">
                         <span class="text-lg">✕</span>
                         <span class="text-xs font-black text-gray-800">ขาด</span>
-                        <span class="text-[10px] text-gray-400 font-normal">ไม่แจ้งล่วงหน้า</span>
+                        <span class="text-[12px] text-gray-400 font-normal">ไม่แจ้งล่วงหน้า</span>
                     </button>
 
                     <!-- 5. ห้องพยาบาล -->
@@ -2042,7 +1987,7 @@
                         class="status-opt-btn p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer bg-white border-gray-200 hover:border-purple-300 col-span-2 sm:col-span-1">
                         <span class="text-lg">🏥</span>
                         <span class="text-xs font-black text-gray-800">ห้องพยาบาล</span>
-                        <span class="text-[10px] text-gray-400 font-normal">ส่งพักรักษาตัว</span>
+                        <span class="text-[12px] text-gray-400 font-normal">ส่งพักรักษาตัว</span>
                     </button>
                 </div>
             </div>
@@ -2058,7 +2003,7 @@
                             class="w-full text-xs font-mono font-bold bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                             placeholder="เช่น 08:30 น.">
                         <button type="button" onclick="setCurrentTimeToStatusForm()"
-                            class="px-2.5 py-2 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 shrink-0 transition"
+                            class="px-2.5 py-2 text-[13px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 shrink-0 transition"
                             title="ตั้งเวลาปัจจุบัน">
                             ตอนนี้
                         </button>
@@ -2071,7 +2016,7 @@
                     <input type="text" id="submit-status-recorder"
                         class="w-full text-xs font-medium bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                         placeholder="เช่น ครูวิภา (ครูประจำชั้น)">
-                    <div class="flex items-center gap-1 mt-1 flex-wrap text-[10px]">
+                    <div class="flex items-center gap-1 mt-1 flex-wrap text-[12px]">
                         <span class="text-gray-400">เลือกด่วน:</span>
                         <button type="button" onclick="setRecorderToStatusForm('ครูประจำชั้น')"
                             class="text-blue-600 hover:underline">ครูประจำชั้น</button>
@@ -2091,7 +2036,7 @@
                     <label for="submit-status-reason" class="font-bold text-gray-800">
                         เหตุผล / รายละเอียดอาการ / บันทึกการเช็คชื่อ <span class="text-rose-500">*</span>
                     </label>
-                    <span class="text-[10px] text-gray-400">คลิกข้อความด้านล่างเพื่อเติมด่วน</span>
+                    <span class="text-[12px] text-gray-400">คลิกข้อความด้านล่างเพื่อเติมด่วน</span>
                 </div>
                 <textarea id="submit-status-reason" rows="3"
                     class="w-full text-xs bg-gray-50 border border-gray-300 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white leading-relaxed"
@@ -2110,7 +2055,7 @@
                 <input type="text" id="submit-status-action"
                     class="w-full text-xs bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white"
                     placeholder="เช่น เข้าเรียนตามปกติ, ให้พักผ่อนในห้องปลอดฝุ่น (Clean Air Room), โทรแจ้งผู้ปกครอง...">
-                <div class="flex flex-wrap gap-1 text-[10px] pt-0.5">
+                <div class="flex flex-wrap gap-1 text-[12px] pt-0.5">
                     <span class="text-gray-400 py-0.5">ตัวอย่าง:</span>
                     <button type="button" onclick="appendActionToStatusForm('เข้าเรียนตามตารางเรียนปกติ')"
                         class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-0.5 rounded-md transition">เข้าเรียนปกติ</button>
@@ -2180,37 +2125,37 @@
                 <!-- All -->
                 <button type="button" onclick="setDailyLogFilter('all')" id="btn-daily-filter-all"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-indigo-50 border-indigo-300 text-indigo-900 ring-2 ring-indigo-500/20 shadow-xs cursor-pointer">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">ทั้งหมด</span>
+                    <span class="text-[12px] font-bold uppercase tracking-wider text-gray-500">ทั้งหมด</span>
                     <span id="daily-stat-all" class="text-base font-black text-indigo-800">14</span>
                 </button>
                 <!-- มา (ตรงเวลา) -->
                 <button type="button" onclick="setDailyLogFilter('มา')" id="btn-daily-filter-มา"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-emerald-300 text-gray-700 cursor-pointer">
-                    <span class="text-[10px] font-bold text-emerald-700">✓ ตรงเวลา</span>
+                    <span class="text-[12px] font-bold text-emerald-700">✓ ตรงเวลา</span>
                     <span id="daily-stat-มา" class="text-base font-black text-emerald-700">6</span>
                 </button>
                 <!-- สาย -->
                 <button type="button" onclick="setDailyLogFilter('สาย')" id="btn-daily-filter-สาย"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-amber-300 text-gray-700 cursor-pointer">
-                    <span class="text-[10px] font-bold text-amber-700">⏰ มาสาย</span>
+                    <span class="text-[12px] font-bold text-amber-700">⏰ มาสาย</span>
                     <span id="daily-stat-สาย" class="text-base font-black text-amber-700">2</span>
                 </button>
                 <!-- ห้องพยาบาล -->
                 <button type="button" onclick="setDailyLogFilter('ห้องพยาบาล')" id="btn-daily-filter-ห้องพยาบาล"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-purple-300 text-gray-700 cursor-pointer">
-                    <span class="text-[10px] font-bold text-purple-700">🏥 ห้องพยาบาล</span>
+                    <span class="text-[12px] font-bold text-purple-700">🏥 ห้องพยาบาล</span>
                     <span id="daily-stat-ห้องพยาบาล" class="text-base font-black text-purple-700">2</span>
                 </button>
                 <!-- ลา -->
                 <button type="button" onclick="setDailyLogFilter('ลา')" id="btn-daily-filter-ลา"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-orange-300 text-gray-700 cursor-pointer">
-                    <span class="text-[10px] font-bold text-orange-700">📋 ลา</span>
+                    <span class="text-[12px] font-bold text-orange-700">📋 ลา</span>
                     <span id="daily-stat-ลา" class="text-base font-black text-orange-700">2</span>
                 </button>
                 <!-- ขาด -->
                 <button type="button" onclick="setDailyLogFilter('ขาด')" id="btn-daily-filter-ขาด"
                     class="daily-filter-btn p-2 rounded-xl border text-center transition flex flex-col items-center justify-center bg-white border-gray-200 hover:border-rose-300 text-gray-700 cursor-pointer">
-                    <span class="text-[10px] font-bold text-rose-700">✕ ขาด</span>
+                    <span class="text-[12px] font-bold text-rose-700">✕ ขาด</span>
                     <span id="daily-stat-ขาด" class="text-base font-black text-rose-700">2</span>
                 </button>
             </div>
@@ -3396,14 +3341,14 @@
             const isArea = (pm25MapDisplayMode === 'area');
             if (pinBtn) {
                 pinBtn.className = !isArea
-                    ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[11px] shadow-2xs transition cursor-pointer'
-                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[11px] transition cursor-pointer';
+                    ? 'px-2.5 py-1 rounded-md bg-white text-blue-700 font-bold text-[13px] shadow-2xs transition cursor-pointer'
+                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer';
                 pinBtn.setAttribute('aria-pressed', String(!isArea));
             }
             if (areaBtn) {
                 areaBtn.className = isArea
-                    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold text-[11px] shadow-2xs transition cursor-pointer'
-                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[11px] transition cursor-pointer';
+                    ? 'px-2.5 py-1 rounded-md bg-blue-600 text-white font-bold text-[13px] shadow-2xs transition cursor-pointer'
+                    : 'px-2.5 py-1 rounded-md text-gray-600 hover:text-gray-900 font-semibold text-[13px] transition cursor-pointer';
                 areaBtn.setAttribute('aria-pressed', String(isArea));
             }
         }
@@ -3591,14 +3536,14 @@
                 circle5km.bindPopup(`
                     <div class="p-1 min-w-[225px]">
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">พื้นที่ฝุ่นรัศมี 5 กม.</span>
-                            ${st.dist && st.dist !== 'สถานีเครือข่าย' ? `<span class="text-[10px] font-bold text-gray-500">ห่างจุดหลัก ${st.dist}</span>` : ''}
+                            <span class="text-[12px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">พื้นที่ฝุ่นรัศมี 5 กม.</span>
+                            ${st.dist && st.dist !== 'สถานีเครือข่าย' ? `<span class="text-[12px] font-bold text-gray-500">ห่างจุดหลัก ${st.dist}</span>` : ''}
                         </div>
                         <h4 class="font-extrabold text-gray-900 text-sm leading-snug">${areaShortName}</h4>
-                        <p class="text-[11px] text-gray-500 mt-0.5">สถานีตรวจวัด: ${st.name} (ครอบคลุมรัศมี 5 กม.)</p>
+                        <p class="text-[13px] text-gray-500 mt-0.5">สถานีตรวจวัด: ${st.name} (ครอบคลุมรัศมี 5 กม.)</p>
                         <div class="mt-2.5 p-2.5 rounded-xl flex items-center justify-between border ${style.badge}">
                             <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider block opacity-75">ค่าฝุ่น PM2.5 ในพื้นที่</span>
+                                <span class="text-[12px] font-bold uppercase tracking-wider block opacity-75">ค่าฝุ่น PM2.5 ในพื้นที่</span>
                                 <span class="text-xl font-black">${st.pm25} <span class="text-xs font-normal">µg/m³</span></span>
                             </div>
                             <span class="px-2.5 py-1 rounded-lg text-xs font-bold text-white shadow-2xs ${style.bg}">
@@ -3622,10 +3567,10 @@
                         <div class="flex flex-col items-center pointer-events-none select-none">
                             <div class="px-2.5 py-1 rounded-xl border-2 border-white shadow-lg flex flex-col items-center leading-tight"
                                  style="background:${hex.textBg}; color:${hex.textColor};">
-                                <span class="text-[9px] font-bold opacity-90 whitespace-nowrap max-w-[115px] truncate">${areaShortName}</span>
+                                <span class="text-[12px] font-bold opacity-90 whitespace-nowrap max-w-[115px] truncate">${areaShortName}</span>
                                 <div class="flex items-baseline gap-0.5">
                                     <span class="text-sm font-black tracking-tight">${st.pm25}</span>
-                                    <span class="text-[8px] font-bold opacity-85">µg/m³</span>
+                                    <span class="text-[12px] font-bold opacity-85">µg/m³</span>
                                 </div>
                             </div>
                         </div>
@@ -3791,7 +3736,7 @@
                         <span class="w-2.5 h-2.5 rounded-sm border border-indigo-600 bg-indigo-200"></span>
                         <span class="text-indigo-900 font-bold">ขอบเขต ${user.responsibleTambon || user.tambonName} (${user.areaSqKm || ''} ตร.กม.)</span>
                     `;
-                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200 shadow-2xs';
+                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[13px] font-semibold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200 shadow-2xs';
                 }
             } else {
                 document.getElementById('active-station-count').textContent = `${user.stations.length} สถานีใกล้เคียง · ${getAllStations().length} สถานีทั้งหมด`;
@@ -3801,7 +3746,7 @@
                         <span class="w-2.5 h-2.5 rounded-full border border-blue-500 border-dashed bg-blue-100"></span>
                         <span>${labelText}</span>
                     `;
-                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs';
+                    jurisdictionBadge.className = 'inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-800 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs';
                 }
             }
 
@@ -3814,7 +3759,7 @@
                         </div>
                         <span class="absolute -bottom-1 w-3 h-3 bg-blue-800 rotate-45"></span>
                     </div>
-                    <span class="${isGovOffice ? 'bg-indigo-900/90' : 'bg-blue-900/90'} text-white text-[10px] font-bold px-2 py-0.5 rounded-full mt-1.5 shadow-md whitespace-nowrap">
+                    <span class="${isGovOffice ? 'bg-indigo-900/90' : 'bg-blue-900/90'} text-white text-[12px] font-bold px-2 py-0.5 rounded-full mt-1.5 shadow-md whitespace-nowrap">
                         ${user.name}
                     </span>
                 </div>
@@ -3830,12 +3775,12 @@
             const userMarker = L.marker([user.lat, user.lng], { icon: userIcon, zIndexOffset: 1000 }).addTo(markersLayer);
             userMarker.bindPopup(`
                 <div class="p-1">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                    <span class="text-[12px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
                         พื้นที่ใช้งานหลัก (${user.type === 'Gov Office' ? 'หน่วยงานภาครัฐ/อปท.' : (user.type === 'Hospital' ? 'สถานพยาบาล' : 'สถานศึกษา')})
                     </span>
                     <h4 class="font-extrabold text-gray-900 text-sm mt-1">${user.name}</h4>
                     <p class="text-xs text-gray-500">${user.desc}</p>
-                    <div class="mt-2 text-[11px] text-gray-600 flex items-center gap-1 bg-gray-50 p-1.5 rounded-lg border border-gray-100">
+                    <div class="mt-2 text-[13px] text-gray-600 flex items-center gap-1 bg-gray-50 p-1.5 rounded-lg border border-gray-100">
                         <span>📍 พิกัด:</span>
                         <span class="font-mono font-semibold">${user.lat.toFixed(4)}, ${user.lng.toFixed(4)}</span>
                     </div>
@@ -3922,7 +3867,7 @@
                         <div class="flex items-center justify-center w-9 h-9 rounded-full border-[2.5px] border-white shadow-md text-xs font-black ${style.bg} ${style.text} transition-transform hover:scale-125">
                             ${st.pm25}
                         </div>
-                        ${distLabel ? `<span class="bg-gray-900/80 text-white text-[9px] px-1.5 py-0.2 rounded mt-0.5 whitespace-nowrap shadow-sm">${distLabel}</span>` : ''}
+                        ${distLabel ? `<span class="bg-gray-900/80 text-white text-[12px] px-1.5 py-0.2 rounded mt-0.5 whitespace-nowrap shadow-sm">${distLabel}</span>` : ''}
                     </div>
                 `,
                 iconSize: [36, 46],
@@ -3935,13 +3880,13 @@
             marker.bindPopup(`
                 <div class="p-1">
                     <div class="flex items-center justify-between gap-3 mb-1">
-                        <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">${st.type || 'สถานีตรวจวัด'}</span>
-                        ${st.dist ? `<span class="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">ห่าง ${st.dist}</span>` : ''}
+                        <span class="text-[12px] font-bold text-gray-400 uppercase tracking-wider">${st.type || 'สถานีตรวจวัด'}</span>
+                        ${st.dist ? `<span class="text-[12px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">ห่าง ${st.dist}</span>` : ''}
                     </div>
                     <h4 class="font-extrabold text-gray-900 text-sm leading-snug">${st.name}</h4>
                     <div class="mt-2.5 p-2 rounded-xl flex items-center justify-between border ${style.badge}">
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider block opacity-75">PM2.5 ขณะนี้</span>
+                            <span class="text-[12px] font-bold uppercase tracking-wider block opacity-75">PM2.5 ขณะนี้</span>
                             <span class="text-xl font-black">${st.pm25} <span class="text-xs font-normal">µg/m³</span></span>
                         </div>
                         <span class="px-2 py-1 rounded-lg text-xs font-bold text-white shadow-2xs ${style.bg}">
@@ -4020,7 +3965,7 @@
                             </div>
                             <span class="absolute -bottom-1.5 w-3.5 h-3.5 bg-rose-800 rotate-45"></span>
                         </div>
-                        <span class="bg-rose-950/90 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mt-1.5 shadow-lg whitespace-nowrap">
+                        <span class="bg-rose-950/90 text-white text-[12px] font-black px-2.5 py-0.5 rounded-full mt-1.5 shadow-lg whitespace-nowrap">
                             ตำแหน่งที่ปักหมุด (ลากได้)
                         </span>
                     </div>
@@ -4092,12 +4037,12 @@
 
             studentHomeMarker.bindPopup(`
                 <div class="p-1 min-w-[220px]">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
+                    <span class="text-[12px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
                         ตำแหน่งที่ปักหมุด
                     </span>
                     <h4 class="font-extrabold text-gray-900 text-sm mt-1">ตำแหน่งที่ปักหมุด</h4>
                     <p class="text-xs text-gray-500 mt-0.5">ห่างจาก ${currentSite.name}: <strong>${distFromSchoolText}</strong></p>
-                    <div class="mt-2 text-[11px] bg-rose-50/70 p-2 rounded-lg border border-rose-100 text-rose-900">
+                    <div class="mt-2 text-[13px] bg-rose-50/70 p-2 rounded-lg border border-rose-100 text-rose-900">
                         <span class="font-bold">สถานีใกล้สุด:</span> ${top3[0]?.name}<br>
                         <span class="font-bold">ระยะทาง:</span> ${top3[0]?.distKm < 1 ? Math.round(top3[0]?.distMeters) + ' ม.' : top3[0]?.distKm.toFixed(2) + ' กม.'} (PM2.5: ${top3[0]?.pm25} µg/m³)
                     </div>
@@ -4147,12 +4092,12 @@
             if (isGov && currentSite.tambonPolygon) {
                 distLabel.textContent = `เทียบกับ ${currentSite.name}`;
                 distIcon.textContent = '🏛️';
-                distVal.innerHTML = `${distFromSchoolText} ${isInsideJurisdiction ? '<span class="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-bold ml-1">ในเขตตำบล</span>' : '<span class="text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">นอกเขตตำบล</span>'}`;
+                distVal.innerHTML = `${distFromSchoolText} ${isInsideJurisdiction ? '<span class="text-[12px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-bold ml-1">ในเขตตำบล</span>' : '<span class="text-[12px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">นอกเขตตำบล</span>'}`;
             } else {
                 const orgLabel = currentSite.type === 'Hospital' ? 'สถานพยาบาล' : (currentSite.type === 'Gov Office' ? 'หน่วยงาน' : 'โรงเรียน');
                 distLabel.textContent = `ห่างจาก${orgLabel}`;
                 distIcon.textContent = currentSite.type === 'Hospital' ? '🏥' : (currentSite.type === 'Gov Office' ? '🏛️' : '🏫');
-                distVal.innerHTML = `${distFromSchoolText} ${distFromSchoolKm <= 5.0 ? '<span class="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-bold ml-1">ในรัศมี 5 กม.</span>' : '<span class="text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">เกิน 5 กม.</span>'}`;
+                distVal.innerHTML = `${distFromSchoolText} ${distFromSchoolKm <= 5.0 ? '<span class="text-[12px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded font-bold ml-1">ในรัศมี 5 กม.</span>' : '<span class="text-[12px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded font-bold ml-1">เกิน 5 กม.</span>'}`;
             }
             coords.textContent = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
 
@@ -4181,12 +4126,12 @@
 
                 card.innerHTML = `
                     <div class="flex items-center gap-2.5 truncate">
-                        <span class="w-5 h-5 rounded-full flex items-center justify-center font-black text-[10px] shrink-0 ${rankBadgeColors[idx]}">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center font-black text-[12px] shrink-0 ${rankBadgeColors[idx]}">
                             ${idx + 1}
                         </span>
                         <div class="truncate">
                             <h5 class="font-extrabold text-gray-900 text-xs truncate leading-tight">${st.name}</h5>
-                            <span class="text-[10px] text-gray-500">${st.type || 'เซนเซอร์'} • ห่าง <strong>${distText}</strong></span>
+                            <span class="text-[12px] text-gray-500">${st.type || 'เซนเซอร์'} • ห่าง <strong>${distText}</strong></span>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -4210,7 +4155,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-blue-800">
                         <span>💙</span> อากาศดีมาก (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[11px] text-blue-700 mt-1 leading-relaxed">
+                    <p class="text-[13px] text-blue-700 mt-1 leading-relaxed">
                         คุณภาพอากาศรอบบ้านนักเรียนอยู่ในเกณฑ์ดีมาก สามารถทำกิจกรรมกลางแจ้ง เดินทางไป-กลับได้ตามปกติ
                     </p>
                 `;
@@ -4220,7 +4165,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-green-800">
                         <span>💚</span> อากาศปานกลาง (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[11px] text-green-700 mt-1 leading-relaxed">
+                    <p class="text-[13px] text-green-700 mt-1 leading-relaxed">
                         นักเรียนทั่วไปทำกิจกรรมได้ตามปกติ นักเรียนกลุ่มเสี่ยง (หอบหืด/ภูมิแพ้) ควรสังเกตอาการ
                     </p>
                 `;
@@ -4230,7 +4175,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-orange-800">
                         <span>⚠️</span> เริ่มมีผลกระทบต่อสุขภาพ (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[11px] text-orange-800 mt-1 leading-relaxed">
+                    <p class="text-[13px] text-orange-800 mt-1 leading-relaxed">
                         <strong>คำแนะนำ:</strong> แนะนำให้นักเรียนสวมหน้ากากป้องกันฝุ่นเมื่อเดินทาง งดกิจกรรมกลางแจ้งที่ใช้แรงมาก
                     </p>
                 `;
@@ -4240,7 +4185,7 @@
                     <div class="font-black text-xs flex items-center gap-1 text-red-800">
                         <span>🚨</span> มีผลกระทบต่อสุขภาพอย่างมีนัยสำคัญ (PM2.5: ${pm} µg/m³)
                     </div>
-                    <p class="text-[11px] text-red-800 mt-1 leading-relaxed">
+                    <p class="text-[13px] text-red-800 mt-1 leading-relaxed">
                         <strong>มาตรการเร่งด่วน:</strong> จัดห้องเรียนปลอดฝุ่น (Clean Air Shelter) แจกจ่ายหน้ากาก N95 และประสาน อปท./รพ.สต. ในพื้นที่
                     </p>
                 `;
@@ -4384,41 +4329,34 @@
             return TEMP_RISK_LEVELS[1];
         }
 
-        // Criteria for Risk Patients (as explicitly defined by clinical guidance):
-        // Air Risk Conditions (6 conditions):
-        // 1. ทารก (newborn)
-        // 2. เด็กเล็ก (child_5)
-        // 3. มีประวัติโรคหลอดลมและเนื้อเยื่อปอดเปราะบาง (bpd)
-        // 4. ติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน (uri)
-        // 5. โรคหอบหืด (asthma)
-        // 6. โรคภูมิแพ้โพรงจมูก (ar)
-        const AIR_RISK_FACTORS = ['newborn', 'child_5', 'bpd', 'uri', 'rti', 'asthma', 'ar'];
+        // Criteria for Risk Patients (clinical vulnerability criteria for health facilities;
+        // dust/heat assignment per 'risk factor finalized makmak.xlsx'):
+        // Air Risk Conditions (11 conditions):
+        // 1. ทารก
+        // 2. เด็กเล็ก
+        // 3. โรคระบบทางเดินหายใจ
+        // 4. กลุ่มโรคภูมิแพ้
+        // 5. โรคหัวใจ
+        // 6. โรคหลอดเลือดสมอง
+        // 7. มะเร็งปอด
+        // 8. ประวัติโรคติดเชื้ออื่นๆ
+        // 9. ประวัติกระดูกเชิงกรานหัก
+        // 10. ประวัติอุบัติเหตุทางจราจร
+        // 11. ประวัติผู้ป่วยใช้เครื่องออกซิเจน
+        const AIR_RISK_FACTORS = ['newborn', 'child_5', 'respiratory', 'allergy', 'heart', 'stroke', 'lung_cancer', 'infection_history', 'hip_fracture', 'traffic_accident', 'oxygen'];
 
-        // Temp Risk Conditions (17 conditions):
-        // 1. ทารก (newborn)
-        // 2. โรคไตเรื้อรัง (kidney)
-        // 3. กลุ่มโรคลมชัก (epilepsy)
-        // 4. ภาวะไมเกรน (migraine)
-        // 5. ภาวะซึมเศร้า (depression)
-        // 6. ภาวะอ้วน (obesity)
-        // 7. โรคหอบหืด (asthma)
-        // 8. ยาต้านเศร้า (antidepressant)
-        // 9. ยากันชัก (anticonvulsant)
-        // 10. ยาต้านอาการทางจิต (antipsychotic)
-        // 11. ยากลุ่ม Anticholinergic (anticholinergic)
-        // 12. ยาขับปัสสาวะ (diuretic)
-        // 13. ยาลดความดันโลหิต (antihypertensive)
-        // 14. ยากลุ่ม Benzodiazepines (benzodiazepine)
-        // 15. ยากลุ่ม Opioids (opioid)
-        // 16. ยาแก้แพ้ (antihistamine)
-        // 17. ยากลุ่ม Central-acting agents (central_acting)
-        const TEMP_RISK_FACTORS = [
-            'newborn', 'kidney', 'epilepsy', 'migraine', 'depression', 'neuro',
-            'obesity', 'asthma',
-            'antidepressant', 'anticonvulsant', 'antipsychotic', 'anticholinergic',
-            'diuretic', 'antihypertensive', 'beta_blocker', 'benzodiazepine',
-            'opioid', 'antihistamine', 'central_acting'
-        ];
+        // Temp Risk Conditions (10 conditions):
+        // 1. ทารก
+        // 2. ภาวะอ้วน
+        // 3. โรคระบบทางเดินหายใจ
+        // 4. โรคหัวใจ
+        // 5. โรคหลอดเลือดสมอง
+        // 6. โรคเบาหวาน
+        // 7. โรคความดันโลหิตสูง
+        // 8. โรคไต ไตวาย
+        // 9. โรคจิตเวช
+        // 10. ผู้ป่วยสมองเสื่อม
+        const TEMP_RISK_FACTORS = ['newborn', 'obesity', 'respiratory', 'heart', 'stroke', 'diabetes', 'hypertension', 'kidney', 'psychiatric', 'dementia'];
 
         function isAirRiskPatient(p) {
             if (!p || !p.factors || p.factors.length === 0) return false;
@@ -4441,15 +4379,13 @@
 
             // Clinical Vulnerability Score
             const weights = {
-                newborn: 3, bpd: 3,
-                child_5: 2, asthma: 2, kidney: 2, epilepsy: 2, uri: 2, rti: 2, neuro: 2,
-                migraine: 1, depression: 1,
-                obesity: 1, ar: 1,
-                // Medications (All heat-sensitive):
-                antidepressant: 1, anticonvulsant: 1, antipsychotic: 1,
-                anticholinergic: 1, diuretic: 1, antihypertensive: 1,
-                beta_blocker: 1, benzodiazepine: 1, opioid: 1,
-                antihistamine: 1, central_acting: 1
+                // Age groups:
+                newborn: 3, child_5: 2,
+                // Conditions (dust + heat / severe chronic = 2, oxygen-dependent = 3, others = 1):
+                oxygen: 3,
+                respiratory: 2, heart: 2, stroke: 2, kidney: 2, lung_cancer: 2, dementia: 2,
+                obesity: 1, diabetes: 1, hypertension: 1, psychiatric: 1, allergy: 1,
+                infection_history: 1, hip_fracture: 1, traffic_accident: 1
             };
 
             let vulnPoints = 0;
@@ -4778,7 +4714,7 @@
                 pm25: 82.0,
                 temp: 38.5,
                 conditions: "Children <= 5 yrs, Asthma",
-                factors: ["child_5", "asthma"],
+                factors: ["child_5", "respiratory"],
                 lat: 18.5204,
                 lng: 98.4203,
                 station_name: "สถานีเสาโทรมาตร อบต.กองแขก",
@@ -4810,8 +4746,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 70.5,
                 temp: 36.0,
-                conditions: "Epilepsy, Anticonvulsant, Antihypertensive",
-                factors: ["epilepsy", "anticonvulsant", "antihypertensive"],
+                conditions: "Stroke (Ischemic), Hypertension",
+                factors: ["stroke", "hypertension"],
                 lat: 18.5252,
                 lng: 98.4241,
                 station_name: "เซนเซอร์ รพ.สต.กองแขก",
@@ -4826,8 +4762,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 70.5,
                 temp: 36.0,
-                conditions: "Kidney Disease, Diuretic",
-                factors: ["kidney", "diuretic"],
+                conditions: "Chronic Kidney Disease (Hemodialysis)",
+                factors: ["kidney"],
                 lat: 18.5249,
                 lng: 98.4238,
                 station_name: "เซนเซอร์ รพ.สต.กองแขก",
@@ -4859,8 +4795,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 105.0,
                 temp: 43.5,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Allergic Conjunctivitis",
+                factors: ["allergy"],
                 lat: 18.5102,
                 lng: 98.4112,
                 station_name: "สถานีตรวจแปลงเกษตรบ้านโม่งหลวง",
@@ -4875,8 +4811,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 105.0,
                 temp: 43.5,
-                conditions: "Asthma, Depression, Antidepressant (Dual Risk)",
-                factors: ["asthma", "depression", "antidepressant"],
+                conditions: "COPD, Depression (Dual Risk)",
+                factors: ["respiratory", "psychiatric"],
                 lat: 18.5098,
                 lng: 98.4108,
                 station_name: "สถานีตรวจแปลงเกษตรบ้านโม่งหลวง",
@@ -4941,8 +4877,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 92.0,
                 temp: 42.0,
-                conditions: "BPD (Active/History)",
-                factors: ["bpd"],
+                conditions: "COPD / Emphysema, Home Oxygen Therapy",
+                factors: ["respiratory", "oxygen"],
                 lat: 18.5482,
                 lng: 98.4178,
                 station_name: "จุดเฝ้าระวังไฟป่าผาต้อ ต.กองแขก",
@@ -4974,8 +4910,8 @@
                 tambon: "ต.กองแขก (Kong Khaek, Mae Chaem)",
                 pm25: 68.0,
                 temp: 35.0,
-                conditions: "Children <= 5 yrs, Acute Upper Respiratory Infection, Allergic Rhinitis",
-                factors: ["child_5", "uri", "ar"],
+                conditions: "Children <= 5 yrs, Atopic Dermatitis, History of Dengue Fever",
+                factors: ["child_5", "allergy", "infection_history"],
                 lat: 18.5182,
                 lng: 98.4258,
                 station_name: "เซนเซอร์ รร.บ้านกองแขก",
@@ -5008,8 +4944,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Children <= 5 yrs, BPD (Active/History)",
-                factors: ["child_5", "bpd"],
+                conditions: "Lung Cancer, Home Oxygen Therapy",
+                factors: ["lung_cancer", "oxygen"],
                 assessment_date: "2026-03-12"
             },
             {
@@ -5021,8 +4957,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Newborn (<= 1 yr), Children <= 5 yrs, Asthma",
-                factors: ["newborn", "child_5", "asthma"],
+                conditions: "Newborn (<= 1 yr), Children <= 5 yrs, Asthma (Recurrent Wheezing)",
+                factors: ["newborn", "child_5", "respiratory"],
                 assessment_date: "2026-04-05"
             },
             {
@@ -5034,8 +4970,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Acute Upper Respiratory Infection, Anticonvulsant, Antihypertensive",
-                factors: ["uri", "anticonvulsant", "antihypertensive"],
+                conditions: "Ischemic Heart Disease, Hypertension",
+                factors: ["heart", "hypertension"],
                 assessment_date: "2026-03-30"
             },
             {
@@ -5047,8 +4983,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Atopic Dermatitis",
+                factors: ["allergy"],
                 assessment_date: "2026-03-18"
             },
             {
@@ -5060,8 +4996,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Children <= 5 yrs, Acute Upper Respiratory Infection",
-                factors: ["child_5", "uri"],
+                conditions: "Children <= 5 yrs, History of Dengue Fever",
+                factors: ["child_5", "infection_history"],
                 assessment_date: "2026-02-14"
             },
             {
@@ -5073,8 +5009,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Antihistamine, Anticholinergic",
-                factors: ["antihistamine", "anticholinergic"],
+                conditions: "Dementia (Alzheimer's)",
+                factors: ["dementia"],
                 assessment_date: "2026-03-15"
             },
             {
@@ -5125,8 +5061,8 @@
                 tambon: "ต.สันทราย (San Sai, Mae Chan)",
                 pm25: 82.4,
                 temp: 45.2,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Allergic Conjunctivitis",
+                factors: ["allergy"],
                 assessment_date: "2026-03-22"
             },
 
@@ -5140,8 +5076,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Antihypertensive, Diuretic, Migraine",
-                factors: ["antihypertensive", "diuretic", "migraine"],
+                conditions: "Hypertension",
+                factors: ["hypertension"],
                 assessment_date: "2026-02-20"
             },
             {
@@ -5153,8 +5089,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Newborn (<= 1 yr), Children <= 5 yrs, BPD (Active/History)",
-                factors: ["newborn", "child_5", "bpd"],
+                conditions: "Newborn (<= 1 yr), Children <= 5 yrs, Asthma (Recurrent Wheezing)",
+                factors: ["newborn", "child_5", "respiratory"],
                 assessment_date: "2026-04-02"
             },
             {
@@ -5166,8 +5102,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Obesity, Diuretic, Central-acting Agent",
-                factors: ["obesity", "diuretic", "central_acting"],
+                conditions: "Obesity (BMI 31.2), Type 2 Diabetes, Hypertension",
+                factors: ["obesity", "diabetes", "hypertension"],
                 assessment_date: "2026-01-18"
             },
             {
@@ -5180,7 +5116,7 @@
                 pm25: 48.5,
                 temp: 36.8,
                 conditions: "Asthma",
-                factors: ["asthma"],
+                factors: ["respiratory"],
                 assessment_date: "2026-03-25"
             },
             {
@@ -5192,8 +5128,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Children <= 5 yrs, Acute Upper Respiratory Infection",
-                factors: ["child_5", "uri"],
+                conditions: "Children <= 5 yrs, Atopic Dermatitis",
+                factors: ["child_5", "allergy"],
                 assessment_date: "2026-03-01"
             },
             {
@@ -5205,8 +5141,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Opioid, Antihistamine",
-                factors: ["opioid", "antihistamine"],
+                conditions: "History of Traffic Accident (Motorcycle)",
+                factors: ["traffic_accident"],
                 assessment_date: "2026-02-10"
             },
             {
@@ -5244,8 +5180,8 @@
                 tambon: "ต.ยางเปียง (Yang Piang, Omkoi)",
                 pm25: 48.5,
                 temp: 36.8,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Atopic Dermatitis",
+                factors: ["allergy"],
                 assessment_date: "2026-03-11"
             },
 
@@ -5259,8 +5195,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Asthma, Allergic Rhinitis",
-                factors: ["asthma", "ar"],
+                conditions: "Asthma, Allergic Conjunctivitis",
+                factors: ["respiratory", "allergy"],
                 assessment_date: "2026-03-25"
             },
             {
@@ -5272,8 +5208,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Children <= 5 yrs, BPD (Active/History), Epilepsy",
-                factors: ["child_5", "bpd", "epilepsy"],
+                conditions: "Children <= 5 yrs, Asthma",
+                factors: ["child_5", "respiratory"],
                 assessment_date: "2026-03-01"
             },
             {
@@ -5285,8 +5221,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Antidepressant, Benzodiazepine, Depression",
-                factors: ["antidepressant", "benzodiazepine", "depression"],
+                conditions: "Depression",
+                factors: ["psychiatric"],
                 assessment_date: "2026-04-10"
             },
             {
@@ -5298,8 +5234,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Asthma, Allergic Rhinitis, Antipsychotic",
-                factors: ["asthma", "ar", "antipsychotic"],
+                conditions: "Asthma, Schizophrenia",
+                factors: ["respiratory", "psychiatric"],
                 assessment_date: "2026-02-28"
             },
             {
@@ -5311,8 +5247,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Allergic Rhinitis (Mild)",
-                factors: ["ar"],
+                conditions: "Allergic Conjunctivitis (Mild)",
+                factors: ["allergy"],
                 assessment_date: "2026-03-15"
             },
             {
@@ -5324,8 +5260,8 @@
                 tambon: "ต.แม่นะ (Mae Na, Chiang Dao)",
                 pm25: 95.0,
                 temp: 52.4,
-                conditions: "Obesity, Diuretic",
-                factors: ["obesity", "diuretic"],
+                conditions: "Obesity (BMI 27.5), Type 2 Diabetes",
+                factors: ["obesity", "diabetes"],
                 assessment_date: "2026-03-05"
             },
             {
@@ -5378,8 +5314,8 @@
                 tambon: "ต.ช่อแล (Cho Lae, Mae Taeng)",
                 pm25: 32.5,
                 temp: 31.0,
-                conditions: "Kidney Disease, Diuretic, Beta Blocker",
-                factors: ["kidney", "diuretic", "beta_blocker"],
+                conditions: "Chronic Kidney Disease (Peritoneal Dialysis), Heart Failure",
+                factors: ["kidney", "heart"],
                 assessment_date: "2026-03-18"
             },
             {
@@ -5404,8 +5340,8 @@
                 tambon: "ต.ช่อแล (Cho Lae, Mae Taeng)",
                 pm25: 32.5,
                 temp: 31.0,
-                conditions: "Asthma, Allergic Rhinitis",
-                factors: ["asthma", "ar"],
+                conditions: "Asthma, Atopic Dermatitis",
+                factors: ["respiratory", "allergy"],
                 assessment_date: "2026-02-15"
             },
             {
@@ -5417,8 +5353,8 @@
                 tambon: "ต.ช่อแล (Cho Lae, Mae Taeng)",
                 pm25: 32.5,
                 temp: 31.0,
-                conditions: "Obesity, Diuretic",
-                factors: ["obesity", "diuretic"],
+                conditions: "History of Hip Fracture, Dementia (Alzheimer's)",
+                factors: ["hip_fracture", "dementia"],
                 assessment_date: "2026-01-22"
             },
             {
@@ -5430,8 +5366,8 @@
                 tambon: "ต.ช่อแล (Cho Lae, Mae Taeng)",
                 pm25: 32.5,
                 temp: 31.0,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Allergic Conjunctivitis",
+                factors: ["allergy"],
                 assessment_date: "2026-02-25"
             },
             {
@@ -5497,8 +5433,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "BPD (Active/History), Asthma, Beta Blocker",
-                factors: ["bpd", "asthma", "beta_blocker"],
+                conditions: "COPD, Home Oxygen Therapy, Heart Disease",
+                factors: ["respiratory", "oxygen", "heart"],
                 assessment_date: "2026-03-28"
             },
             {
@@ -5510,8 +5446,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "Children <= 5 yrs, Acute Upper Respiratory Infection",
-                factors: ["child_5", "uri"],
+                conditions: "Children <= 5 yrs, History of Dengue Fever",
+                factors: ["child_5", "infection_history"],
                 assessment_date: "2026-04-06"
             },
             {
@@ -5523,8 +5459,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "Kidney Disease, Obesity",
-                factors: ["kidney", "obesity"],
+                conditions: "Chronic Kidney Disease, Obesity (BMI 29.0), Type 2 Diabetes",
+                factors: ["kidney", "obesity", "diabetes"],
                 assessment_date: "2026-02-25"
             },
             {
@@ -5536,8 +5472,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "History of Traffic Accident",
+                factors: ["traffic_accident"],
                 assessment_date: "2026-03-12"
             },
             {
@@ -5549,8 +5485,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "Beta Blocker",
-                factors: ["beta_blocker"],
+                conditions: "Ischemic Heart Disease",
+                factors: ["heart"],
                 assessment_date: "2026-03-01"
             },
             {
@@ -5601,8 +5537,8 @@
                 tambon: "ต.สบเปิง (Sop Poeng, Mae Taeng)",
                 pm25: 20.0,
                 temp: 29.5,
-                conditions: "Acute Upper Respiratory Infection",
-                factors: ["uri"],
+                conditions: "History of Dengue Fever",
+                factors: ["infection_history"],
                 assessment_date: "2026-03-27"
             },
             // --- usr_saraphi: โรงเรียนสารภีพิทยาคม (ต.ยางเนิ้ง อ.สารภี จ.เชียงใหม่) | PM2.5: 42.0 µg/m³ (ส้ม), Temp: 34.5 °C (เตือนภัย) ---
@@ -5616,8 +5552,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Asthma, Allergic Rhinitis",
-                factors: ["asthma", "ar"],
+                conditions: "Asthma, Allergic Conjunctivitis",
+                factors: ["respiratory", "allergy"],
                 assessment_date: "2026-04-10",
                 isStudent: true
             },
@@ -5631,8 +5567,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Migraine, Antihypertensive",
-                factors: ["migraine", "antihypertensive"],
+                conditions: "Depression",
+                factors: ["psychiatric"],
                 assessment_date: "2026-04-08",
                 isStudent: true
             },
@@ -5646,8 +5582,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Allergic Rhinitis",
-                factors: ["ar"],
+                conditions: "Atopic Dermatitis",
+                factors: ["allergy"],
                 assessment_date: "2026-04-11",
                 isStudent: true
             },
@@ -5661,8 +5597,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Asthma, Antihistamine",
-                factors: ["asthma", "antihistamine"],
+                conditions: "Asthma",
+                factors: ["respiratory"],
                 assessment_date: "2026-04-05",
                 isStudent: true
             },
@@ -5676,8 +5612,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Obesity, Diuretic",
-                factors: ["obesity", "diuretic"],
+                conditions: "Obesity (BMI 30.4)",
+                factors: ["obesity"],
                 assessment_date: "2026-04-02",
                 isStudent: true
             },
@@ -5691,8 +5627,8 @@
                 tambon: "ต.ยางเนิ้ง (Yang Noeng, Saraphi)",
                 pm25: 42.0,
                 temp: 34.5,
-                conditions: "Acute Upper Respiratory Infection",
-                factors: ["uri"],
+                conditions: "History of Dengue Fever",
+                factors: ["infection_history"],
                 assessment_date: "2026-04-07",
                 isStudent: true
             },
@@ -5737,8 +5673,8 @@
                 tambon: "ต.ทาสบเส้า (Tha Sob Sao, Mae Tha)",
                 pm25: 28.5,
                 temp: 31.5,
-                conditions: "Asthma, Allergic Rhinitis",
-                factors: ["asthma", "ar"],
+                conditions: "Asthma, Allergic Conjunctivitis",
+                factors: ["respiratory", "allergy"],
                 assessment_date: "2026-04-09",
                 isStudent: true
             },
@@ -5752,8 +5688,8 @@
                 tambon: "ต.ทาสบเส้า (Tha Sob Sao, Mae Tha)",
                 pm25: 28.5,
                 temp: 31.5,
-                conditions: "Epilepsy / Seizure Disorders",
-                factors: ["epilepsy"],
+                conditions: "History of Traffic Accident",
+                factors: ["traffic_accident"],
                 assessment_date: "2026-04-06",
                 isStudent: true
             },
@@ -5767,8 +5703,8 @@
                 tambon: "ต.ทาสบเส้า (Tha Sob Sao, Mae Tha)",
                 pm25: 28.5,
                 temp: 31.5,
-                conditions: "Acute Upper Respiratory Infection",
-                factors: ["uri"],
+                conditions: "History of Dengue Fever",
+                factors: ["infection_history"],
                 assessment_date: "2026-04-08",
                 isStudent: true
             },
@@ -5782,8 +5718,8 @@
                 tambon: "ต.ทาสบเส้า (Tha Sob Sao, Mae Tha)",
                 pm25: 28.5,
                 temp: 31.5,
-                conditions: "Allergic Rhinitis, Antihistamine",
-                factors: ["ar", "antihistamine"],
+                conditions: "Atopic Dermatitis",
+                factors: ["allergy"],
                 assessment_date: "2026-04-03",
                 isStudent: true
             },
@@ -5798,7 +5734,7 @@
                 pm25: 28.5,
                 temp: 31.5,
                 conditions: "Asthma",
-                factors: ["asthma"],
+                factors: ["respiratory"],
                 assessment_date: "2026-04-04",
                 isStudent: true
             },
@@ -5847,20 +5783,20 @@
             const girlFirst = ["พิมพ์ใจ", "กานดา", "ข้าวหอม", "ปุณณ์", "น้องขวัญ", "มธุรส", "ชุติมา", "อารีย์", "ณิชา", "ลัลน์ลลิต"];
             const lastNames = ["ช่อแก้ว", "คำแก้ว", "อินถา", "ยอดเงิน", "ปินตา", "คำปัน", "ใจอารี", "แสงเดือน", "พูนสุข", "ร่มเย็น", "สุขสม", "บุญเกื้อ", "งามใจ", "แสงแก้ว", "มีสุข", "ใจงาม", "พงษ์ไพร", "ศรีธาร", "อุ่นเรือน", "มณีวรรณ", "แสนคำ", "วงค์คำ", "ศรีวิชัย", "ไชยมงคล"];
             const adultProfiles = [
-                { factors: ["asthma", "ar"], label: "Asthma, Allergic Rhinitis" },
-                { factors: ["kidney", "diuretic"], label: "Kidney Disease, Diuretic" },
-                { factors: ["epilepsy", "anticonvulsant"], label: "Epilepsy, Anticonvulsant" },
-                { factors: ["depression", "antidepressant"], label: "Depression, Antidepressant" },
-                { factors: ["obesity", "antihypertensive"], label: "Obesity, Antihypertensive" },
-                { factors: ["migraine"], label: "Migraine" },
-                { factors: ["uri"], label: "Acute Upper Respiratory Infection" },
-                { factors: ["ar", "antihistamine"], label: "Allergic Rhinitis, Antihistamine" },
-                { factors: ["antihypertensive", "diuretic"], label: "Antihypertensive, Diuretic" },
-                { factors: ["antipsychotic", "anticholinergic"], label: "Antipsychotic, Anticholinergic" },
-                { factors: ["benzodiazepine", "depression"], label: "Benzodiazepine, Depression" },
-                { factors: ["opioid"], label: "Opioid Analgesic" },
-                { factors: ["central_acting", "obesity"], label: "Central-acting Agent, Obesity" },
-                { factors: ["asthma", "bpd"], label: "Asthma, BPD (Active/History)" },
+                { factors: ["respiratory", "allergy"], label: "Respiratory disease, Allergic disease" },
+                { factors: ["kidney"], label: "Kidney failure (Hemodialysis)" },
+                { factors: ["stroke", "hypertension"], label: "Stroke, Hypertension" },
+                { factors: ["psychiatric"], label: "Depression" },
+                { factors: ["obesity", "diabetes"], label: "Obesity (BMI >= 25), Diabetes" },
+                { factors: ["heart", "hypertension"], label: "Heart disease, Hypertension" },
+                { factors: ["respiratory", "oxygen"], label: "COPD, Oxygen therapy" },
+                { factors: ["allergy"], label: "Allergic dermatitis" },
+                { factors: ["diabetes", "kidney"], label: "Diabetes, Chronic kidney disease" },
+                { factors: ["dementia"], label: "Dementia (Alzheimer's)" },
+                { factors: ["lung_cancer", "oxygen"], label: "Lung cancer, Oxygen therapy" },
+                { factors: ["infection_history"], label: "History of dengue fever" },
+                { factors: ["hip_fracture"], label: "History of hip fracture" },
+                { factors: ["traffic_accident"], label: "History of traffic accident" },
                 { factors: [], label: "ตรวจสุขภาพประจำปี (ทั่วไป)" },
                 { factors: [], label: "ติดตามความดันโลหิตปกติ (ทั่วไป)" },
                 { factors: [], label: "ให้คำปรึกษาสุขภาพทั่วไป" },
@@ -5868,9 +5804,9 @@
             ];
             const childProfiles = [
                 { age: 1, factors: ["newborn", "child_5"], label: "Newborn (<= 1 yr), Children <= 5 yrs" },
-                { age: 3, factors: ["child_5", "uri"], label: "Children <= 5 yrs, Acute Upper Respiratory Infection" },
-                { age: 4, factors: ["child_5", "asthma"], label: "Children <= 5 yrs, Asthma" },
-                { age: 5, factors: ["child_5", "bpd"], label: "Children <= 5 yrs, BPD (Active/History)" },
+                { age: 3, factors: ["child_5", "respiratory"], label: "Children <= 5 yrs, Respiratory disease" },
+                { age: 4, factors: ["child_5", "allergy"], label: "Children <= 5 yrs, Allergic disease" },
+                { age: 5, factors: ["child_5", "infection_history"], label: "Children <= 5 yrs, History of dengue fever" },
                 { age: 4, factors: ["child_5"], label: "Children <= 5 yrs" }
             ];
 
@@ -5926,30 +5862,22 @@
         const VULNERABILITY_DEF = {
             child_5: { id: "chk-child-5", th: "เด็กเล็ก (อายุ ≤ 5 ปี)", en: "Children <= 5 yrs", badgeClass: "bg-blue-50 text-blue-800 border-blue-200" },
             newborn: { id: "chk-newborn", th: "ทารก (อายุ ≤ 1 ปี)", en: "Newborn (<= 1 yr)", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
-            obesity: { id: "chk-obesity", th: "ภาวะอ้วน", en: "Obesity", badgeClass: "bg-amber-50 text-amber-900 border-amber-200" },
-            // Medications with weather & heat risks:
-            antidepressant: { id: "chk-antidepressant", th: "ยาต้านเศร้า (Antidepressants)", en: "Antidepressants", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Amitriptyline, Nortriptyline, Imipramine, Desipramine, Doxepin, Clomipramine, Fluoxetine, Sertraline, Escitalopram, Citalopram, Paroxetine, Fluvoxamine, Venlafaxine, Duloxetine, Desvenlafaxine, Levomilnacipran, Milnacipran" },
-            anticonvulsant: { id: "chk-anticonvulsant", th: "ยากันชัก (Anticonvulsants)", en: "Anticonvulsants", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Levetiracetam, Lamotrigine, Gabapentin, Carbamazepine, Phenytoin, Valproate, Topiramate" },
-            antipsychotic: { id: "chk-antipsychotic", th: "ยาต้านโรคจิต (Antipsychotics)", en: "Antipsychotics", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Chlorpromazine, Haloperidol, Fluphenazine, Perphenazine, Trifluperazine, Thioridazine, Aripiprazole, Asenapine, Brexpiprazole, Cariprazine, Clozapine, Iloperidone, Lumateperone, Lurasidone, Olanzapine, Paliperidone, Quetiapine, Risperidone, Ziprasidone" },
-            anticholinergic: { id: "chk-anticholinergic", th: "ยากลุ่ม Anticholinergic", en: "Anticholinergics", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Atropine, Benztropine, Diphenhydramine, Oxybutynin, Ipratropium, Amitriptyline, Scopolamine" },
-            diuretic: { id: "chk-diuretic", th: "ยาขับปัสสาวะ (Diuretics)", en: "Diuretics", badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200", drugs: "Hydrochlorothiazide, Bendroflumethiazide, Metolazone, Chlorthalidone, Indapamide, Furosemide, Bumetanide, Torasemide, Spironolactone, Eplerenone, Amiloride, Triamterene, Mannitol, Acetazolamide, Dorzolamide" },
-            antihypertensive: { id: "chk-antihypertensive", th: "ยาลดความดันโลหิต (Antihypertensives)", en: "Antihypertensives", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Metoprolol, Atenolol, Bisoprolol, Nebivolol, Acebutolol, Betaxolol, Propranolol, Nadolol, Timolol, Pindolol, Sotalol, Carvedilol, Labetalol, Amlodipine, Nifedipine, Felodipine, Nicardipine, Nimodipine, Clevidipine, Manidipine, Verapamil, Diltiazem, Captopril, Enalapril, Lisinopril, Ramipril, Perindopril, Losartan, Valsartan, Telmisartan, Irbesartan, Candesartan, Olmesartan, Azilsartan, Eprosartan, Tamsulosin, Doxazosin, Terazosin, Alfuzosin, Silodosin, Prazosin, Phenoxybenzamine, Phentolamine, Hydralazine, Minoxidil, Nitroglycerin, Sodium nitroprusside" },
-            beta_blocker: { id: "chk-antihypertensive", th: "ยาลดความดัน (Beta-blocker)", en: "Beta Blocker", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Metoprolol, Atenolol, Bisoprolol, Propranolol, Carvedilol" },
-            benzodiazepine: { id: "chk-benzodiazepine", th: "ยากลุ่ม Benzodiazepines", en: "Benzodiazepines", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Alprazolam, Clonazepam, Diazepam, Lorazepam, Temazepam, Midazolam" },
-            opioid: { id: "chk-opioid", th: "ยากลุ่ม Opioids", en: "Opioids", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Morphine, Oxycodone, Hydrocodone, Fentanyl, Codeine, Tramadol" },
-            antihistamine: { id: "chk-antihistamine", th: "ยาแก้แพ้ (Antihistamines)", en: "Antihistamines", badgeClass: "bg-teal-50 text-teal-800 border-teal-200", drugs: "Diphenhydramine, Chlorpheniramine, Hydroxyzine, Clemastine, Doxylamine, Promethazine, Cetirizine, Loratadine, Fexofenadine, Levocetirizine, Desloratadine, Bilastine" },
-            central_acting: { id: "chk-central-acting", th: "ยากลุ่ม Central-acting agents", en: "Central-acting Agents", badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200", drugs: "Clonidine, Guanfacine, Methyldopa, Lofexidine, Moxonidine, Dexmedetomidine, Tizanidine" },
+            obesity: { id: "chk-obesity", th: "ภาวะอ้วน (BMI ≥ 25)", en: "Obesity (BMI >= 25)", badgeClass: "bg-amber-50 text-amber-900 border-amber-200" },
             // Underlying clinical conditions:
-            bpd: { id: "chk-bpd", th: "โรคปอดเรื้อรังในเด็ก", en: "BPD (Active/History)", badgeClass: "bg-rose-50 text-rose-800 border-rose-200" },
-            uri: { id: "chk-uri", th: "ติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน", en: "Acute Upper Respiratory Infection", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
-            rti: { id: "chk-uri", th: "ติดเชื้อทางเดินหายใจส่วนบนเฉียบพลัน", en: "Acute Upper Respiratory Infection", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
-            asthma: { id: "chk-asthma", th: "โรคหอบหืด", en: "Asthma", badgeClass: "bg-orange-50 text-orange-800 border-orange-200" },
-            ar: { id: "chk-ar", th: "โรคภูมิแพ้โพรงจมูก", en: "Allergic Rhinitis", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
-            kidney: { id: "chk-kidney", th: "โรคไตเรื้อรัง", en: "Kidney Disease", badgeClass: "bg-violet-50 text-violet-800 border-violet-200" },
-            epilepsy: { id: "chk-epilepsy", th: "กลุ่มโรคลมชัก", en: "Epilepsy / Seizure Disorders", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
-            migraine: { id: "chk-migraine", th: "ภาวะไมเกรน", en: "Migraine", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
-            depression: { id: "chk-depression", th: "ภาวะซึมเศร้า", en: "Depression", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
-            neuro: { id: "chk-epilepsy", th: "กลุ่มโรคลมชัก", en: "Epilepsy / Seizure Disorders", badgeClass: "bg-slate-50 text-slate-800 border-slate-200" }
+            respiratory: { id: "chk-respiratory", th: "โรคระบบทางเดินหายใจ", en: "Respiratory disease (Asthma, COPD/Emphysema)", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
+            allergy: { id: "chk-allergy", th: "กลุ่มโรคภูมิแพ้", en: "Allergic disease (Conjunctivitis, Dermatitis)", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
+            heart: { id: "chk-heart", th: "โรคหัวใจ", en: "Heart disease", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
+            stroke: { id: "chk-stroke", th: "โรคหลอดเลือดสมอง", en: "Stroke / Cerebrovascular disease", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
+            diabetes: { id: "chk-diabetes", th: "โรคเบาหวาน", en: "Diabetes mellitus", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
+            hypertension: { id: "chk-hypertension", th: "โรคความดันโลหิตสูง", en: "Hypertension", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
+            kidney: { id: "chk-kidney", th: "โรคไต ไตวาย", en: "Kidney disease / Kidney failure (incl. HD/PD)", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
+            psychiatric: { id: "chk-psychiatric", th: "โรคจิตเวช", en: "Psychiatric disorder (e.g. Depression)", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
+            dementia: { id: "chk-dementia", th: "ผู้ป่วยสมองเสื่อม", en: "Dementia / Alzheimer's disease", badgeClass: "bg-amber-50 text-amber-800 border-amber-200" },
+            lung_cancer: { id: "chk-lung-cancer", th: "มะเร็งปอด", en: "Lung cancer", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
+            infection_history: { id: "chk-infection-history", th: "ประวัติโรคติดเชื้ออื่นๆ", en: "History of other infections (e.g. Dengue)", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
+            hip_fracture: { id: "chk-hip-fracture", th: "ประวัติกระดูกเชิงกรานหัก", en: "History of hip fracture", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
+            traffic_accident: { id: "chk-traffic-accident", th: "ประวัติอุบัติเหตุทางจราจร", en: "History of traffic accident", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
+            oxygen: { id: "chk-oxygen", th: "ประวัติผู้ป่วยใช้เครื่องออกซิเจน", en: "Oxygen therapy user", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" }
         };
 
         function getPatientConditionsThai(patient) {
@@ -5970,25 +5898,8 @@
                 },
                 {
                     key: "condition",
-                    keys: ["bpd", "uri", "rti", "asthma", "ar", "kidney", "epilepsy", "migraine", "depression", "neuro"],
+                    keys: ["respiratory", "allergy", "heart", "stroke", "diabetes", "hypertension", "kidney", "psychiatric", "dementia", "lung_cancer", "infection_history", "hip_fracture", "traffic_accident", "oxygen"],
                     badgeClass: "bg-rose-50 text-rose-900 border-rose-200"
-                },
-                {
-                    key: "medication",
-                    keys: [
-                        "antidepressant",
-                        "anticonvulsant",
-                        "antipsychotic",
-                        "anticholinergic",
-                        "diuretic",
-                        "antihypertensive",
-                        "beta_blocker",
-                        "benzodiazepine",
-                        "opioid",
-                        "antihistamine",
-                        "central_acting"
-                    ],
-                    badgeClass: "bg-teal-50 text-teal-900 border-teal-200"
                 }
             ];
 
@@ -6026,14 +5937,20 @@
             { id: "chk-newborn", key: "newborn" },
             { id: "chk-obesity", key: "obesity" },
             // Conditions (โรคประจำตัวและภาวะทางคลินิก):
-            { id: "chk-bpd", key: "bpd" },
-            { id: "chk-uri", key: "uri" },
-            { id: "chk-asthma", key: "asthma" },
-            { id: "chk-ar", key: "ar" },
+            { id: "chk-respiratory", key: "respiratory" },
+            { id: "chk-allergy", key: "allergy" },
+            { id: "chk-heart", key: "heart" },
+            { id: "chk-stroke", key: "stroke" },
+            { id: "chk-diabetes", key: "diabetes" },
+            { id: "chk-hypertension", key: "hypertension" },
             { id: "chk-kidney", key: "kidney" },
-            { id: "chk-epilepsy", key: "epilepsy" },
-            { id: "chk-migraine", key: "migraine" },
-            { id: "chk-depression", key: "depression" }
+            { id: "chk-psychiatric", key: "psychiatric" },
+            { id: "chk-dementia", key: "dementia" },
+            { id: "chk-lung-cancer", key: "lung_cancer" },
+            { id: "chk-infection-history", key: "infection_history" },
+            { id: "chk-hip-fracture", key: "hip_fracture" },
+            { id: "chk-traffic-accident", key: "traffic_accident" },
+            { id: "chk-oxygen", key: "oxygen" }
         ];
 
         function selectAllFilters(selectState) {
@@ -6277,8 +6194,8 @@
             let footerActionHtml = '';
             if (!isGov && !isHospital && !isSchool) {
                 footerActionHtml = isSelected
-                    ? '<span class="bg-sky-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
-                    : '<span class="text-gray-400 text-[10px] hover:text-sky-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
+                    ? '<span class="bg-sky-600 text-white font-bold text-[12px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
+                    : '<span class="text-gray-400 text-[12px] hover:text-sky-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
             }
 
             return `
@@ -6288,12 +6205,12 @@
                     <!-- Header -->
                     <div class="px-3.5 py-2 bg-gradient-to-br ${c.gradientClass} border-b flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="${c.badgeClass} text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">${airRisk.colorName}</span>
-                            <span class="text-[11px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${airRisk.range}</span>
+                            <span class="${c.badgeClass} text-[12px] font-black px-2 py-0.5 rounded-full shadow-2xs">${airRisk.colorName}</span>
+                            <span class="text-[13px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${airRisk.range}</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <div class="text-sm font-black ${c.titleColorClass} leading-none">${airRisk.name}</div>
-                            <div class="text-[10px] ${c.subtitleColorClass} font-medium leading-none truncate">ฝุ่น PM2.5 • ${c.subtitleText}</div>
+                            <div class="text-[12px] ${c.subtitleColorClass} font-medium leading-none truncate">ฝุ่น PM2.5 • ${c.subtitleText}</div>
                         </div>
                     </div>
 
@@ -6302,17 +6219,17 @@
                         <div class="bg-sky-50/80 rounded-lg px-3 py-1.5 border border-sky-200/90 shadow-2xs flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md ${c.iconBgClass} text-white flex items-center justify-center font-black text-xs shrink-0">💨</span>
-                                <span class="text-[11px] font-bold text-gray-700">${isHospital ? 'ค่าฝุ่น PM2.5 ประจำสถานพยาบาล' : (isSchool ? 'ค่าฝุ่น PM2.5 ประจำสถานศึกษา' : 'ค่าฝุ่น PM2.5 ตรวจวัดจริง')}</span>
+                                <span class="text-[13px] font-bold text-gray-700">${isHospital ? 'ค่าฝุ่น PM2.5 ประจำสถานพยาบาล' : (isSchool ? 'ค่าฝุ่น PM2.5 ประจำสถานศึกษา' : 'ค่าฝุ่น PM2.5 ตรวจวัดจริง')}</span>
                             </div>
                             <div class="flex items-baseline gap-1">
                                 <span class="text-lg font-black ${c.valColorClass} font-mono leading-none">${pmVal}</span>
-                                <span class="text-[10px] font-bold text-gray-500">µg/m³</span>
+                                <span class="text-[12px] font-bold text-gray-500">µg/m³</span>
                             </div>
                         </div>
 
                         <!-- Advice -->
-                        <div class="text-[11px] text-gray-600 leading-snug space-y-0.5">
-                            <div class="font-bold text-gray-700 text-[11px] flex items-center gap-1">
+                        <div class="text-[13px] text-gray-600 leading-snug space-y-0.5">
+                            <div class="font-bold text-gray-700 text-[13px] flex items-center gap-1">
                                 <span>📋</span> คำแนะนำการปฏิบัติ:
                             </div>
                             <div class="pl-1 text-gray-600">${c.advice1}</div>
@@ -6323,19 +6240,19 @@
                         <div class="pt-2 border-t border-gray-100 space-y-1.5 mt-auto">
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="bg-gray-50 border border-gray-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-gray-600 flex items-center gap-1">
+                                    <span class="text-[12px] font-semibold text-gray-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ทั่วไป
                                     </span>
-                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[9px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                                 <div class="bg-red-50/60 border border-red-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[10px] font-bold text-red-600 flex items-center gap-1">
+                                    <span class="text-[12px] font-bold text-red-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> กลุ่มเสี่ยง
                                     </span>
-                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[9px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                             </div>
-                            <div class="text-[10px] text-gray-500 font-medium flex items-center justify-between">
+                            <div class="text-[12px] text-gray-500 font-medium flex items-center justify-between">
                                 <span>${totalLabel}: <strong class="text-gray-800 font-bold">${totalCount}</strong> ${unit}</span>
                                 ${footerActionHtml}
                             </div>
@@ -6410,8 +6327,8 @@
             let footerActionHtml = '';
             if (!isGov && !isHospital && !isSchool) {
                 footerActionHtml = isSelected
-                    ? '<span class="bg-amber-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
-                    : '<span class="text-gray-400 text-[10px] hover:text-amber-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
+                    ? '<span class="bg-amber-600 text-white font-bold text-[12px] px-2 py-0.5 rounded-full shadow-2xs flex items-center gap-0.5">✓ กรองอยู่</span>'
+                    : '<span class="text-gray-400 text-[12px] hover:text-amber-600 font-medium flex items-center gap-0.5"><span>+</span> คลิกเพื่อกรอง</span>';
             }
 
             return `
@@ -6421,12 +6338,12 @@
                     <!-- Header -->
                     <div class="px-3.5 py-2 bg-gradient-to-br ${c.gradientClass} border-b flex flex-col justify-between">
                         <div class="flex items-center justify-between gap-1 mb-1">
-                            <span class="${c.badgeClass} text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs">ระดับ${tempRisk.name}</span>
-                            <span class="text-[11px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${tempRisk.range}</span>
+                            <span class="${c.badgeClass} text-[12px] font-black px-2 py-0.5 rounded-full shadow-2xs">ระดับ${tempRisk.name}</span>
+                            <span class="text-[13px] font-mono font-bold ${c.rangeTextClass} bg-white/80 px-2 py-0.5 rounded border">${tempRisk.range}</span>
                         </div>
                         <div class="flex items-baseline gap-2">
                             <div class="text-sm font-black ${c.titleColorClass} leading-none">ระดับ${tempRisk.name}</div>
-                            <div class="text-[10px] ${c.subtitleColorClass} font-medium leading-none truncate">ดัชนีความร้อน • ${c.subtitleText}</div>
+                            <div class="text-[12px] ${c.subtitleColorClass} font-medium leading-none truncate">ดัชนีความร้อน • ${c.subtitleText}</div>
                         </div>
                     </div>
 
@@ -6435,17 +6352,17 @@
                         <div class="bg-amber-50/80 rounded-lg px-3 py-1.5 border border-amber-200/90 shadow-2xs flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-md ${c.iconBgClass} text-white flex items-center justify-center font-black text-xs shrink-0">🌡️</span>
-                                <span class="text-[11px] font-bold text-gray-700">${isHospital ? 'ดัชนีความร้อนประจำสถานพยาบาล' : (isSchool ? 'ดัชนีความร้อนประจำสถานศึกษา' : 'ดัชนีความร้อนตรวจวัดจริง')}</span>
+                                <span class="text-[13px] font-bold text-gray-700">${isHospital ? 'ดัชนีความร้อนประจำสถานพยาบาล' : (isSchool ? 'ดัชนีความร้อนประจำสถานศึกษา' : 'ดัชนีความร้อนตรวจวัดจริง')}</span>
                             </div>
                             <div class="flex items-baseline gap-1">
                                 <span class="text-lg font-black ${c.valColorClass} font-mono leading-none">${tempVal}</span>
-                                <span class="text-[10px] font-bold text-gray-500">°C</span>
+                                <span class="text-[12px] font-bold text-gray-500">°C</span>
                             </div>
                         </div>
 
                         <!-- Advice -->
-                        <div class="text-[11px] text-gray-600 leading-snug space-y-0.5">
-                            <div class="font-bold text-gray-700 text-[11px] flex items-center gap-1">
+                        <div class="text-[13px] text-gray-600 leading-snug space-y-0.5">
+                            <div class="font-bold text-gray-700 text-[13px] flex items-center gap-1">
                                 <span>📋</span> คำแนะนำการปฏิบัติ:
                             </div>
                             <div class="pl-1 text-gray-600">${c.impactText}</div>
@@ -6456,19 +6373,19 @@
                         <div class="pt-2 border-t border-gray-100 space-y-1.5 mt-auto">
                             <div class="grid grid-cols-2 gap-2">
                                 <div class="bg-gray-50 border border-gray-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-gray-600 flex items-center gap-1">
+                                    <span class="text-[12px] font-semibold text-gray-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> ทั่วไป
                                     </span>
-                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[9px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-gray-900 font-mono">${normalCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                                 <div class="bg-red-50/60 border border-red-200/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                    <span class="text-[10px] font-bold text-red-600 flex items-center gap-1">
+                                    <span class="text-[12px] font-bold text-red-600 flex items-center gap-1">
                                         <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> กลุ่มเสี่ยง
                                     </span>
-                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[9px] font-normal text-gray-400">${unit}</span></span>
+                                    <span class="text-xs font-black text-red-600 font-mono">${riskCount} <span class="text-[12px] font-normal text-gray-400">${unit}</span></span>
                                 </div>
                             </div>
-                            <div class="text-[10px] text-gray-500 font-medium flex items-center justify-between">
+                            <div class="text-[12px] text-gray-500 font-medium flex items-center justify-between">
                                 <span>${totalLabel}: <strong class="text-gray-800 font-bold">${totalCount}</strong> ${unit}</span>
                                 ${footerActionHtml}
                             </div>
@@ -6520,8 +6437,8 @@
                 const entityMetric = isSchool ? 'จำนวนนักเรียนกลุ่มเสี่ยงร่วม' : 'จำนวนผู้ป่วยกลุ่มเสี่ยงร่วม';
                 const unit = isSchool ? 'คน' : 'ราย';
                 const guidance = isSchool
-                    ? 'นักเรียนกลุ่มนี้มีปัจจัยสุขภาพที่เปราะบางต่อผลกระทบซ้ำซ้อน ทั้งอาการทางเดินหายใจจากฝุ่น PM2.5 และภาวะเสี่ยงต่อความร้อน เช่น โรคหอบหืด, ภูมิแพ้ หรือนักเรียนที่มีภาวะอ้วน/น้ำหนักน้อย แนะนำให้คุณครูและบุคลากรสถานศึกษาเฝ้าระวังอย่างใกล้ชิด งดกิจกรรมกลางแจ้ง และประสานผู้ปกครองดูแลการใช้ยา'
-                    : 'ผู้ป่วยกลุ่มนี้มีปัจจัยสุขภาพที่เปราะบางต่อผลกระทบซ้ำซ้อน ทั้งอาการทางเดินหายใจจากฝุ่น PM2.5 และภาวะแทรกซ้อนจากความร้อน (Heat-related illness) เช่น โรคหอบหืด, โรคหัวใจ, หรือผู้ใช้ยาที่มีผลต่อการระบายความร้อน ควรจัดลำดับความสำคัญสูงสุดในการติดตามอาการและให้คำแนะนำ';
+                    ? 'นักเรียนกลุ่มนี้มีปัจจัยสุขภาพที่เปราะบางต่อผลกระทบซ้ำซ้อน ทั้งอาการทางเดินหายใจจากฝุ่น PM2.5 และภาวะเสี่ยงต่อความร้อน เช่น โรคระบบทางเดินหายใจ (หอบหืด) หรือโรคหัวใจ แนะนำให้คุณครูและบุคลากรสถานศึกษาเฝ้าระวังอย่างใกล้ชิด งดกิจกรรมกลางแจ้ง และประสานผู้ปกครองดูแลการใช้ยา'
+                    : 'ผู้ป่วยกลุ่มนี้มีปัจจัยสุขภาพที่เปราะบางต่อผลกระทบซ้ำซ้อน ทั้งอาการทางเดินหายใจจากฝุ่น PM2.5 และภาวะแทรกซ้อนจากความร้อน (Heat-related illness) เช่น โรคระบบทางเดินหายใจ (หอบหืด, ปอดอุดกั้นเรื้อรัง), โรคหัวใจ หรือโรคหลอดเลือดสมอง ควรจัดลำดับความสำคัญสูงสุดในการติดตามอาการและให้คำแนะนำ';
 
                 const bothRiskCardHtml = `
                     <div class="rounded-xl overflow-hidden border ${hospitalBothRiskFilterActive ? 'border-purple-500 ring-2 ring-purple-400 bg-purple-50/20' : 'border-purple-200/90 bg-white'} shadow-2xs transition hover:shadow-md">
@@ -6533,7 +6450,7 @@
                                 </span>
                                 <div>
                                     <h4 class="text-xs sm:text-sm font-black text-purple-950 leading-none">${entityTitle}</h4>
-                                    <p class="text-[11px] text-gray-500 mt-1 leading-none">
+                                    <p class="text-[13px] text-gray-500 mt-1 leading-none">
                                         ${entitySubtitle}
                                     </p>
                                 </div>
@@ -6547,7 +6464,7 @@
                                     title="${hospitalBothRiskFilterActive ? 'คลิกเพื่อยกเลิกการกรองกลุ่มเสี่ยงทั้งสองด้าน' : 'คลิกเพื่อกรองตารางรายชื่อแสดงเฉพาะกลุ่มเสี่ยงทั้งสองด้าน'}">
                                     <span>${hospitalBothRiskFilterActive ? '✓' : '🔍'}</span>
                                     <span>${hospitalBothRiskFilterActive ? 'กำลังกรองเฉพาะกลุ่มนี้' : 'กรองเฉพาะกลุ่มนี้'}</span>
-                                    <span class="${hospitalBothRiskFilterActive ? 'bg-purple-800 text-purple-100' : 'bg-purple-100 text-purple-800'} text-[10px] font-mono px-1.5 py-0.2 rounded-full font-black">${bothRiskCount}</span>
+                                    <span class="${hospitalBothRiskFilterActive ? 'bg-purple-800 text-purple-100' : 'bg-purple-100 text-purple-800'} text-[12px] font-mono px-1.5 py-0.2 rounded-full font-black">${bothRiskCount}</span>
                                 </button>
                             </div>
                         </div>
@@ -6557,7 +6474,7 @@
                             <div class="flex items-center gap-3 shrink-0">
                                 <div class="bg-gradient-to-br from-purple-50 to-indigo-50/60 rounded-xl px-4 py-2.5 border border-purple-200/90 shadow-2xs flex items-center gap-3.5">
                                     <div class="flex flex-col">
-                                        <span class="text-[10px] font-bold text-purple-900 uppercase tracking-wider">${entityMetric}</span>
+                                        <span class="text-[12px] font-bold text-purple-900 uppercase tracking-wider">${entityMetric}</span>
                                         <div class="flex items-baseline gap-1 mt-0.5">
                                             <span class="text-2xl sm:text-3xl font-black text-purple-700 font-mono leading-none">${bothRiskCount}</span>
                                             <span class="text-xs font-bold text-gray-600">${unit}</span>
@@ -6565,7 +6482,7 @@
                                     </div>
                                     <div class="border-l border-purple-200 pl-3.5 flex flex-col justify-center">
                                         <div class="text-xs font-black text-purple-800 font-mono">${bothRiskPct}%</div>
-                                        <div class="text-[10px] text-gray-500 font-medium">จากทั้งหมด ${totalCount} ${unit}</div>
+                                        <div class="text-[12px] text-gray-500 font-medium">จากทั้งหมด ${totalCount} ${unit}</div>
                                     </div>
                                 </div>
                             </div>
@@ -6575,7 +6492,7 @@
                                     <span>📋</span>
                                     <span>แนวทางการเฝ้าระวังและการดูแล:</span>
                                 </div>
-                                <p class="text-gray-600 text-[11px] leading-relaxed">
+                                <p class="text-gray-600 text-[13px] leading-relaxed">
                                     ${guidance}
                                 </p>
                             </div>
@@ -6667,7 +6584,7 @@
 
                 const headerActionHtml = isGov
                     ? ''
-                    : `<span class="text-[11px] text-gray-400 hidden md:inline">คลิกที่กล่องเพื่อกรองตารางรายชื่อ</span>`;
+                    : `<span class="text-[13px] text-gray-400 hidden md:inline">คลิกที่กล่องเพื่อกรองตารางรายชื่อ</span>`;
 
                 cardsHtml += `
                     <div class="bg-white rounded-xl border border-gray-200 shadow-2xs overflow-hidden transition hover:shadow-xs">
@@ -6681,7 +6598,7 @@
                                     <div class="flex items-center gap-2">
                                         <h4 class="text-sm font-black text-gray-900 leading-none">${st.name}</h4>
                                     </div>
-                                    <p class="text-[11px] text-gray-500 mt-0.5 leading-none">
+                                    <p class="text-[13px] text-gray-500 mt-0.5 leading-none">
                                         พิกัด: ${st.lat.toFixed(4)}, ${st.lng.toFixed(4)} ${patientSubText}
                                     </p>
                                 </div>
@@ -6780,10 +6697,9 @@
                     let matchesSearch = true;
                     if (searchInput) {
                         const thFactors = (p.factors || []).map(f => VULNERABILITY_DEF[f]?.th || "").join(' ');
-                        const medSearch = (p.factors || []).map(f => VULNERABILITY_DEF[f]?.drugs || "").join(' ');
                         const risk = p._risk;
                         const stName = p._nearestStation ? p._nearestStation.name : "";
-                        const text = `${p.cid} ${p.name} ${p.classroom || ''} ${p.gender_age} ${p.hosp} ${p.hosp_name} ${risk.air.name} ${risk.air.colorName} ${risk.temp.name} ${p.pm25} ${p.temp} ${p.conditions} ${thFactors} ${medSearch} ${p.tambon} ${stName}`.toLowerCase();
+                        const text = `${p.cid} ${p.name} ${p.classroom || ''} ${p.gender_age} ${p.hosp} ${p.hosp_name} ${risk.air.name} ${risk.air.colorName} ${risk.temp.name} ${p.pm25} ${p.temp} ${p.conditions} ${thFactors} ${p.tambon} ${stName}`.toLowerCase();
                         matchesSearch = text.includes(searchInput);
                     }
                     return matchesSearch;
@@ -6805,7 +6721,7 @@
                         if (isNormal) {
                             matchesFactor = false;
                         } else {
-                            matchesFactor = activeKeys.every(k => p.factors && (p.factors.includes(k) || (k === 'uri' && p.factors.includes('rti')) || (k === 'epilepsy' && p.factors.includes('neuro')) || (k === 'antihypertensive' && p.factors.includes('beta_blocker'))));
+                            matchesFactor = activeKeys.every(k => p.factors && p.factors.includes(k));
                         }
                     }
 
@@ -6814,9 +6730,8 @@
                     let matchesSearch = true;
                     if (searchInput) {
                         const thFactors = (p.factors || []).map(f => VULNERABILITY_DEF[f]?.th || "").join(' ');
-                        const medSearch = (p.factors || []).map(f => VULNERABILITY_DEF[f]?.drugs || "").join(' ');
                         const stName = (!isHospitalMode && p._nearestStation) ? p._nearestStation.name : "";
-                        const text = `${p.cid} ${p.name} ${p.classroom || ''} ${p.gender_age} ${p.hosp} ${p.hosp_name} ${risk.air.name} ${risk.air.colorName} ${risk.temp.name} ${p.pm25} ${p.temp} ${p.conditions} ${thFactors} ${medSearch} ${p.tambon} ${stName}`.toLowerCase();
+                        const text = `${p.cid} ${p.name} ${p.classroom || ''} ${p.gender_age} ${p.hosp} ${p.hosp_name} ${risk.air.name} ${risk.air.colorName} ${risk.temp.name} ${p.pm25} ${p.temp} ${p.conditions} ${thFactors} ${p.tambon} ${stName}`.toLowerCase();
                         matchesSearch = text.includes(searchInput);
                     }
 
@@ -6969,12 +6884,12 @@
                 const isTempRisk = isTempRiskPatient(p);
 
                 const airGroupTag = isAirRisk
-                    ? `<span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[10px] font-bold px-2 py-0.5 rounded border border-sky-300 shadow-2xs">● กลุ่มเสี่ยงฝุ่น</span>`
-                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[10px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปฝุ่น</span>`;
+                    ? `<span class="inline-flex items-center gap-1 bg-sky-100 text-sky-800 text-[12px] font-bold px-2 py-0.5 rounded border border-sky-300 shadow-2xs">● กลุ่มเสี่ยงฝุ่น</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[12px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปฝุ่น</span>`;
 
                 const tempGroupTag = isTempRisk
-                    ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-300 shadow-2xs">● กลุ่มเสี่ยงความร้อน</span>`
-                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[10px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปความร้อน</span>`;
+                    ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[12px] font-bold px-2 py-0.5 rounded border border-amber-300 shadow-2xs">● กลุ่มเสี่ยงความร้อน</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-gray-100 text-gray-600 text-[12px] font-medium px-2 py-0.5 rounded border border-gray-200">กลุ่มทั่วไปความร้อน</span>`;
 
                 const contactBtnLabel = p.isStudent ? 'บันทึกการดูแล' : 'Log Contact';
                 const smsBtnLabel = p.isStudent ? 'แจ้งผู้ปกครอง' : (isGovMode ? 'SMS ประชาชน' : 'ข้อความเฉพาะราย');
@@ -6995,7 +6910,7 @@
                     : `
                         <td class="px-5 py-3.5 whitespace-nowrap">
                             <div class="text-xs font-semibold text-gray-900 max-w-[200px] truncate" title="${entryEscape(stName)}">${entryEscape(stName)}</div>
-                            <div class="text-[11px] text-gray-500 mt-0.5">PM2.5: <b>${stPm}</b> · Temp: <b>${stTemp}°C</b></div>
+                            <div class="text-[13px] text-gray-500 mt-0.5">PM2.5: <b>${stPm}</b> · Temp: <b>${stTemp}°C</b></div>
                         </td>
                     `;
 
@@ -7507,7 +7422,7 @@
                 gradeGroup: "ม.5",
                 dob: "28 พ.ย. 2552",
                 guardianContact: "086-119-8064",
-                healthNote: "Peanut allergy (แพ้ถั่วลิสงรุนแรง)",
+                healthNote: "Atopic dermatitis (ผื่นผิวหนังภูมิแพ้)",
                 status: "ขาด",
                 statusDetail: {
                     reason: "ไม่มาเข้าแถวและไม่พบในห้องเรียน ไม่มีการแจ้งล่วงหน้า ครูประจำชั้นโทรหาผู้ปกครอง 2 ครั้งยังไม่สามารถติดต่อได้",
@@ -7543,7 +7458,7 @@
                 gradeGroup: "ม.3",
                 dob: "21 ม.ค. 2554",
                 guardianContact: "092-536-9017",
-                healthNote: "Inhaler on file (มียาพ่นฉุกเฉินฝากไว้ที่ห้องพยาบาล)",
+                healthNote: "Asthma – inhaler on file (หอบหืด มียาพ่นฉุกเฉินฝากไว้ที่ห้องพยาบาล)",
                 status: "มา",
                 statusDetail: {
                     reason: "มาเรียนตามปกติ ตรวจสอบยาพ่นฉุกเฉินกับครูพยาบาลเรียบร้อย",
@@ -7561,7 +7476,7 @@
                 gradeGroup: "ม.4",
                 dob: "10 ก.ย. 2553",
                 guardianContact: "084-552-9182",
-                healthNote: "Allergic rhinitis (ภูมิแพ้อากาศ ไวต่อฝุ่นละออง)",
+                healthNote: "Asthma (หอบหืด ไวต่อฝุ่นละออง)",
                 status: "ลา",
                 statusDetail: {
                     reason: "ผู้ปกครองส่งใบลาป่วยทางระบบออนไลน์ มีอาการคัดจมูก หายใจขัด และมีไข้ 38.1°C เนื่องจากสภาพอากาศฝุ่น PM2.5 สูง",
@@ -7597,7 +7512,7 @@
                 gradeGroup: "ม.3",
                 dob: "18 พ.ค. 2554",
                 guardianContact: "091-884-2190",
-                healthNote: "Asthma & Dust Allergy (หอบหืดและแพ้ฝุ่นละออง)",
+                healthNote: "Asthma & Allergic conjunctivitis (หอบหืดและตาอักเสบจากภูมิแพ้)",
                 status: "ห้องพยาบาล",
                 statusDetail: {
                     reason: "ส่งตัวเข้าห้องพยาบาลเวลา 09:30 น. (คาบ 2) มีอาการแน่นหน้าอก หายใจเสียงหวีด จากค่าฝุ่นละออง PM2.5 ในพื้นที่สูง",
@@ -7633,7 +7548,7 @@
                 gradeGroup: "ม.5",
                 dob: "14 มี.ค. 2552",
                 guardianContact: "089-994-3321",
-                healthNote: "Migraine (ไมเกรน ไวต่อแสงแดดและความร้อนจัด)",
+                healthNote: "Depression (ภาวะซึมเศร้า อยู่ระหว่างติดตามกับจิตแพทย์ ไวต่อความร้อนจัด)",
                 status: "ห้องพยาบาล",
                 statusDetail: {
                     reason: "ส่งตัวเข้าห้องพยาบาลเวลา 10:45 น. มีอาการปวดศีรษะรุนแรง ตาพร่ามัว และคลื่นไส้จากดัชนีความร้อนสูง",
@@ -7725,13 +7640,13 @@
                 gradeGroup: "ป.4",
                 dob: "8 ม.ค. 2559",
                 guardianContact: "081-332-9011",
-                healthNote: "Food allergy (แพ้อาหารทะเล)",
+                healthNote: "History of dengue fever (ประวัติไข้เลือดออก)",
                 status: "มา",
                 statusDetail: {
-                    reason: "มาเรียนตามปกติ บันทึกกำกับอาหารกลางวันปลอดอาหารทะเล",
+                    reason: "มาเรียนตามปกติ ครูประจำชั้นกำชับทายากันยุงและสังเกตอาการไข้",
                     time: "07:50 น.",
                     recordedBy: "ครูวิภาดา (ครูประจำชั้น ป.4/1)",
-                    actionTaken: "กำชับแม่ครัวโรงเรียนจัดอาหารเฉพาะราย"
+                    actionTaken: "แจ้งผู้ปกครองให้สังเกตอาการไข้ และประสาน รพ.สต. หากมีไข้สูง"
                 }
             },
             {
@@ -7743,7 +7658,7 @@
                 gradeGroup: "ป.6",
                 dob: "11 พ.ค. 2557",
                 guardianContact: "093-612-4480",
-                healthNote: "Allergic rhinitis (ภูมิแพ้อากาศ)",
+                healthNote: "Allergic conjunctivitis (ตาอักเสบจากภูมิแพ้)",
                 status: "ลา",
                 statusDetail: {
                     reason: "ลาป่วย: ไข้สูง 38.4°C เจ็บคอ ผู้ปกครองนำตัวไปรับการตรวจรักษาที่ รพ.สต.ทาสบเส้า ได้รับยากลับมาพักฟื้น",
@@ -7797,7 +7712,7 @@
                 gradeGroup: "ป.4",
                 dob: "14 ก.พ. 2559",
                 guardianContact: "090-445-1288",
-                healthNote: "Inhaler on file (มีประวัติหลอดลมอักเสบ)",
+                healthNote: "Asthma – inhaler on file (หอบหืด มียาพ่นประจำตัว)",
                 status: "มา",
                 statusDetail: {
                     reason: "มาเรียนตามปกติ เข้าแถวเคารพธงชาติเรียบร้อย",
@@ -7833,7 +7748,7 @@
                 gradeGroup: "ป.3",
                 dob: "3 ก.ย. 2560",
                 guardianContact: "094-883-7712",
-                healthNote: "Heat intolerance (แพ้ความร้อน ไวต่อแดด มีผื่นคัน)",
+                healthNote: "Obesity (ภาวะอ้วน BMI ≥ 25 ระบายความร้อนได้ยาก)",
                 status: "ห้องพยาบาล",
                 statusDetail: {
                     reason: "ส่งเข้าห้องพยาบาลเวลา 11:20 น. มีอาการอ่อนเพลีย วิงเวียน และหน้าแดงจากอากาศร้อนอบอ้าว",
@@ -8129,9 +8044,9 @@
                 gradeClass: "ป.4/1",
                 status: "มา",
                 time: "07:50 น.",
-                reason: "มาเรียนตามปกติ บันทึกกำกับอาหารกลางวันปลอดอาหารทะเล",
+                reason: "มาเรียนตามปกติ ครูประจำชั้นกำชับทายากันยุงและสังเกตอาการไข้",
                 recordedBy: "ครูวิภาดา (ครูประจำชั้น ป.4/1)",
-                actionTaken: "กำชับแม่ครัวโรงเรียนจัดอาหารเฉพาะราย"
+                actionTaken: "แจ้งผู้ปกครองให้สังเกตอาการไข้ และประสาน รพ.สต. หากมีไข้สูง"
             },
             {
                 id: "LOG-MT-04",
@@ -8519,7 +8434,7 @@
                                     class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${cfg.badgeClass} cursor-pointer shadow-2xs transition transform hover:scale-105">
                                     <span>${cfg.icon}</span>
                                     <span>${s.status}</span>
-                                    ${hasHover ? '<span class="text-[10px] opacity-70">ℹ️</span>' : ''}
+                                    ${hasHover ? '<span class="text-[12px] opacity-70">ℹ️</span>' : ''}
                                 </button>
 
                                 ${hasHover ? `
@@ -8529,14 +8444,14 @@
                                             <span class="w-2.5 h-2.5 rounded-full ${cfg.dotColor} animate-pulse"></span>
                                             <span>${cfg.title}</span>
                                         </div>
-                                        <span class="text-[10px] text-gray-300 font-mono bg-white/10 px-1.5 py-0.5 rounded">${entryEscape(s.statusDetail.time)}</span>
+                                        <span class="text-[12px] text-gray-300 font-mono bg-white/10 px-1.5 py-0.5 rounded">${entryEscape(s.statusDetail.time)}</span>
                                     </div>
                                     <div class="space-y-2 text-gray-200 text-xs">
                                         <div>
-                                            <span class="text-[10px] font-bold text-blue-200 block mb-0.5 uppercase tracking-wider">เหตุผลที่บันทึกสถานะ:</span>
+                                            <span class="text-[12px] font-bold text-blue-200 block mb-0.5 uppercase tracking-wider">เหตุผลที่บันทึกสถานะ:</span>
                                             <p class="text-white font-medium bg-white/10 rounded-lg p-2 border border-white/10 text-xs leading-relaxed">${entryEscape(s.statusDetail.reason)}</p>
                                         </div>
-                                        <div class="grid grid-cols-2 gap-2 text-[10px]">
+                                        <div class="grid grid-cols-2 gap-2 text-[12px]">
                                             <div class="bg-white/5 rounded-lg p-1.5 border border-white/5">
                                                 <span class="text-gray-400 block">ผู้บันทึก:</span>
                                                 <strong class="text-white font-semibold block truncate">${entryEscape(s.statusDetail.recordedBy)}</strong>
@@ -8547,11 +8462,11 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <span class="text-[10px] font-bold text-emerald-300 block mb-0.5 uppercase tracking-wider">การดำเนินการ / การดูแล:</span>
-                                            <p class="text-emerald-200 text-[11px] font-medium bg-emerald-950/50 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">${entryEscape(s.statusDetail.actionTaken)}</p>
+                                            <span class="text-[12px] font-bold text-emerald-300 block mb-0.5 uppercase tracking-wider">การดำเนินการ / การดูแล:</span>
+                                            <p class="text-emerald-200 text-[13px] font-medium bg-emerald-950/50 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">${entryEscape(s.statusDetail.actionTaken)}</p>
                                         </div>
                                     </div>
-                                    <div class="mt-2.5 pt-2 border-t border-gray-700/60 flex items-center justify-between text-[10px] text-gray-400">
+                                    <div class="mt-2.5 pt-2 border-t border-gray-700/60 flex items-center justify-between text-[12px] text-gray-400">
                                         <span class="text-blue-300 font-medium">💡 คลิกที่ปุ่มเพื่อดูหน้าต่างเต็ม</span>
                                         <span>LHS School</span>
                                     </div>
@@ -8676,13 +8591,13 @@
                     timelineContainer.innerHTML = studentLogs.map(l => {
                         const col = statusColors[l.status] || 'bg-gray-100 text-gray-800';
                         return `
-                            <div class="p-2 bg-gray-50 rounded-lg border border-gray-200/80 text-[11px] space-y-1">
+                            <div class="p-2 bg-gray-50 rounded-lg border border-gray-200/80 text-[13px] space-y-1">
                                 <div class="flex items-center justify-between">
-                                    <span class="px-2 py-0.5 rounded-full font-bold ${col} text-[10px]">${l.status}</span>
+                                    <span class="px-2 py-0.5 rounded-full font-bold ${col} text-[12px]">${l.status}</span>
                                     <span class="font-mono text-gray-600 font-bold">${l.time}</span>
                                 </div>
                                 <p class="text-gray-800 font-medium leading-tight">${entryEscape(l.reason)}</p>
-                                <div class="flex items-center justify-between text-[10px] text-gray-400 pt-0.5">
+                                <div class="flex items-center justify-between text-[12px] text-gray-400 pt-0.5">
                                     <span class="text-emerald-700">${entryEscape(l.actionTaken || '-')}</span>
                                     <span class="text-gray-500">${entryEscape(l.recordedBy)}</span>
                                 </div>
@@ -8834,7 +8749,7 @@
             if (container && preset) {
                 container.innerHTML = preset.reasons.map((r, i) => `
                     <button type="button" onclick="setReasonToStatusForm('${r.replace(/'/g, "\\'")}')"
-                        class="text-[11px] font-medium bg-gray-100 hover:bg-blue-50 hover:text-blue-700 text-gray-700 border border-gray-200 hover:border-blue-300 px-2.5 py-1 rounded-lg transition text-left">
+                        class="text-[13px] font-medium bg-gray-100 hover:bg-blue-50 hover:text-blue-700 text-gray-700 border border-gray-200 hover:border-blue-300 px-2.5 py-1 rounded-lg transition text-left">
                         • ${r}
                     </button>
                 `).join('');
@@ -9168,20 +9083,20 @@
                                     <span>⏰</span> ${l.time}
                                 </span>
                                 <span class="text-xs font-bold text-gray-900">${entryEscape(l.studentName)}</span>
-                                <span class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded">${entryEscape(l.gradeClass)}</span>
-                                <span class="font-mono text-[11px] text-gray-400">(${l.studentId})</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded-md ${style.tagClass}">
+                                <span class="text-[13px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded">${entryEscape(l.gradeClass)}</span>
+                                <span class="font-mono text-[13px] text-gray-400">(${l.studentId})</span>
+                                <span class="text-[12px] px-2 py-0.5 rounded-md ${style.tagClass}">
                                     ${style.tag}
                                 </span>
                             </div>
                             <!-- Right: Actions -->
                             <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
                                 <button type="button" onclick="closeDailySchoolStatusLogModal(); openStudentStatusModal('${l.studentId}')"
-                                    class="text-[11px] text-gray-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-200 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer" title="ดูรายละเอียดนักเรียน">
+                                    class="text-[13px] text-gray-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-gray-200 hover:border-blue-200 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer" title="ดูรายละเอียดนักเรียน">
                                     ℹ️ รายละเอียด
                                 </button>
                                 <button type="button" onclick="closeDailySchoolStatusLogModal(); openSubmitStudentStatusModal('${l.studentId}', '${l.status}')"
-                                    class="text-[11px] text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer flex items-center gap-1" title="แก้ไขหรือบันทึกสถานะใหม่">
+                                    class="text-[13px] text-blue-700 hover:text-white bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer flex items-center gap-1" title="แก้ไขหรือบันทึกสถานะใหม่">
                                     <span>✏️</span> แก้ไข
                                 </button>
                             </div>
@@ -9189,17 +9104,17 @@
 
                         <!-- Middle: Reason / Symptoms -->
                         <div class="mt-2.5 text-xs text-gray-800 bg-white/90 p-2.5 rounded-xl border border-gray-100 leading-relaxed font-medium">
-                            <span class="text-gray-400 text-[10px] uppercase font-bold tracking-wider block mb-0.5">เหตุผล / บันทึกการเช็คชื่อ / อาการ:</span>
+                            <span class="text-gray-400 text-[12px] uppercase font-bold tracking-wider block mb-0.5">เหตุผล / บันทึกการเช็คชื่อ / อาการ:</span>
                             ${entryEscape(l.reason)}
                         </div>
 
                         <!-- Bottom: Action taken & Recorder info -->
-                        <div class="mt-2 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-gray-600 gap-1.5 pt-1.5 border-t border-gray-100/80">
+                        <div class="mt-2 flex flex-col sm:flex-row sm:items-center justify-between text-[13px] text-gray-600 gap-1.5 pt-1.5 border-t border-gray-100/80">
                             <div class="flex items-center gap-1.5">
                                 <span class="font-bold text-emerald-800">การดูแล/ดำเนินการ:</span>
                                 <span class="text-gray-700 font-medium">${entryEscape(l.actionTaken || '-')}</span>
                             </div>
-                            <div class="text-gray-500 shrink-0 font-medium text-[10px] sm:text-[11px]">
+                            <div class="text-gray-500 shrink-0 font-medium text-[12px] sm:text-[13px]">
                                 บันทึกโดย: <strong class="text-gray-800">${entryEscape(l.recordedBy)}</strong>
                             </div>
                         </div>
@@ -9352,13 +9267,13 @@
             }
         });
     </script>
-    <script src="assets/workspace/forecast-view.js?v=village-spread-14"></script>
+    <script src="assets/workspace/forecast-view.js?v=village-spread-16"></script>
     <script src="assets/entry/entry.js?v=village-spread-13"></script>
     <script src="assets/workspace/community-data.js?v=village-spread-12"></script>
     <script src="assets/workspace/care-ops-view.js?v=village-spread-13"></script>
     <script src="assets/workspace/care-map.js?v=village-spread-13"></script>
     <script src="assets/workspace/growth-data.js?v=village-spread-12"></script>
-    <script src="assets/workspace/growth-view.js?v=village-spread-14"></script>
+    <script src="assets/workspace/growth-view.js?v=village-spread-16"></script>
     <script src="assets/workspace/workspace.js?v=village-spread-12"></script>
 </body>
 

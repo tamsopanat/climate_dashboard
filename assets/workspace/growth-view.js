@@ -202,7 +202,7 @@
 
           <div class="relative z-10 flex flex-wrap items-center gap-3 w-full lg:w-auto justify-start lg:justify-end">
             <div class="bg-white/12 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/25 text-left min-w-[130px] shadow-lg">
-              <div class="text-[10px] text-blue-100 font-medium">นักเรียนในระบบ</div>
+              <div class="text-[12px] text-blue-100 font-medium">นักเรียนในระบบ</div>
               <div class="text-lg font-black text-white">${allSchoolStudents.length} คน</div>
             </div>
             <button type="button" id="btn-open-add-measurement" class="px-4 py-2.5 rounded-2xl bg-white text-blue-900 font-bold text-xs sm:text-sm hover:bg-blue-50 transition shadow-lg flex items-center gap-2 cursor-pointer active:scale-95">
@@ -386,7 +386,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isGirl ? 'bg-pink-50 text-pink-700 border border-pink-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[13px] font-bold ${isGirl ? 'bg-pink-50 text-pink-700 border border-pink-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
                     ${isGirl ? 'นักเรียนหญิง' : 'นักเรียนชาย'}
                   </span>
                   <span class="text-xs text-gray-500 font-mono font-bold">รหัส ${esc(student.id)}</span>
@@ -405,24 +405,24 @@
             <!-- Key Metrics Grid -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div class="bg-blue-50/40 rounded-xl p-3 border border-blue-200/70">
-                <div class="text-[11px] text-blue-900/80 font-bold">อายุปัจจุบัน</div>
+                <div class="text-[13px] text-blue-900/80 font-bold">อายุปัจจุบัน</div>
                 <div class="text-lg font-black text-blue-900 mt-0.5 leading-tight">${latest ? `${latest.age} ปี` : '--'}</div>
-                <div class="text-[10px] text-blue-700/80 font-medium mt-0.5">พ.ศ. ${latest?.yearBe || '--'}</div>
+                <div class="text-[12px] text-blue-700/80 font-medium mt-0.5">พ.ศ. ${latest?.yearBe || '--'}</div>
               </div>
 
               <div class="bg-indigo-50/40 rounded-xl p-3 border border-indigo-200/70">
-                <div class="text-[11px] text-indigo-900/80 font-bold">ความสูงเป้าหมาย (MPH)</div>
+                <div class="text-[13px] text-indigo-900/80 font-bold">ความสูงเป้าหมาย (MPH)</div>
                 <div class="text-base sm:text-lg font-black text-indigo-700 mt-0.5 leading-tight">${mph ? `${mph.rangeMin}–${mph.rangeMax} ซม.` : '--'}</div>
-                <div class="text-[10px] text-indigo-700/80 font-medium mt-0.5">ช่วงความสูงตามพันธุกรรม</div>
+                <div class="text-[12px] text-indigo-700/80 font-medium mt-0.5">ช่วงความสูงตามพันธุกรรม</div>
               </div>
 
               <div class="bg-gray-50/80 rounded-xl p-3 border border-gray-200/80">
-                <div class="text-[11px] text-gray-500 font-bold">ส่วนสูงบิดา</div>
+                <div class="text-[13px] text-gray-500 font-bold">ส่วนสูงบิดา</div>
                 <div class="text-sm font-black text-gray-800 mt-0.5">${student.fatherHeight ? `${student.fatherHeight} ซม.` : 'ไม่ระบุ'}</div>
               </div>
 
               <div class="bg-gray-50/80 rounded-xl p-3 border border-gray-200/80">
-                <div class="text-[11px] text-gray-500 font-bold">ส่วนสูงมารดา</div>
+                <div class="text-[13px] text-gray-500 font-bold">ส่วนสูงมารดา</div>
                 <div class="text-sm font-black text-gray-800 mt-0.5">${student.motherHeight ? `${student.motherHeight} ซม.` : 'ไม่ระบุ'}</div>
               </div>
             </div>
@@ -431,7 +431,7 @@
 
           <div class="mt-4 pt-3.5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
             <span>บันทึกสะสม: <strong class="text-gray-800 font-bold">${records.length} ปีการศึกษา</strong></span>
-            <span class="font-mono text-[11px] text-gray-600">ตรวจล่าสุด: ${latest?.date || '--'}</span>
+            <span class="font-mono text-[13px] text-gray-600">ตรวจล่าสุด: ${latest?.date || '--'}</span>
           </div>
         </div>
 
@@ -603,7 +603,7 @@
               <!-- Floating Tooltip -->
               <div id="tspe-canvas-tooltip" class="absolute pointer-events-none hidden bg-gray-950/95 text-white text-xs px-3 py-2.5 rounded-xl shadow-2xl border border-gray-700 z-30 space-y-1">
                 <div id="tooltip-title" class="font-bold text-sky-300">--</div>
-                <div id="tooltip-body" class="text-[11px] text-gray-200">--</div>
+                <div id="tooltip-body" class="text-[13px] text-gray-200">--</div>
               </div>
             </div>
           ` : `
@@ -632,7 +632,7 @@
                 <span class="text-indigo-800 font-bold">Mid-parental height target</span>
               </span>
             </div>
-            <p class="text-[11px] text-gray-400 mt-1">
+            <p class="text-[13px] text-gray-400 mt-1">
               ที่มา: สมาคมต่อมไร้ท่อเด็กและวัยรุ่นไทย (TSPE 2022) / สำนักโภชนาการ กรมอนามัย และ WHO Growth Standards 2006
             </p>
           </div>
@@ -674,7 +674,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr class="bg-gray-50/80 border-b border-gray-200 text-gray-500 font-bold uppercase tracking-wider text-[11px]">
+              <tr class="bg-gray-50/80 border-b border-gray-200 text-gray-500 font-bold uppercase tracking-wider text-[13px]">
                 <th class="px-4 py-3.5 whitespace-nowrap">ปีการศึกษา</th>
                 <th class="px-4 py-3.5 whitespace-nowrap">ระดับชั้น</th>
                 <th class="px-4 py-3.5 whitespace-nowrap">วันที่ตรวจวัด</th>
@@ -697,25 +697,25 @@
                   <tr class="hover:bg-blue-50/30 transition-colors duration-150 ${isLatest ? 'bg-blue-50/20 font-medium' : ''}">
                     <td class="px-4 py-3.5 whitespace-nowrap">
                       <span class="font-bold text-gray-900">พ.ศ. ${esc(r.yearBe)}</span>
-                      ${isLatest ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ล่าสุด</span>' : ''}
+                      ${isLatest ? '<span class="ml-1.5 text-[12px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ล่าสุด</span>' : ''}
                     </td>
                     <td class="px-4 py-3.5 whitespace-nowrap font-medium text-gray-700">${esc(r.grade)}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap text-gray-500 font-mono">${esc(r.date)}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap font-bold text-gray-800">${r.age} ปี</td>
                     <td class="px-4 py-3.5 whitespace-nowrap font-black text-sky-700">${r.height}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap">
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${hEval.color}">
+                      <span class="px-2.5 py-0.5 rounded-full text-[12px] font-bold ${hEval.color}">
                         ${hEval.label}
                       </span>
                     </td>
                     <td class="px-4 py-3.5 whitespace-nowrap font-black text-emerald-700">${r.weight}</td>
                     <td class="px-4 py-3.5 whitespace-nowrap">
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${wEval.color}">
+                      <span class="px-2.5 py-0.5 rounded-full text-[12px] font-bold ${wEval.color}">
                         ${wEval.label}
                       </span>
                     </td>
                     <td class="px-4 py-3.5 whitespace-nowrap font-bold text-gray-800">
-                      ${bEval.bmi} <span class="text-[10px] text-gray-400 font-normal">(${bEval.label})</span>
+                      ${bEval.bmi} <span class="text-[12px] text-gray-400 font-normal">(${bEval.label})</span>
                     </td>
                   </tr>
                 `;
@@ -735,7 +735,7 @@
           
           <div class="flex items-center justify-between pb-4 border-b border-gray-100">
             <div>
-              <span class="text-[10px] uppercase tracking-wider font-bold text-blue-600">บันทึกตรวจวัดทางกายภาพ</span>
+              <span class="text-[12px] uppercase tracking-wider font-bold text-blue-600">บันทึกตรวจวัดทางกายภาพ</span>
               <h3 class="text-lg font-black text-gray-900">บันทึกการตรวจวัดประจำปี</h3>
               <p class="text-xs text-gray-500 mt-0.5">${esc(student.name)} (${esc(student.id)})</p>
             </div>
@@ -782,7 +782,7 @@
 
             <div id="growth-calc-preview" class="p-3 bg-blue-50 border border-blue-100 rounded-xl text-xs space-y-1 text-blue-900 hidden">
               <div class="font-bold">ผลประเมินคำนวณอัตโนมัติ:</div>
-              <div class="flex justify-between text-[11px]">
+              <div class="flex justify-between text-[13px]">
                 <span>BMI: <strong id="preview-bmi">--</strong></span>
                 <span>ส่วนสูง: <strong id="preview-height-p">--</strong></span>
                 <span>น้ำหนัก: <strong id="preview-weight-p">--</strong></span>
@@ -977,7 +977,7 @@
 
       // 2. Render student header details on top blank lines
       ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 12px Prompt, sans-serif';
+      ctx.font = 'bold 13px Prompt, sans-serif';
 
       // Name
       ctx.fillText(student.name, cfg.header.nameX, cfg.header.nameY);
@@ -1035,7 +1035,7 @@
 
           // Year Tag
           if (showYearTags) {
-            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.font = 'bold 12px Prompt, sans-serif';
             ctx.fillStyle = '#0f172a';
             ctx.textAlign = 'center';
             ctx.fillText(`${r.yearBe}`, x, yH - 10);
@@ -1082,7 +1082,7 @@
 
           // Year Tag
           if (showYearTags) {
-            ctx.font = 'bold 10px Prompt, sans-serif';
+            ctx.font = 'bold 12px Prompt, sans-serif';
             ctx.fillStyle = '#065f46';
             ctx.textAlign = 'center';
             ctx.fillText(`${r.yearBe}`, x, yW + 16);
@@ -1120,7 +1120,7 @@
         ctx.fillStyle = cfg.mphColor;
         ctx.fill();
 
-        ctx.font = 'bold 9px Prompt, sans-serif';
+        ctx.font = 'bold 12px Prompt, sans-serif';
         ctx.fillStyle = cfg.mphColor;
         ctx.textAlign = 'right';
         ctx.fillText(`MPH ${mph.rangeMin}–${mph.rangeMax}`, x - 15, yH + 3);
@@ -1247,7 +1247,7 @@
         type: 'linear',
         min: 2,
         max: 19,
-        title: { display: true, text: 'อายุ (ปี) · AGE (years)', font: { family: 'Prompt, sans-serif', size: 12, weight: 'bold' } },
+        title: { display: true, text: 'อายุ (ปี) · AGE (years)', font: { family: 'Prompt, sans-serif', size: 13, weight: 'bold' } },
         ticks: { stepSize: 1, callback: v => Number.isInteger(v) ? v : '' }
       },
       yHeight: {
@@ -1255,14 +1255,14 @@
         position: 'left',
         min: 80,
         max: isGirl ? 180 : 190,
-        title: { display: true, text: 'ส่วนสูง · HEIGHT (cm)', font: { family: 'Prompt, sans-serif', size: 12, weight: 'bold' }, color: isGirl ? '#db2777' : '#0284c7' }
+        title: { display: true, text: 'ส่วนสูง · HEIGHT (cm)', font: { family: 'Prompt, sans-serif', size: 13, weight: 'bold' }, color: isGirl ? '#db2777' : '#0284c7' }
       },
       yWeight: {
         type: 'linear',
         position: 'right',
         min: 10,
         max: isGirl ? 80 : 90,
-        title: { display: true, text: 'น้ำหนัก · WEIGHT (kg)', font: { family: 'Prompt, sans-serif', size: 12, weight: 'bold' }, color: '#059669' },
+        title: { display: true, text: 'น้ำหนัก · WEIGHT (kg)', font: { family: 'Prompt, sans-serif', size: 13, weight: 'bold' }, color: '#059669' },
         grid: { drawOnChartArea: false }
       }
     };

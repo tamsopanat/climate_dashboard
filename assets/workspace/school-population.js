@@ -12,12 +12,12 @@
   for(let i=0;i<count;i++){serial++;const old=retained[i],male=serial%2===0;
    const h=+(baseH+((serial*17)%121-60)/10+(age>=12?(male?3:-3):0)).toFixed(1);
    const w=+(baseW+((serial*23)%101-50)/10+(h-baseH)*.35).toFixed(1);
-   const factors=serial%19===0?['asthma']:serial%13===0?['ar']:[];
+   const factors=serial%19===0?['respiratory']:serial%13===0?['allergy']:[];
    const previous=old&&allPatientsDb.find(p=>p.hosp===plan.id&&(p.cid===old.id||p.name===old.name));
    const id=old?.id||`DEMO-${plan.prefix}-${String(serial).padStart(4,'0')}`;
    const name=old?.name||`${age<=15?(male?'ด.ช.':'ด.ญ.'):(male?'นาย':'น.ส.')} ${(male?boys:girls)[serial%12]} ${roots[serial%12]}${ends[Math.floor(serial/12)%ends.length]}`;
    const health=previous?.factors||factors;
-   rows.push({...old,id,name,schoolId:plan.id,schoolName:plan.name,gradeGroup:grade,gradeClass:old?.gradeClass||`${grade}/${Math.floor(i/35)+1}`,dob:old?.dob||`15 มิ.ย. ${2569-age}`,guardianContact:old?.guardianContact||'—',healthNote:old?.healthNote||(health.length?'ข้อมูลสุขภาพสมมุติ: '+health.map(k=>k==='asthma'?'หอบหืด':'ภูมิแพ้').join(', '):'None'),height:h,weight:w,measurementDate:'2026-10-29',measurementIsDemo:true,isDemo:true,status:old?.status||(['ขาด','ลา','สาย'][serial%3]&&serial%29===0?['ขาด','ลา','สาย'][serial%3]:'มา'),statusDetail:old?.statusDetail||{reason:'สถานะการเข้าเรียนสมมุติ',time:'07:45 น.',recordedBy:'ข้อมูลตัวอย่าง',actionTaken:'ติดตามตามปกติ'}});
+   rows.push({...old,id,name,schoolId:plan.id,schoolName:plan.name,gradeGroup:grade,gradeClass:old?.gradeClass||`${grade}/${Math.floor(i/35)+1}`,dob:old?.dob||`15 มิ.ย. ${2569-age}`,guardianContact:old?.guardianContact||'—',healthNote:old?.healthNote||(health.length?'ข้อมูลสุขภาพสมมุติ: '+health.map(k=>k==='respiratory'?'โรคระบบทางเดินหายใจ':'กลุ่มโรคภูมิแพ้').join(', '):'None'),height:h,weight:w,measurementDate:'2026-10-29',measurementIsDemo:true,isDemo:true,status:old?.status||(['ขาด','ลา','สาย'][serial%3]&&serial%29===0?['ขาด','ลา','สาย'][serial%3]:'มา'),statusDetail:old?.statusDetail||{reason:'สถานะการเข้าเรียนสมมุติ',time:'07:45 น.',recordedBy:'ข้อมูลตัวอย่าง',actionTaken:'ติดตามตามปกติ'}});
    patients.push({...previous,cid:id,name,hosp:plan.id,hosp_name:plan.name,gender_age:`${male?'M':'F'}/${age}`,factors:[...health],height:h,weight:w,assessment_date:'2026-10-29',isDemo:true,lat:null,lng:null,station_name:null,conditions:health.join(', ')});
   }
  }}
