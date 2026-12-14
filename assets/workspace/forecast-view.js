@@ -31,7 +31,7 @@
     notes.innerHTML='<div class="forecast-key"><span><i class="key-solid"></i>เส้นทึบ: ตรวจวัดจำลอง</span><span><i class="key-dashed"></i>เส้นประ: พยากรณ์จำลอง</span><span><i class="key-band"></i>แถบสี: ขอบเขตล่าง–บน</span></div><div id="forecast-range-error" role="status" hidden></div>';
     oldNotes.replaceWith(notes);notes.after(board);
     const intro=canvas.closest('section').querySelector('h2 + p');if(intro)intro.textContent='ดูแนวโน้มย้อนหลังและพยากรณ์ฝุ่น PM2.5 กับอุณหภูมิในกราฟเดียว พร้อมสรุปวันถึงเกณฑ์ใน 7 วันข้างหน้า';
-    canvas.setAttribute('role','img');canvas.setAttribute('aria-label','กราฟรวมฝุ่น PM2.5 แกนซ้าย หน่วยไมโครกรัมต่อลูกบาศก์เมตร และอุณหภูมิแกนขวา หน่วยองศาเซลเซียส มีเส้นเกณฑ์ 150 และ 38 ตามลำดับ พร้อมสรุป 7 วันข้างหน้าอยู่ใต้กราฟ');
+    canvas.setAttribute('role','img');canvas.setAttribute('aria-label','กราฟรวมฝุ่น PM2.5 แกนซ้าย หน่วยไมโครกรัมต่อลูกบาศก์เมตร และอุณหภูมิแกนขวา หน่วยองศาเซลเซียส มีเส้นเกณฑ์ 37.5 และ 34.1 ตามลำดับ พร้อมสรุป 7 วันข้างหน้าอยู่ใต้กราฟ');
   }
   const forecastZone={id:'forecastZone',beforeDraw(chart){
     const index=chart.forecastStartIndex;if(index<0||!chart.chartArea)return;

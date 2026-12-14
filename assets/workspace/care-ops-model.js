@@ -12,7 +12,7 @@
     const first=source.issueDate,last=LhsForecast.day(source.issueDate,7);
     const pm=LhsForecast.series(source,'pm25',first,last,source.source==='cmuccdc-live'?0:((site.basePM??20)-20)*.4);
     const temp=LhsForecast.series(source,'temp',first,last,((site.baseTemp??30.8)-30.8)*.4);
-    return pm.map((row,i)=>({date:row.date,isToday:row.date===source.issueDate,pm25:row,temp:temp[i],airLevel:dayLevel(row,150),heatLevel:dayLevel(temp[i],38)}));
+    return pm.map((row,i)=>({date:row.date,isToday:row.date===source.issueDate,pm25:row,temp:temp[i],airLevel:dayLevel(row,LhsForecast.thresholds.pm25),heatLevel:dayLevel(temp[i],LhsForecast.thresholds.temp)}));
   }
   function exposure(record,days,airFactors,heatFactors){
     if(!LhsCareModel.vulnerable(record))return {level:'general',dates:[],hazards:[]};

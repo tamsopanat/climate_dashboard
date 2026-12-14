@@ -4,7 +4,7 @@
   const day=(iso,delta)=>{const d=new Date(`${iso}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);};
   const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   function triple(mean,lower,upper){if(![mean,lower,upper].every(Number.isFinite)||lower>mean||mean>upper)throw Error('Forecast requires lower <= mean <= upper');return {mean,lower,upper};}
-  const thresholds=Object.freeze({pm25:150,temp:38});
+  const thresholds=Object.freeze({pm25:37.5,temp:34.1});
   function createDemoSource(issueDate=today()){
     const obs=[
       [71.3,32.6],[78.5,33.1],[67.9,32.9],[84.1,34],[92.6,34.4],[106.8,34.2],[98.4,35.1],
