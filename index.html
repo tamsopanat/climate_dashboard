@@ -1074,14 +1074,6 @@
                                                 <span>👤</span> ปัจจัยด้านประชากรและสรีรวิทยา
                                             </h4>
                                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5">
-                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
-                                                <input type="checkbox" id="chk-child-5" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
-                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
-                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">เด็กเล็ก (อายุ ≤ 5 ปี)</span>
-                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
-                                                    <span class="text-[15px] text-gray-500 font-normal">ปอดกำลังพัฒนา ไวต่อมลพิษฝุ่น</span>
-                                                </div>
-                                            </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-newborn" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
@@ -1090,12 +1082,52 @@
                                                     <span class="text-[15px] text-gray-500 font-normal">ระบบคุมอุณหภูมิยังไม่สมบูรณ์ ไวต่อมลพิษฝุ่น</span>
                                                 </div>
                                             </label>
+                                            <label data-non-school-factor="true" class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-elderly-60" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ผู้สูงอายุมากกว่า 60 ปี</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ภูมิคุ้มกันและการปรับอุณหภูมิลดลง ไวต่อฝุ่นและความร้อน</span>
+                                                </div>
+                                            </label>
+                                            <label data-non-school-factor="true" class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-bedridden" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ติดเตียงหรือเคลื่อนไหวจำกัด</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">เคลื่อนย้ายหลบฝุ่นหรือความร้อนได้จำกัด ต้องมีผู้ดูแลใกล้ชิด</span>
+                                                </div>
+                                            </label>
+                                            <label data-non-school-factor="true" class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-purple-50/50 border-purple-200 hover:border-purple-400 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-pregnant" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-purple-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ตั้งครรภ์</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-purple-800 bg-purple-100 px-1.5 py-0.5 rounded">⚡ เสี่ยงฝุ่น + ความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">หญิงตั้งครรภ์ ไวต่อมลพิษฝุ่นและภาวะเครียดจากความร้อน</span>
+                                                </div>
+                                            </label>
+                                            <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-child-5" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">เด็กเล็ก (อายุ ≤ 5 ปี)</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-sky-800 bg-sky-100 px-1.5 py-0.5 rounded">🌫️ เสี่ยงฝุ่น</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">ปอดกำลังพัฒนา ไวต่อมลพิษฝุ่น</span>
+                                                </div>
+                                            </label>
                                             <label class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
                                                 <input type="checkbox" id="chk-obesity" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
                                                 <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
                                                     <span class="text-xs sm:text-sm font-bold text-gray-900">ภาวะอ้วน (BMI ≥ 25)</span>
                                                     <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
                                                     <span class="text-[15px] text-gray-500 font-normal">ระบายความร้อนยาก เสี่ยงเหนื่อยง่าย</span>
+                                                </div>
+                                            </label>
+                                            <label data-non-school-factor="true" class="h-full flex items-start gap-2.5 p-3 rounded-xl border bg-white border-gray-200 hover:border-blue-300 hover:shadow-2xs cursor-pointer transition">
+                                                <input type="checkbox" id="chk-outdoor-worker" onchange="filterPatients()" class="form-checkbox h-4 w-4 text-blue-600 rounded mt-0.5 shrink-0">
+                                                <div class="leading-snug min-w-0 flex-1 flex flex-col gap-1">
+                                                    <span class="text-xs sm:text-sm font-bold text-gray-900">ทำงานหรือทำกิจกรรมกลางแจ้งเป็นประจำ</span>
+                                                    <span class="self-start whitespace-nowrap text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">🌡️ เสี่ยงความร้อน</span>
+                                                    <span class="text-[15px] text-gray-500 font-normal">สัมผัสความร้อนสะสมจากการทำงานหรืออยู่กลางแจ้งเป็นประจำ</span>
                                                 </div>
                                             </label>
                                             </div>
@@ -4368,7 +4400,7 @@
         // 9. ประวัติกระดูกเชิงกรานหัก
         // 10. ประวัติอุบัติเหตุทางจราจร
         // 11. ประวัติผู้ป่วยใช้เครื่องออกซิเจน
-        const AIR_RISK_FACTORS = ['newborn', 'child_5', 'respiratory', 'allergy', 'heart', 'stroke', 'lung_cancer', 'infection_history', 'hip_fracture', 'traffic_accident', 'oxygen'];
+        const AIR_RISK_FACTORS = ['newborn', 'child_5', 'elderly_60', 'bedridden', 'pregnant', 'respiratory', 'allergy', 'heart', 'stroke', 'lung_cancer', 'infection_history', 'hip_fracture', 'traffic_accident', 'oxygen'];
 
         // Temp Risk Conditions (10 conditions):
         // 1. ทารก
@@ -4381,7 +4413,7 @@
         // 8. โรคไต ไตวาย
         // 9. โรคจิตเวช
         // 10. ผู้ป่วยสมองเสื่อม
-        const TEMP_RISK_FACTORS = ['newborn', 'obesity', 'respiratory', 'heart', 'stroke', 'diabetes', 'hypertension', 'kidney', 'psychiatric', 'dementia'];
+        const TEMP_RISK_FACTORS = ['newborn', 'obesity', 'outdoor_worker', 'elderly_60', 'bedridden', 'pregnant', 'respiratory', 'heart', 'stroke', 'diabetes', 'hypertension', 'kidney', 'psychiatric', 'dementia'];
 
         function isAirRiskPatient(p) {
             if (!p || !p.factors || p.factors.length === 0) return false;
@@ -5888,6 +5920,10 @@
             child_5: { id: "chk-child-5", th: "เด็กเล็ก (อายุ ≤ 5 ปี)", en: "Children <= 5 yrs", badgeClass: "bg-blue-50 text-blue-800 border-blue-200" },
             newborn: { id: "chk-newborn", th: "ทารก (อายุ ≤ 1 ปี)", en: "Newborn (<= 1 yr)", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
             obesity: { id: "chk-obesity", th: "ภาวะอ้วน (BMI ≥ 25)", en: "Obesity (BMI >= 25)", badgeClass: "bg-amber-50 text-amber-900 border-amber-200" },
+            outdoor_worker: { id: "chk-outdoor-worker", th: "ทำงานหรือทำกิจกรรมกลางแจ้งเป็นประจำ", en: "Regular outdoor work or activity", badgeClass: "bg-amber-50 text-amber-900 border-amber-200" },
+            elderly_60: { id: "chk-elderly-60", th: "ผู้สูงอายุมากกว่า 60 ปี", en: "Elderly (> 60 yrs)", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
+            bedridden: { id: "chk-bedridden", th: "ติดเตียงหรือเคลื่อนไหวจำกัด", en: "Bedridden or limited mobility", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
+            pregnant: { id: "chk-pregnant", th: "ตั้งครรภ์", en: "Pregnancy", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
             // Underlying clinical conditions:
             respiratory: { id: "chk-respiratory", th: "โรคระบบทางเดินหายใจ", en: "Respiratory disease (Asthma, COPD/Emphysema)", badgeClass: "bg-purple-50 text-purple-800 border-purple-200" },
             allergy: { id: "chk-allergy", th: "กลุ่มโรคภูมิแพ้", en: "Allergic disease (Conjunctivitis, Dermatitis)", badgeClass: "bg-sky-50 text-sky-800 border-sky-200" },
@@ -5918,7 +5954,7 @@
             const factorGroups = [
                 {
                     key: "demographic",
-                    keys: ["child_5", "newborn", "obesity"],
+                    keys: ["child_5", "newborn", "obesity", "outdoor_worker", "elderly_60", "bedridden", "pregnant"],
                     badgeClass: "bg-blue-50 text-blue-900 border-blue-200"
                 },
                 {
@@ -5961,6 +5997,10 @@
             { id: "chk-child-5", key: "child_5" },
             { id: "chk-newborn", key: "newborn" },
             { id: "chk-obesity", key: "obesity" },
+            { id: "chk-outdoor-worker", key: "outdoor_worker" },
+            { id: "chk-elderly-60", key: "elderly_60" },
+            { id: "chk-bedridden", key: "bedridden" },
+            { id: "chk-pregnant", key: "pregnant" },
             // Conditions (โรคประจำตัวและภาวะทางคลินิก):
             { id: "chk-respiratory", key: "respiratory" },
             { id: "chk-allergy", key: "allergy" },
@@ -6676,6 +6716,13 @@
             const isGovMode = (activeHospital.type === 'Gov Office' || !!activeHospital.isGov);
             const isSchoolMode = (activeHospital.type === 'School' || !!activeHospital.isSchool);
             const isHospitalMode = (!isGovMode && !isSchoolMode) || activeHospital.type === 'Hospital';
+            document.querySelectorAll('[data-non-school-factor="true"]').forEach(label => {
+                label.classList.toggle('hidden', isSchoolMode);
+                if (isSchoolMode) {
+                    const cb = label.querySelector('input[type="checkbox"]');
+                    if (cb) cb.checked = false;
+                }
+            });
 
             // Filter patients by active role
             const hospitalFilteredDb = isGovMode && window.LhsCommunityData ? LhsCommunityData.patients(activeHospital) : allPatientsDb.filter(p => p.hosp === currentHospitalCode);
@@ -7257,93 +7304,6 @@
             }
 
             const textarea = document.getElementById('specificSmsText');
-            textarea.value = initialDoctorText;
-            updateSpecificCharCount();
-
-            document.getElementById('specificSmsModal').classList.remove('hidden');
-        }
-
-        function closeSpecificSmsModal() {
-            document.getElementById('specificSmsModal').classList.add('hidden');
-            currentSpecificPatient = null;
-        }
-
-        function insertSpecificText(clipText) {
-            const textarea = document.getElementById('specificSmsText');
-            if (!textarea.value.trim()) {
-                textarea.value = clipText;
-            } else {
-                const separator = textarea.value.endsWith(' ') || textarea.value.endsWith('\n') ? '' : ' ';
-                textarea.value = textarea.value + separator + clipText;
-            }
-            updateSpecificCharCount();
-            textarea.focus();
-        }
-
-        function updateSpecificCharCount() {
-            const val = document.getElementById('specificSmsText').value;
-            document.getElementById('specific-char-count').innerText = `${val.length} ตัวอักษร`;
-        }
-
-        function generateSpecificAiDraft() {
-            if (!currentSpecificPatient) return;
-            const p = currentSpecificPatient;
-            const risk = p._risk || calculateCompositeRisk(p);
-            const air = risk.air;
-            const tempRisk = risk.temp;
-            const hospObj = HOSPITAL_ROLES.find(h => h.hospcode === p.hosp) || HOSPITAL_ROLES.find(h => h.hospcode === currentHospitalCode);
-            const shortHospName = hospObj ? hospObj.shortName : "รพ.สต.";
-            const conditionsTh = getPatientConditionsThai(p);
-
-            let hazardText = "";
-            if (risk.isDualRisk) {
-                hazardText = `มีความเสี่ยงทั้งฝุ่นระดับ ${air.colorName} (PM2.5: ${p.pm25} µg/m³) และความร้อนระดับ ${tempRisk.name} (${p.temp || 30}°C)`;
-            } else {
-                hazardText = `ฝุ่น PM2.5 ระดับ ${air.colorName} (${p.pm25} µg/m³) และความร้อนระดับ ${tempRisk.name} (${p.temp || 30}°C)`;
-            }
-
-            const draft = `[${shortHospName} แจ้งเฉพาะรายบุคคล] คุณ${p.name}: จากการประเมินความเสี่ยงสุขภาพ (${hazardText}) ร่วมกับภาวะ ${conditionsTh} ขอให้ปฏิบัติดังนี้: 1) งดกิจกรรมกลางแจ้งและพักในห้องที่อากาศถ่ายเท/ห้องปลอดฝุ่น 2) สวมหน้ากาก N95 ทุกครั้งหากจำเป็นต้องออกข้างนอก 3) ดื่มน้ำสะอาดอย่างสม่ำเสมอ 4) หากมีอาการหอบเหนื่อย แน่นหน้าอก หรือเวียนศีรษะ ให้ติดต่อ รพ.สต. หรือโทร 1669 ทันที`;
-
-            document.getElementById('specificSmsText').value = draft;
-            updateSpecificCharCount();
-            showToast("สร้างข้อความร่างเฉพาะบุคคลเรียบร้อยแล้ว", "✨");
-        }
-
-        function sendSpecificSMS() {
-            const text = document.getElementById('specificSmsText').value.trim();
-            if (!text) {
-                showToast("กรุณากรอกข้อความ SMS ที่ต้องการส่ง", "⚠️");
-                return;
-            }
-            if (!currentSpecificPatient) {
-                showToast("ไม่พบข้อมูลผู้ป่วยเป้าหมาย", "⚠️");
-                return;
-            }
-
-            const p = currentSpecificPatient;
-            const btn = document.getElementById('btn-send-specific-sms');
-            const originalHtml = btn.innerHTML;
-            btn.innerHTML = `<span>✓</span> ส่งสำเร็จแล้ว!`;
-            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
-            btn.classList.add('bg-blue-600');
-
-            setTimeout(() => {
-                closeSpecificSmsModal();
-                showToast(`ส่งข้อความ SMS ถึงคุณ${p.name} (${p.cid}) เรียบร้อยแล้ว`, "📱");
-                btn.innerHTML = originalHtml;
-                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
-                btn.classList.remove('bg-blue-600');
-            }, 900);
-        }
-
-        // --- 9. Log Contact Interaction ---
-        function logContact(patientId, name) {
-            const activeHospital = (typeof HOSPITAL_ROLES !== 'undefined' ? HOSPITAL_ROLES.find(h => h.hospcode === currentHospitalCode) : null) || (typeof HOSPITAL_ROLES !== 'undefined' ? HOSPITAL_ROLES[0] : null);
-            const isSchoolMode = activeHospital && (activeHospital.type === 'School' || !!activeHospital.isSchool);
-            if (isSchoolMode && typeof openSubmitStudentStatusModalForRiskPatient === 'function') {
-                openSubmitStudentStatusModalForRiskPatient(patientId, name);
-                return;
-            }
             showToast(`Contact logged for ${name} (${patientId}) in EHR.`, "📋");
         }
 
@@ -9284,7 +9244,7 @@
         });
     </script>
     <script src="assets/workspace/forecast-view.js?v=font-2"></script>
-    <script src="assets/entry/entry.js?v=font-2"></script>
+    <script src="assets/entry/entry.js?v=font-3"></script>
     <script src="assets/workspace/community-data.js?v=village-spread-12"></script>
     <script src="assets/workspace/care-ops-view.js?v=village-spread-13"></script>
     <script src="assets/workspace/care-map.js?v=village-spread-13"></script>
