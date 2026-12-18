@@ -23,15 +23,27 @@ from forecast_avg_temp import forecast_avg_temp
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
+NORTHERN_PROVINCE_BY_ID = {
+    "38": "จังหวัดเชียงใหม่",
+    "39": "จังหวัดลำพูน",
+    "40": "จังหวัดลำปาง",
+    "41": "จังหวัดอุตรดิตถ์",
+    "42": "จังหวัดแพร่",
+    "43": "จังหวัดน่าน",
+    "44": "จังหวัดพะเยา",
+    "45": "จังหวัดเชียงราย",
+    "46": "จังหวัดแม่ฮ่องสอน",
+}
+
 USER_SITES = [
-    {"id": "usr_saraphi", "name": "โรงเรียนสารภีพิทยาคม", "lat": 18.7126, "lng": 99.0354, "count": 4, "mock_temp": 31.0},
-    {"id": "usr_maetha", "name": "โรงเรียนบ้านศาลาแม่ทา", "lat": 18.4552, "lng": 99.1354, "count": 3, "mock_temp": 30.5},
-    {"id": "usr_maechaem", "name": "องค์การบริหารส่วนตำบลกองแขก", "lat": 18.5200, "lng": 98.4200, "count": 6, "mock_temp": 28.5},
-    {"id": "usr_maechan", "name": "รพ.สต.สันทราย (แม่จัน)", "lat": 20.1511, "lng": 99.8520, "count": 4, "mock_temp": 31.4},
-    {"id": "usr_omkoi", "name": "รพ.สต.บ้านยางเปียง (อมก๋อย)", "lat": 17.7850, "lng": 98.3580, "count": 3, "mock_temp": 29.2},
-    {"id": "usr_chiangdao", "name": "รพ.สต.บ้านแม่นะ (เชียงดาว)", "lat": 19.3300, "lng": 98.9600, "count": 4, "mock_temp": 29.8},
-    {"id": "usr_cholae", "name": "รพ.สต.บ้านช่อแล (แม่แตง)", "lat": 19.1480, "lng": 99.0200, "count": 3, "mock_temp": 31.0},
-    {"id": "usr_soppoeng", "name": "รพ.สต.บ้านปางม่วง (แม่แตง)", "lat": 19.0600, "lng": 98.7800, "count": 3, "mock_temp": 30.2},
+    {"id": "usr_saraphi", "name": "โรงเรียนสารภีพิทยาคม", "desc": "ต.ยางเนิ้ง อ.สารภี จ.เชียงใหม่", "type": "โรงเรียน", "lat": 18.71188, "lng": 99.03343, "count": 4, "mock_temp": 31.0},
+    {"id": "usr_maetha", "name": "โรงเรียนบ้านศาลาแม่ทา", "desc": "ต.ทาสบเส้า อ.แม่ทา จ.ลำพูน", "type": "โรงเรียน", "lat": 18.461834, "lng": 99.135835, "count": 3, "mock_temp": 30.5},
+    {"id": "usr_maechaem", "name": "องค์การบริหารส่วนตำบลกองแขก", "desc": "อ.แม่แจ่ม จ.เชียงใหม่", "type": "อปท. / อบต.", "lat": 18.435577, "lng": 98.392586, "count": 6, "mock_temp": 28.5},
+    {"id": "usr_maechan", "name": "โรงพยาบาลส่งเสริมสุขภาพตำบลสันทราย", "desc": "อ.แม่จัน จ.เชียงราย", "type": "รพ.สต.", "lat": 20.1830466, "lng": 99.8870905, "count": 4, "mock_temp": 31.4},
+    {"id": "usr_omkoi", "name": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านยางเปียง", "desc": "อ.อมก๋อย จ.เชียงใหม่", "type": "รพ.สต.", "lat": 17.776588, "lng": 98.489699, "count": 3, "mock_temp": 29.2},
+    {"id": "usr_chiangdao", "name": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านแม่นะ", "desc": "อ.เชียงดาว จ.เชียงใหม่", "type": "รพ.สต.", "lat": 19.327907, "lng": 98.954154, "count": 4, "mock_temp": 29.8},
+    {"id": "usr_cholae", "name": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านช่อแล", "desc": "ต.ช่อแล อ.แม่แตง จ.เชียงใหม่", "type": "รพ.สต.", "lat": 19.1369239, "lng": 99.0121616, "count": 3, "mock_temp": 31.0},
+    {"id": "usr_soppoeng", "name": "โรงพยาบาลส่งเสริมสุขภาพตำบลบ้านปางม่วง", "desc": "ต.สบเปิง อ.แม่แตง จ.เชียงใหม่", "type": "รพ.สต.", "lat": 19.106529, "lng": 98.832392, "count": 3, "mock_temp": 30.2},
 ]
 
 
@@ -458,7 +470,283 @@ def main() -> None:
         f"Saved data/: stations={len(stations)}, forecastStations={len(forecast_stations)}, "
         f"siteFeeds={len(site_feeds)}, issueDate={snapshot['issueDate']}"
     )
+    export_sensor_summary_excel(raw_stations)
+
+
+def export_sensor_summary_excel(raw_stations: list[dict], out_path: Path | None = None) -> None:
+    """Export 5km/10km sensor proximity & northern summary workbook from data/dustboy_stations.json."""
+    try:
+        import openpyxl
+        from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+        from openpyxl.utils import get_column_letter
+    except ImportError:
+        print("Skipping Excel summary export (openpyxl not installed).")
+        return
+
+    out_path = out_path or (ROOT / "ccdc_sensors_within_5km_summary.xlsx")
+    valid_stations = []
+    for st in raw_stations:
+        try:
+            lat = float(st.get("dustboy_lat"))
+            lon = float(st.get("dustboy_lon"))
+        except (TypeError, ValueError):
+            continue
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat == 0 and lon == 0):
+            continue
+        valid_stations.append((st, lat, lon))
+
+    northern_provinces = list(NORTHERN_PROVINCE_BY_ID.values())
+    prov_counts = defaultdict(int)
+    for st, _, _ in valid_stations:
+        pid = str(st.get("province_id") or "").strip()
+        if pid in NORTHERN_PROVINCE_BY_ID:
+            prov_counts[NORTHERN_PROVINCE_BY_ID[pid]] += 1
+
+    total_all = len(valid_stations)
+    total_northern = sum(prov_counts[p] for p in northern_provinces)
+
+    wb = openpyxl.Workbook()
+    ws1 = wb.active
+    ws1.title = "สรุปรายพื้นที่ (5km & 10km)"
+    ws2 = wb.create_sheet("รายละเอียด Sensor (≤ 10km)")
+    ws3 = wb.create_sheet(f"Sensor ภาคเหนือ ({total_northern})")
+
+    font_name = "TH Sarabun New"
+    font_title = Font(name=font_name, size=20, bold=True, color="1E3A8A")
+    font_sub = Font(name=font_name, size=14, italic=True, color="475569")
+    font_kpi_lbl = Font(name=font_name, size=14, bold=True, color="1E3A8A")
+    font_kpi_val = Font(name=font_name, size=18, bold=True, color="0F172A")
+    font_header = Font(name=font_name, size=15, bold=True, color="FFFFFF")
+    font_body = Font(name=font_name, size=14, color="0F172A")
+    font_bold = Font(name=font_name, size=14, bold=True, color="0F172A")
+    font_ok = Font(name=font_name, size=14, bold=True, color="166534")
+    font_zero = Font(name=font_name, size=14, bold=True, color="991B1B")
+
+    fill_header = PatternFill("solid", fgColor="1E40AF")
+    fill_kpi = PatternFill("solid", fgColor="EFF6FF")
+    fill_total = PatternFill("solid", fgColor="DBEAFE")
+    fill_zebra = PatternFill("solid", fgColor="F8FAFC")
+    fill_ok = PatternFill("solid", fgColor="DCFCE7")
+    fill_zero = PatternFill("solid", fgColor="FEE2E2")
+    thin = Side(style="thin", color="CBD5E1")
+    border = Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    ws1.merge_cells("A1:K1")
+    ws1["A1"] = "สรุปจำนวนเครื่อง Sensor CCDC (DustBoy) ภายในรัศมี 5 กม. และ 10 กม. จากแต่ละพื้นที่"
+    ws1["A1"].font = font_title
+    ws1.row_dimensions[1].height = 34
+
+    ws1.merge_cells("A2:K2")
+    ws1["A2"] = "แหล่งข้อมูล: data/dustboy_stations.json (CMUCCDC Open API) | เกณฑ์คำนวณระยะทาง: Haversine (≤ 5.00 กม. และ ≤ 10.00 กม.)"
+    ws1["A2"].font = font_sub
+    ws1.row_dimensions[2].height = 24
+
+    kpi_blocks = [
+        ("A", "C", "จำนวน Sensor ทั้งหมดในฐานข้อมูล (เครื่อง)", total_all),
+        ("D", "F", "จำนวน Sensor ในภาคเหนือ 9 จังหวัด (เครื่อง)", total_northern),
+        ("G", "H", "รวม Sensor ในรัศมี ≤ 5 กม. (8 พื้นที่)", "=SUM(G7:G14)"),
+        ("I", "K", "รวม Sensor ในรัศมี ≤ 10 กม. (8 พื้นที่)", "=SUM(H7:H14)"),
+    ]
+    ws1.row_dimensions[3].height = 24
+    ws1.row_dimensions[4].height = 30
+    for c1, c2, lbl, val in kpi_blocks:
+        ws1.merge_cells(f"{c1}3:{c2}3")
+        ws1.merge_cells(f"{c1}4:{c2}4")
+        ws1[f"{c1}3"] = lbl
+        ws1[f"{c1}4"] = val
+        for r in (3, 4):
+            for col_ord in range(
+                openpyxl.utils.column_index_from_string(c1),
+                openpyxl.utils.column_index_from_string(c2) + 1,
+            ):
+                cell = ws1.cell(row=r, column=col_ord)
+                cell.fill = fill_kpi
+                cell.border = border
+                cell.font = font_kpi_lbl if r == 3 else font_kpi_val
+                cell.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[5].height = 10
+
+    headers1 = [
+        "ลำดับ", "รหัสพื้นที่", "ชื่อพื้นที่ / หน่วยงาน", "ประเภท", "ที่ตั้ง (ตำบล/อำเภอ/จังหวัด)",
+        "พิกัดพื้นที่ (Lat, Lng)", "จำนวน Sensor (≤ 5 กม.)", "จำนวน Sensor (≤ 10 กม.)",
+        "รายชื่อ Sensor ภายใน 5 กม.", "รายชื่อ Sensor ภายใน 10 กม.", "Sensor ที่ใกล้ที่สุด (อ้างอิง)",
+    ]
+    ws1.row_dimensions[6].height = 34
+    for col_idx, h_text in enumerate(headers1, 1):
+        cell = ws1.cell(row=6, column=col_idx, value=h_text)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = border
+
+    detail_rows = []
+    for idx, s in enumerate(USER_SITES, 1):
+        dists = sorted(
+            [(haversine_km(s["lat"], s["lng"], lat, lon), st, lat, lon) for st, lat, lon in valid_stations],
+            key=lambda x: x[0],
+        )
+        within5 = [x for x in dists if x[0] <= 5.0]
+        within10 = [x for x in dists if x[0] <= 10.0]
+        nearest_d, nearest_st, _, _ = dists[0]
+
+        s5_str = "; ".join(f"{x[1]['dustboy_id']} {x[1]['dustboy_name'].strip()} ({x[0]:.2f} กม.)" for x in within5) if within5 else "-"
+        s10_str = "; ".join(f"{x[1]['dustboy_id']} {x[1]['dustboy_name'].strip()} ({x[0]:.2f} กม.)" for x in within10) if within10 else "-"
+        nearest_str = f"{nearest_st['dustboy_id']} {nearest_st['dustboy_name'].strip()} ({nearest_d:.2f} กม.)"
+
+        r_num = 6 + idx
+        vals = [
+            idx, s["id"], s["name"], s.get("type", ""), s.get("desc", ""),
+            f"{s['lat']:.4f}, {s['lng']:.4f}", len(within5), len(within10),
+            s5_str, s10_str, nearest_str,
+        ]
+        for c_idx, val in enumerate(vals, 1):
+            cell = ws1.cell(row=r_num, column=c_idx, value=val)
+            cell.font = font_body
+            cell.border = border
+            if idx % 2 == 0:
+                cell.fill = fill_zebra
+            cell.alignment = Alignment(horizontal="center" if c_idx in (1, 4, 6, 7, 8) else "left", vertical="center", wrap_text=True)
+        for c_idx, cnt in ((7, len(within5)), (8, len(within10))):
+            c = ws1.cell(row=r_num, column=c_idx)
+            c.font = font_ok if cnt > 0 else font_zero
+            c.fill = fill_ok if cnt > 0 else fill_zero
+
+        max_lines = max(1, math.ceil(len(s10_str) / 55), math.ceil(len(s5_str) / 42))
+        ws1.row_dimensions[r_num].height = max(30, min(190, max_lines * 20))
+
+        for d, st, lat, lon in within10:
+            pid = str(st.get("province_id") or "").strip()
+            prov = NORTHERN_PROVINCE_BY_ID.get(pid, f"province_id={pid}" if pid else "-")
+            band = "≤ 5 กม." if d <= 5.0 else "5.01 – 10 กม."
+            detail_rows.append((s["id"], s["name"], band, st.get("id"), st.get("dustboy_id"), st["dustboy_name"].strip(), prov, lat, lon, round(d, 2), st.get("pm25"), st.get("temp")))
+
+    tot_row = 6 + len(USER_SITES) + 1
+    ws1.cell(row=tot_row, column=1, value="รวมทั้งหมด (8 พื้นที่)")
+    ws1.merge_cells(start_row=tot_row, start_column=1, end_row=tot_row, end_column=6)
+    ws1.cell(row=tot_row, column=7, value=f"=SUM(G7:G{tot_row - 1})")
+    ws1.cell(row=tot_row, column=8, value=f"=SUM(H7:H{tot_row - 1})")
+    ws1.cell(row=tot_row, column=9, value=f'=COUNTIF(G7:G{tot_row - 1},">0")&" / 8 พื้นที่ที่พบใน 5 กม."')
+    ws1.cell(row=tot_row, column=10, value=f'=COUNTIF(H7:H{tot_row - 1},">0")&" / 8 พื้นที่ที่พบใน 10 กม."')
+    ws1.row_dimensions[tot_row].height = 30
+    for c_idx in range(1, len(headers1) + 1):
+        cell = ws1.cell(row=tot_row, column=c_idx)
+        cell.font = font_bold
+        cell.fill = fill_total
+        cell.border = border
+        cell.alignment = Alignment(horizontal="center" if c_idx in (7, 8) else "right" if c_idx <= 6 else "left", vertical="center")
+
+    for i, w in enumerate([8, 16, 36, 14, 28, 20, 20, 20, 48, 60, 46], 1):
+        ws1.column_dimensions[get_column_letter(i)].width = w
+    ws1.freeze_panes = "A7"
+
+    ws2.merge_cells("A1:M1")
+    ws2["A1"] = "รายละเอียดเครื่อง Sensor CCDC ที่อยู่ในรัศมีไม่เกิน 10 กม. (จาก data/dustboy_stations.json)"
+    ws2["A1"].font = font_title
+    ws2.row_dimensions[1].height = 32
+    headers2 = ["ลำดับ", "รหัสพื้นที่", "ชื่อพื้นที่ / หน่วยงาน", "ช่วงรัศมี", "Station ID", "DustBoy ID", "ชื่อสถานี CCDC", "จังหวัด", "Latitude", "Longitude", "ระยะห่าง (กม.)", "PM2.5 ล่าสุด", "อุณหภูมิ (°C)"]
+    ws2.row_dimensions[2].height = 28
+    for c_idx, h_text in enumerate(headers2, 1):
+        cell = ws2.cell(row=2, column=c_idx, value=h_text)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = border
+
+    for i, row in enumerate(detail_rows, 1):
+        r_num = 2 + i
+        ws2.row_dimensions[r_num].height = 25
+        for c_idx, val in enumerate([i, *row], 1):
+            cell = ws2.cell(row=r_num, column=c_idx, value=val)
+            cell.font = font_body
+            cell.border = border
+            if i % 2 == 0:
+                cell.fill = fill_zebra
+            cell.alignment = Alignment(horizontal="center" if c_idx in (1, 4, 5, 6, 9, 10, 11, 12, 13) else "left", vertical="center", wrap_text=True)
+        if row[2] == "≤ 5 กม.":
+            ws2.cell(row=r_num, column=4).font = font_ok
+            ws2.cell(row=r_num, column=4).fill = fill_ok
+        ws2.cell(row=r_num, column=11).number_format = "0.00"
+    for i, w in enumerate([8, 16, 34, 16, 12, 16, 44, 22, 15, 15, 16, 14, 14], 1):
+        ws2.column_dimensions[get_column_letter(i)].width = w
+    ws2.freeze_panes = "A3"
+
+    ws3.merge_cells("A1:F1")
+    ws3["A1"] = f"สรุปจำนวน Sensor CCDC ทั้งหมด ({total_all} เครื่อง) และภาคเหนือ 9 จังหวัด ({total_northern} เครื่อง)"
+    ws3["A1"].font = font_title
+    ws3.row_dimensions[1].height = 32
+    ws3.row_dimensions[2].height = 28
+    for c_idx, h_text in enumerate(["ลำดับ", "จังหวัด (ภาคเหนือ 9 จังหวัด)", "จำนวน Sensor (เครื่อง)", "สัดส่วนจากทั้งหมด (%)"], 1):
+        cell = ws3.cell(row=2, column=c_idx, value=h_text)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = border
+
+    for p_idx, prov in enumerate(northern_provinces, 1):
+        r_num = 2 + p_idx
+        ws3.row_dimensions[r_num].height = 24
+        ws3.cell(row=r_num, column=1, value=p_idx)
+        ws3.cell(row=r_num, column=2, value=prov)
+        ws3.cell(row=r_num, column=3, value=prov_counts[prov])
+        ws3.cell(row=r_num, column=4, value=f"=C{r_num}/{total_all}")
+        for c_idx in range(1, 5):
+            cell = ws3.cell(row=r_num, column=c_idx)
+            cell.font = font_body
+            cell.border = border
+            if p_idx % 2 == 0:
+                cell.fill = fill_zebra
+            cell.alignment = Alignment(horizontal="left" if c_idx == 2 else "center", vertical="center")
+        ws3.cell(row=r_num, column=4).number_format = "0.0%"
+
+    tot3 = 2 + len(northern_provinces) + 1
+    ws3.row_dimensions[tot3].height = 28
+    ws3.cell(row=tot3, column=1, value="รวมภาคเหนือ (9 จังหวัด)")
+    ws3.merge_cells(start_row=tot3, start_column=1, end_row=tot3, end_column=2)
+    ws3.cell(row=tot3, column=3, value=f"=SUM(C3:C{tot3 - 1})")
+    ws3.cell(row=tot3, column=4, value=f"=SUM(D3:D{tot3 - 1})")
+    for c_idx in range(1, 5):
+        cell = ws3.cell(row=tot3, column=c_idx)
+        cell.font = font_bold
+        cell.fill = fill_total
+        cell.border = border
+        cell.alignment = Alignment(horizontal="right" if c_idx <= 2 else "center", vertical="center")
+    ws3.cell(row=tot3, column=4).number_format = "0.0%"
+
+    ws3.merge_cells("A14:F14")
+    ws3["A14"] = f"รายชื่อสถานี CCDC ทั้งหมด ({total_all} สถานี จาก data/dustboy_stations.json)"
+    ws3["A14"].font = font_title
+    ws3.row_dimensions[14].height = 30
+    ws3.row_dimensions[15].height = 26
+    for c_idx, h_text in enumerate(["ลำดับ", "Station ID", "DustBoy ID", "ชื่อสถานี CCDC", "Province ID", "พิกัด (Lat, Lon)"], 1):
+        cell = ws3.cell(row=15, column=c_idx, value=h_text)
+        cell.font = font_header
+        cell.fill = fill_header
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = border
+
+    for i, (st, lat, lon) in enumerate(valid_stations, 1):
+        r_num = 15 + i
+        ws3.row_dimensions[r_num].height = 23
+        pid = str(st.get("province_id") or "")
+        prov_lbl = NORTHERN_PROVINCE_BY_ID.get(pid, pid)
+        for c_idx, val in enumerate([i, st.get("id"), st.get("dustboy_id"), st["dustboy_name"].strip(), prov_lbl, f"{lat}, {lon}"], 1):
+            cell = ws3.cell(row=r_num, column=c_idx, value=val)
+            cell.font = font_body
+            cell.border = border
+            if i % 2 == 0:
+                cell.fill = fill_zebra
+            cell.alignment = Alignment(horizontal="left" if c_idx == 4 else "center", vertical="center")
+
+    for i, w in enumerate([10, 24, 24, 48, 22, 28], 1):
+        ws3.column_dimensions[get_column_letter(i)].width = w
+
+    wb.save(out_path)
+    print(f"Saved Excel summary: {out_path.name} (all={total_all}, northern={total_northern}, <=10km matches={len(detail_rows)})")
 
 
 if __name__ == "__main__":
-    main()
+    if "--excel-only" in sys.argv[1:]:
+        cached = json.loads((DATA_DIR / "dustboy_stations.json").read_text(encoding="utf-8"))
+        export_sensor_summary_excel(cached)
+    else:
+        main()
